@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKD CPNS Preparation Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-blush: #FCF4F7;
+      --accent: #D81B60;
+      --accent-dark: #AD1457;
+      --border-pink: #F3DFE7;
+      --text-main: #18181B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-blush);
+      color: var(--text-main);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #F3DFE7;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(216, 27, 96, 0.04);
+    }
+    .tab-btn { transition: all 0.15s ease; }
+    .tab-active {
+      background: #D81B60;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.25);
+    }
+    .tab-idle {
+      background: #FFFFFF;
+      color: #3F3F46;
+      border: 1px solid #F3DFE7;
+    }
+    .tab-idle:hover {
+      border-color: #D81B60;
+      color: #D81B60;
+      background: #FFF7FA;
+    }
+    .badge-yellow { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-sky { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+    .badge-green { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-pink { background: #FCE4EC; color: #AD1457; border: 1px solid #F8BBD0; }
+    .badge-gray { background: #F4F4F5; color: #52525B; border: 1px solid #E4E4E7; }
+    .custom-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #FCEEF3; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #E4A7C0; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #D81B60; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+  <!-- Toast container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 pt-5 sm:pt-7">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <p class="text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase text-[#AD1457]">
+          SKD CPNS PREPARATION TRACKER
+        </p>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span id="saveStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#F3DFE7] text-[#52525B] font-medium">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Menghubungkan...
+          </span>
+          <button onclick="exportJSON()" class="px-2.5 py-1 rounded-lg bg-white border border-[#F3DFE7] hover:border-[#D81B60] hover:text-[#D81B60] font-semibold cursor-pointer">
+            Export JSON
+          </button>
+          <label class="px-2.5 py-1 rounded-lg bg-white border border-[#F3DFE7] hover:border-[#D81B60] hover:text-[#D81B60] font-semibold cursor-pointer">
+            Import JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+          <button onclick="openResetModal()" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 font-semibold cursor-pointer">
+            Reset Data
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#18181B]">
+          Study Tracker CPNS
+        </h1>
+
+        <nav class="flex flex-wrap items-center gap-1.5" aria-label="Navigasi Tab">
+          <button id="tab-dashboard" onclick="switchTab('dashboard')" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Dashboard</button>
+          <button id="tab-progress" onclick="switchTab('progress')" class="tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Progress</button>
+          <button id="tab-sumber" onclick="switchTab('sumber')" class="tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Sumber</button>
+          <button id="tab-jadwal" onclick="switchTab('jadwal')" class="tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Jadwal</button>
+          <button id="tab-checklist" onclick="switchTab('checklist')" class="tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Checklist</button>
+          <button id="tab-catatan" onclick="switchTab('catatan')" class="tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Catatan</button>
+          <button id="tab-tryout" onclick="switchTab('tryout')" class="tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Try Out</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- TAB 1: DASHBOARD -->
+    <main id="view-dashboard" class="fade-in space-y-5">
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="card p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Progress Materi</span>
+            <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Dikuasai</span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-3">
+            <span id="dashProgressPct" class="text-3xl font-extrabold text-[#18181B]">0%</span>
+            <span id="dashProgressSub" class="text-xs font-medium text-[#71717A]">(0/21)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#FCE4EC] overflow-hidden">
+            <div id="dashProgressBar" class="h-full bg-[#D81B60] rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="card p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Belum Dipelajari</span>
+            <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Materi</span>
+          </div>
+          <div>
+            <div id="dashBelumCount" class="text-3xl font-extrabold text-[#18181B]">20/21</div>
+            <p class="text-[11px] text-[#71717A] mt-1.5">Menunggu dipelajari</p>
+          </div>
+        </div>
+
+        <div class="card p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Sedang Dipelajari</span>
+            <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Materi</span>
+          </div>
+          <div>
+            <div id="dashSedangCount" class="text-3xl font-extrabold text-[#18181B]">0/21</div>
+            <p class="text-[11px] text-[#71717A] mt-1.5">Sedang berlangsung</p>
+          </div>
+        </div>
+
+        <div class="card p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Materi Dipahami</span>
+            <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Progress</span>
+          </div>
+          <div>
+            <div id="dashDipahamiCount" class="text-3xl font-extrabold text-[#18181B]">1/21</div>
+            <p class="text-[11px] text-[#71717A] mt-1.5">Status: Sudah dipahami</p>
+          </div>
+        </div>
+
+        <div class="card p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Materi Dikuasai</span>
+            <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Target</span>
+          </div>
+          <div>
+            <div id="dashDikuasaiCount" class="text-3xl font-extrabold text-[#18181B]">0/21</div>
+            <p class="text-[11px] text-[#71717A] mt-1.5">Siap menghadapi SKD</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Try Out Selesai</div>
+            <div id="dashToCount" class="text-2xl font-extrabold text-[#18181B] mt-1">0 / 17</div>
+          </div>
+          <span class="badge-sky text-xs font-bold px-3 py-1 rounded-full shrink-0">TO SKD</span>
+        </div>
+
+        <div class="card p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Rata-rata Skor TO</div>
+            <div id="dashToAvg" class="text-2xl font-extrabold text-[#18181B] mt-1">&mdash;</div>
+          </div>
+          <span class="badge-pink text-xs font-bold px-3 py-1 rounded-full shrink-0">PG 311</span>
+        </div>
+
+        <div class="card p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Today's Topic</div>
+            <div class="text-2xl font-extrabold text-[#D81B60] mt-1">Integritas</div>
+          </div>
+          <span class="badge-sky text-xs font-bold px-3 py-1 rounded-full shrink-0">23 Des 2026</span>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+        <div class="card p-5 xl:col-span-2">
+          <h2 class="text-base font-extrabold text-[#18181B] mb-4">Progress per Kategori</h2>
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="text-[11px] font-bold uppercase tracking-wider text-[#71717A] border-b border-[#F3DFE7]">
+                  <th class="py-2.5 pr-4">Kategori</th>
+                  <th class="py-2.5 px-3 text-center">Total</th>
+                  <th class="py-2.5 px-3 text-center">Sedang</th>
+                  <th class="py-2.5 px-3 text-center">Dipahami</th>
+                  <th class="py-2.5 px-3 text-center">Dikuasai</th>
+                  <th class="py-2.5 pl-3 w-48">Progress Dikuasai</th>
+                </tr>
+              </thead>
+              <tbody id="dashKategoriBody" class="divide-y divide-[#F7E8EE]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-[#18181B] mb-1">Jadwal Belajar</h2>
+            <p id="dashJadwalRange" class="text-xs text-[#71717A] mb-4">Otomatis dihitung dari tab Jadwal (22 Des 2026 &ndash; 20 Jan 2027)</p>
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <div class="p-2.5 rounded-xl bg-[#FFF5F9] border border-[#F3DFE7] text-center">
+                <div class="text-[10px] font-bold text-[#AD1457] uppercase tracking-tight">Selesai</div>
+                <div id="dashJadwalDone" class="text-xl font-extrabold text-[#18181B] mt-0.5">1</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#FFF5F9] border border-[#F3DFE7] text-center">
+                <div class="text-[10px] font-bold text-[#AD1457] uppercase tracking-tight">Berlangsung</div>
+                <div id="dashJadwalBerlangsung" class="text-xl font-extrabold text-[#18181B] mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#FFF5F9] border border-[#F3DFE7] text-center">
+                <div class="text-[10px] font-bold text-[#AD1457] uppercase tracking-tight">Belum</div>
+                <div id="dashJadwalBelum" class="text-xl font-extrabold text-[#18181B] mt-0.5">29</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span>Progres Jadwal</span>
+              <span id="dashJadwalPct">3.3%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#FCE4EC] overflow-hidden">
+              <div id="dashJadwalBar" class="h-full bg-[#D81B60] rounded-full transition-all duration-300" style="width:3.3%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base font-extrabold text-[#18181B]">Target Nilai vs Ambang Batas</h2>
+          <span class="text-xs text-[#71717A]">Target dapat diedit langsung; Skor TO Terakhir terisi otomatis dari tab Try Out.</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-[#71717A] border-b border-[#F3DFE7]">
+                <th class="py-2.5 px-3">Komponen</th>
+                <th class="py-2.5 px-3 text-center">Ambang Batas (PG)</th>
+                <th class="py-2.5 px-3 text-center">Target Nilai</th>
+                <th class="py-2.5 px-3 text-center">Skor TO Terakhir</th>
+                <th class="py-2.5 px-3 text-center">Selisih vs Target</th>
+              </tr>
+            </thead>
+            <tbody id="dashTargetBody" class="divide-y divide-[#F7E8EE]"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: PROGRESS -->
+    <section id="view-progress" class="hidden fade-in space-y-4">
+      <div class="card p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="progSearch" type="text" oninput="renderProgress()" placeholder="Cari submateri..." class="px-3.5 py-2 rounded-xl border border-[#F3DFE7] text-sm w-full sm:w-64 focus:outline-none focus:border-[#D81B60]" />
+          <select id="progKategori" onchange="renderProgress()" class="px-3 py-2 rounded-xl border border-[#F3DFE7] text-sm font-medium focus:outline-none focus:border-[#D81B60] cursor-pointer">
+            <option value="ALL">Semua Kategori</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+          </select>
+          <select id="progStatus" onchange="renderProgress()" class="px-3 py-2 rounded-xl border border-[#F3DFE7] text-sm font-medium focus:outline-none focus:border-[#D81B60] cursor-pointer">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum dipelajari">Belum dipelajari</option>
+            <option value="Sedang dipelajari">Sedang dipelajari</option>
+            <option value="Sudah dipahami">Sudah dipahami</option>
+            <option value="Dikuasai">Dikuasai</option>
+          </select>
+        </div>
+        <span id="progCountLabel" class="text-xs font-semibold text-[#71717A]">21 submateri</span>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="bg-[#FCEEF3] text-[#880E4F] text-[11px] font-bold uppercase tracking-wider border-b border-[#F3DFE7]">
+                <th class="py-3 px-4 w-12 text-center">No</th>
+                <th class="py-3 px-3 w-24">Kategori</th>
+                <th class="py-3 px-3">Submateri</th>
+                <th class="py-3 px-3 w-48">Status</th>
+                <th class="py-3 px-3 w-28 text-center">Jumlah Soal</th>
+                <th class="py-3 px-3 w-24 text-center">Benar</th>
+                <th class="py-3 px-4 w-28 text-center">Akurasi %</th>
+              </tr>
+            </thead>
+            <tbody id="progressBody" class="divide-y divide-[#F7E8EE]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUMBER -->
+    <section id="view-sumber" class="hidden fade-in space-y-4">
+      <div class="card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-white to-[#FFF5F9]">
+        <div>
+          <span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">Referensi Utama</span>
+          <h2 class="text-base font-extrabold text-[#18181B] mt-1.5">Link Buku Saku CPNS</h2>
+          <p class="text-xs text-[#71717A]">Ringkasan materi SKD siap baca kapan saja.</p>
+        </div>
+        <a href="https://yudhapratama14.github.io/CPNS/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D81B60] hover:bg-[#AD1457] text-white text-xs sm:text-sm font-bold shrink-0">
+          Buka Buku Saku &nearr;
+        </a>
+      </div>
+
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="sumberSearch" type="text" oninput="renderSumber()" placeholder="Cari judul, submateri, channel..." class="px-3.5 py-2 rounded-xl border border-[#F3DFE7] text-sm w-full sm:w-64 focus:outline-none focus:border-[#D81B60]" />
+          <select id="sumberKategori" onchange="renderSumber()" class="px-3 py-2 rounded-xl border border-[#F3DFE7] text-sm font-medium focus:outline-none focus:border-[#D81B60] cursor-pointer">
+            <option value="ALL">Semua Kategori</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+          </select>
+          <select id="sumberSlot" onchange="renderSumber()" class="px-3 py-2 rounded-xl border border-[#F3DFE7] text-sm font-medium focus:outline-none focus:border-[#D81B60] cursor-pointer">
+            <option value="ALL">Semua Slot</option>
+            <option value="A">Slot A</option>
+            <option value="B">Slot B</option>
+          </select>
+          <span id="sumberStats" class="text-xs font-semibold text-[#71717A]">2 / 38 video selesai</span>
+        </div>
+        <button onclick="openSumberModal()" class="px-4 py-2 rounded-xl bg-[#D81B60] hover:bg-[#AD1457] text-white text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+          + Tambah Video
+        </button>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-left border-collapse min-w-[860px]">
+            <thead>
+              <tr class="bg-[#FCEEF3] text-[#880E4F] text-[11px] font-bold uppercase tracking-wider border-b border-[#F3DFE7]">
+                <th class="py-3 px-3 w-16 text-center">Cek</th>
+                <th class="py-3 px-3 w-14 text-center">No</th>
+                <th class="py-3 px-3 w-20">Kat</th>
+                <th class="py-3 px-3 w-52">Submateri</th>
+                <th class="py-3 px-3 w-16 text-center">Slot</th>
+                <th class="py-3 px-3 w-40">Channel</th>
+                <th class="py-3 px-3">Judul / Link Video</th>
+                <th class="py-3 px-3 w-16 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="sumberBody" class="divide-y divide-[#F7E8EE]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: JADWAL -->
+    <section id="view-jadwal" class="hidden fade-in space-y-4">
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-[#18181B]">Jadwal Belajar</h2>
+          <p id="jadwalRangeText" class="text-xs text-[#71717A]">22 Desember 2026 &ndash; 20 Januari 2027 &bull; Otomatis terurut berdasarkan tanggal</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="jadwalStatusFilter" onchange="renderJadwal()" class="px-3 py-1.5 rounded-xl border border-[#F3DFE7] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#D81B60] cursor-pointer">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum">Belum</option>
+            <option value="Berlangsung">Berlangsung</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+          <span id="jadwalStats" class="badge-pink text-xs font-bold px-3 py-1.5 rounded-full">1 / 30 Selesai</span>
+          <button onclick="openJadwalModal()" class="px-3.5 py-1.5 rounded-xl bg-[#D81B60] hover:bg-[#AD1457] text-white text-xs sm:text-sm font-bold cursor-pointer">
+            + Tambah Jadwal
+          </button>
+        </div>
+      </div>
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-left border-collapse min-w-[920px]">
+            <thead>
+              <tr class="bg-[#FCEEF3] text-[#880E4F] text-[11px] font-bold uppercase tracking-wider border-b border-[#F3DFE7]">
+                <th class="py-3 px-3 w-16 text-center">Hari</th>
+                <th class="py-3 px-3 w-36">Tanggal</th>
+                <th class="py-3 px-3 w-28">Kategori</th>
+                <th class="py-3 px-3">Topik / Agenda</th>
+                <th class="py-3 px-3 w-28 text-center">Menit</th>
+                <th class="py-3 px-3 w-36">Status</th>
+                <th class="py-3 px-3 w-52">Catatan</th>
+                <th class="py-3 px-3 w-24 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="jadwalBody" class="divide-y divide-[#F7E8EE]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CHECKLIST -->
+    <section id="view-checklist" class="hidden fade-in space-y-4">
+      <div class="card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-base font-extrabold text-[#18181B]">Checklist Belajar (21 Submateri &times; 3 Metode)</h2>
+          <span id="checklistOverallText" class="badge-pink text-xs font-bold px-3 py-1 rounded-full">3 / 63 (4.8%)</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-[#FCE4EC] overflow-hidden">
+          <div id="checklistOverallBar" class="h-full bg-[#D81B60] rounded-full transition-all duration-300" style="width:4.8%"></div>
+        </div>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="bg-[#FCEEF3] text-[#880E4F] text-[11px] font-bold uppercase tracking-wider border-b border-[#F3DFE7]">
+                <th class="py-3 px-3 w-12 text-center">No</th>
+                <th class="py-3 px-3 w-24">Kategori</th>
+                <th class="py-3 px-3">Submateri</th>
+                <th class="py-3 px-3 w-36 text-center">Nonton Youtube</th>
+                <th class="py-3 px-3 w-36 text-center">Baca Buku Saku</th>
+                <th class="py-3 px-3 w-32 text-center">Latihan Soal</th>
+                <th class="py-3 px-4 w-40">Progress</th>
+              </tr>
+            </thead>
+            <tbody id="checklistBody" class="divide-y divide-[#F7E8EE]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: CATATAN -->
+    <section id="view-catatan" class="hidden fade-in space-y-4">
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="catatanSearch" type="text" oninput="renderCatatan()" placeholder="Cari catatan..." class="px-3.5 py-2 rounded-xl border border-[#F3DFE7] text-sm w-full sm:w-64 focus:outline-none focus:border-[#D81B60]" />
+          <select id="catatanKategori" onchange="renderCatatan()" class="px-3 py-2 rounded-xl border border-[#F3DFE7] text-sm font-medium focus:outline-none focus:border-[#D81B60] cursor-pointer">
+            <option value="ALL">Semua Kategori</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+          </select>
+        </div>
+        <button onclick="openCatatanModal()" class="px-4 py-2 rounded-xl bg-[#D81B60] hover:bg-[#AD1457] text-white text-xs sm:text-sm font-bold cursor-pointer">
+          + Tambah Catatan
+        </button>
+      </div>
+      <div id="catatanList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 7: TRY OUT -->
+    <section id="view-tryout" class="hidden fade-in space-y-4">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[#18181B]">Tracker Skor Try Out (TO 1 &ndash; TO 17)</h2>
+          <p class="text-xs text-[#71717A] mt-0.5">Contoh pengisian: TWK 100, TIU 130, TKP 190 &rarr; Total 420</p>
+        </div>
+        <span class="badge-sky text-xs font-bold px-3 py-1 rounded-full">Ambang Batas: TWK &ge;65 &bull; TIU &ge;80 &bull; TKP &ge;166</span>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-[#FCEEF3] text-[#880E4F] text-[11px] font-bold uppercase tracking-wider border-b border-[#F3DFE7]">
+                <th class="py-3 px-4 w-24">Try Out</th>
+                <th class="py-3 px-3 w-36">Tanggal</th>
+                <th class="py-3 px-3 w-24 text-center">TWK</th>
+                <th class="py-3 px-3 w-24 text-center">TIU</th>
+                <th class="py-3 px-3 w-24 text-center">TKP</th>
+                <th class="py-3 px-3 w-24 text-center">Total</th>
+                <th class="py-3 px-3 w-36 text-center">Status PG</th>
+                <th class="py-3 px-3">Evaluasi</th>
+              </tr>
+            </thead>
+            <tbody id="tryoutBody" class="divide-y divide-[#F7E8EE]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Tambah Sumber Video -->
+  <div id="sumberModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-2xl border border-[#F3DFE7] max-w-md w-full p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold">Tambah Sumber Video</h3>
+        <button onclick="closeModal('sumberModal')" class="text-xl text-[#71717A] hover:text-[#D81B60] cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="saveSumber(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Kategori</label>
+            <select id="sKat" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]">
+              <option value="TWK">TWK</option>
+              <option value="TIU">TIU</option>
+              <option value="TKP">TKP</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Slot</label>
+            <select id="sSlot" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]">
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Submateri</label>
+          <input id="sSub" type="text" required class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Channel</label>
+          <input id="sCh" type="text" required placeholder="Al Faiz / Sang Tutor / ..." class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Judul Video</label>
+          <input id="sTitle" type="text" required class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Video ID YouTube (opsional)</label>
+          <input id="sVid" type="text" placeholder="contoh: hiC9cLxevTg" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('sumberModal')" class="px-4 py-2 rounded-xl border border-[#F3DFE7] font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#D81B60] text-white font-bold cursor-pointer">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah/Edit Catatan -->
+  <div id="catatanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-2xl border border-[#F3DFE7] max-w-lg w-full p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="catatanModalTitle" class="text-base font-extrabold">Tambah Catatan</h3>
+        <button onclick="closeModal('catatanModal')" class="text-xl text-[#71717A] hover:text-[#D81B60] cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="saveCatatan(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="cId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Tanggal</label>
+            <input id="cDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Kategori</label>
+            <select id="cKat" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]">
+              <option value="TWK">TWK</option>
+              <option value="TIU">TIU</option>
+              <option value="TKP">TKP</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Topik</label>
+          <input id="cTopik" type="text" required class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-[#52525B]">Poin-poin Catatan</label>
+            <button type="button" onclick="addCatatanBulletInput('')" class="text-xs font-bold text-[#D81B60] hover:underline cursor-pointer">
+              + Tambah Poin
+            </button>
+          </div>
+          <div id="cBulletsContainer" class="space-y-2 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+          <p class="text-[11px] text-[#71717A] mt-1.5">Tekan Enter di dalam poin untuk membuat poin baru. Poin kosong akan diabaikan saat disimpan.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('catatanModal')" class="px-4 py-2 rounded-xl border border-[#F3DFE7] font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#D81B60] text-white font-bold cursor-pointer">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah/Edit Jadwal -->
+  <div id="jadwalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-2xl border border-[#F3DFE7] max-w-lg w-full p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="jadwalModalTitle" class="text-base font-extrabold">Tambah Jadwal</h3>
+        <button onclick="closeModal('jadwalModal')" class="text-xl text-[#71717A] hover:text-[#D81B60] cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="saveJadwalModal(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="jId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Tanggal</label>
+            <input id="jTanggal" type="date" required class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Kategori</label>
+            <select id="jKategori" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]">
+              <option value="TWK">TWK</option>
+              <option value="TIU">TIU</option>
+              <option value="TKP">TKP</option>
+              <option value="TRYOUT">TRYOUT</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Materi / Kegiatan</label>
+          <input id="jTopik" type="text" required placeholder="Contoh: TWK - Integritas" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Total (menit)</label>
+            <input id="jMenit" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#52525B] mb-1">Status</label>
+            <select id="jStatus" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]">
+              <option value="Belum">Belum</option>
+              <option value="Berlangsung">Berlangsung</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#52525B] mb-1">Catatan</label>
+          <input id="jCatatan" type="text" placeholder="Catatan opsional..." class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('jadwalModal')" class="px-4 py-2 rounded-xl border border-[#F3DFE7] font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#D81B60] text-white font-bold cursor-pointer">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Reset Data -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-2xl border border-[#F3DFE7] max-w-sm w-full p-6 shadow-xl fade-in">
+      <h3 class="text-base font-extrabold mb-2">Reset Semua Data?</h3>
+      <p class="text-sm text-[#52525B] mb-5">Data lokal akan dikembalikan ke isi awal Study Tracker CPNS.xlsx.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('resetModal')" class="px-4 py-2 rounded-xl border border-[#F3DFE7] text-sm font-semibold cursor-pointer">Batal</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-[#D81B60] text-white text-sm font-bold cursor-pointer">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cpns_tracker_v5';
+    const LEGACY_STORAGE_KEYS = ['cpns_tracker_v4', 'cpns_tracker_v3'];
+
+    const RAW_SUMBER = [
+      { id: 's1', no: 1, kat: 'TWK', sub: 'Nasionalisme', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #23 - MATERIALS + QUESTIONS TWK NATIONALISM - YouTube', vid: 'hiC9cLxevTg', si: 'reeNNBsYJTsrJ5Jq', watch: false, t: '', checked: true },
+      { id: 's2', no: 2, kat: 'TWK', sub: 'Integritas', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #22 - INTEGRITY TWK MATERIAL + QUESTIONS - YouTube', vid: 'Cvl4PL9ZUtU', si: 'S_veOexgm8-qSfCs', watch: false, t: '', checked: true },
+      { id: 's3', no: 2, kat: 'TWK', sub: 'Integritas', slot: 'A', ch: 'Dhedi R Ghazali', title: "SO THIS IS THE INTEGRITY TWK MODEL, IT'S SO EASY, BOSS!! - YouTube", vid: 'VMMV2VNyDJM', si: 'VVmmK9rmaoOBjtqx', watch: false, t: '', checked: false },
+      { id: 's4', no: 3, kat: 'TWK', sub: 'Bela Negara', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #26 - TWK NATIONAL DEFENSE CONCEPT - YouTube', vid: 'pErwfen8kUM', si: 'y0O3xrMFFOgfmdmp', watch: false, t: '', checked: false },
+      { id: 's5', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'COMPLETE DISCUSSION OF THE PILLARS OF THE NATION + PRACTICE QUESTIONS - YouTube', vid: 'HRl4OBGQYwQ', si: '', watch: true, t: '11s', checked: false },
+      { id: 's6', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'SUREFIRE TIPS FOR ANSWERING TWK ON THE 1945 CONSTITUTION & STATE INSTITUTIONS - YouTube', vid: 'sFjbUuFmefg', si: 'UZgaGySk_yWu_3WG', watch: false, t: '', checked: false },
+      { id: 's7', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #53 - LATEST PANCASILA PRACTICE QUESTIONS - YouTube', vid: 'WechJ_mWqNQ', si: 'TIuOPEQurrUdkciW', watch: false, t: '', checked: false },
+      { id: 's8', no: 5, kat: 'TWK', sub: 'Bahasa Indonesia', slot: 'A', ch: 'Dhedi R Ghazali', title: 'FOKUS TWK #25 - TWK GAGASAN UTAMA DAN KESIMPULAN - YouTube', vid: 'cd3a1TdoIKg', si: '', watch: true, t: '', checked: false },
+      { id: 's9', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS TIU QUESTIONS SYLLOGISM - YouTube', vid: 'hvTHuECwzlI', si: 'JpnqiCg8xpZ_i7lS', watch: false, t: '', checked: false },
+      { id: 's10', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'B', ch: 'Sang Tutor', title: 'PART 33 | TRIK HITUNGAN DETIK SILOGISME | TIU | SKD CPNS & KEDINASAN 2026 - YouTube', vid: 'N4tKi78Sxcs', si: 'Xenkbk5AxvLXU046', watch: false, t: '', checked: false },
+      { id: 's11', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS QUESTIONS TIU SYLLOGISM - YouTube', vid: 'WXBGpt4WI1g', si: '7ouUpFKbgvF8af0h', watch: false, t: '', checked: false },
+      { id: 's12', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'B', ch: 'Sang Tutor', title: 'PART 46 | THE SECRET OF 3-PREMISED SYLLOGISM | TIU | SKD CPNS & KEDANSAN 2026 - YouTube', vid: 'k01WuuRDl_Y', si: 'yt-cY2tiEgvaNtwE', watch: false, t: '', checked: false },
+      { id: 's13', no: 7, kat: 'TIU', sub: 'Verbal - Penalaran Induktif', slot: 'A', ch: 'Al Faiz', title: 'TIU CPNS AND CIVIL SERVANTS 2025 ANALYTICAL REASONING QUESTIONS - YouTube', vid: 'bavznhx6E-A', si: 'HPAzTia5RLwn-1uX', watch: false, t: '', checked: false },
+      { id: 's14', no: 7, kat: 'TIU', sub: 'Verbal - Penalaran Induktif', slot: 'B', ch: 'Sang Tutor', title: 'PART 66 | LATEST TIU QUESTIONS !!! DEDUCTIVE & INDUCTIVE REASONING | CPNS & OFFICIAL SCHOOL ENTRA... - YouTube', vid: '0UXBNlYEMjg', si: 'rH_ao_l5K6mI69lE', watch: false, t: '', checked: false },
+      { id: 's15', no: 8, kat: 'TIU', sub: 'Verbal - Analitis', slot: 'B', ch: 'Sang Tutor', title: 'PART 64 | LATEST TIU QUESTIONS | ANALYTICAL REASONING | SKD CPNS & OFFICIAL SERVICE EXAM 2026/2027', vid: 'Yno5-NHP-mc', si: 'Yu-KZzlyzSqjnW5c', watch: false, t: '', checked: false },
+      { id: 's16', no: 9, kat: 'TIU', sub: 'Numerik - Berhitung (Pecahan & Desimal)', slot: 'A', ch: 'Al Faiz', title: '2026 CPNS AND CIVIL SERVICE ENTRANCE EXAM TIU QUESTIONS PART 5: FRACTIONS AND DECIMALS - YouTube', vid: 'AwR7fu3kJZI', si: 'AxtIljoUpIujs-6h', watch: false, t: '', checked: false },
+      { id: 's17', no: 9, kat: 'TIU', sub: 'Numerik - Berhitung (Suku ke-)', slot: 'A', ch: 'Al Faiz', title: '2027 CPNS TIU PRACTICE QUESTIONS: DETERMINING THE n-th TERM FROM A TABLE - YouTube', vid: 'BGgYu44_h1o', si: '', watch: true, t: '', checked: false },
+      { id: 's18', no: 9, kat: 'TIU', sub: 'Numerik - Berhitung (Perbandingan)', slot: 'A', ch: 'Al Faiz', title: '2025 CPNS AND CIVIL SERVANT EXAM QUESTIONS COMPARISON (AL FAIZ PLEASE) - YouTube', vid: '3ql4QJ-mU3E', si: 'lXOPE-QVKbi8CtBT', watch: false, t: '', checked: false },
+      { id: 's19', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'A', ch: 'Al Faiz', title: 'CPNS AND OFFICIAL ENTRANCE EXAM TIU QUESTIONS 2026 PART 7 NUMBER PATTERNS - YouTube', vid: '_Ez3NT7mh24', si: '1ZHjFiRZJ8q2kSq1', watch: false, t: '', checked: false },
+      { id: 's20', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'B', ch: 'Sang Tutor', title: 'PART 9 | ORIGINAL QUESTIONS ON NUMBER SERIES | GENERAL INTELLIGENCE TEST | SKD CPNS & KEDANSAN 2026 - YouTube', vid: 'OfOL5yzvTss', si: 'xfA0y3SemSpAQqCh', watch: false, t: '', checked: false },
+      { id: 's21', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'A', ch: 'Al Faiz', title: 'TIU CPNS AND CIVIL SERIES 2025 QUESTIONS SERIES OF NUMBERS - YouTube', vid: '4XYfTxhP5a0', si: 'LU2qwMvpCaMvR6lA', watch: false, t: '', checked: false },
+      { id: 's22', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'B', ch: 'Sang Tutor', title: '[PART 41] SOAL ASLI DERET ANGKA | TIU | SKD CPNS & KEDINASAN 2024 - YouTube', vid: '58tyLlr8Kyw', si: 'O1gDrVTvVoo1d3-y', watch: false, t: '', checked: false },
+      { id: 's23', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'A', ch: 'Al Faiz', title: 'SOAL TIU CPNS DAN KEDINASAN 2026 PART 6 PERBANDINGAN X DAN Y', vid: 'PGQkP4mgDrs', si: '884BQN8JWqDrDLdl', watch: false, t: '', checked: false },
+      { id: 's24', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'B', ch: 'Sang Tutor', title: 'PART 51 | HOTS TIU PRACTICE QUESTIONS | QUANTITATIVE COMPARISON | SKD CPNS & OFFICIAL ADMISSION 2... - YouTube', vid: 'GlnXrrqBSaA', si: 'P1dSjLFXeXu-QMaP', watch: false, t: '', checked: false },
+      { id: 's25', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'A', ch: 'Al Faiz', title: '2025 CPNS AND CIVIL SERVANT EXAM QUESTIONS COMPARISON (AL FAIZ PLEASE) - YouTube', vid: '3ql4QJ-mU3E', si: 'CyWkpRN1JovHBVue', watch: false, t: '', checked: false },
+      { id: 's26', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'B', ch: 'Sang Tutor', title: 'PART 16 | HOTS TIU QUESTIONS | QUANTITATIVE COMPARISON | SKD CPNS & KEDANSAN 2026 - YouTube', vid: 'GLyvcKmw4FQ', si: '7N37SHEjCiUYpK0x', watch: false, t: '', checked: false },
+      { id: 's27', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'A', ch: 'Al Faiz', title: 'CPNS 2027 TIU PRACTICE QUESTIONS - DIRECT AND INVERSE PROPORTIONS - YouTube', vid: 'Q_VQbDra88U', si: '', watch: true, t: '', checked: false },
+      { id: 's28', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'B', ch: 'Sang Tutor', title: 'PART 67 | LATEST TIU QUESTIONS | QUANTITATIVE COMPARISON OF 3 DATA SETS | SKD CPNS & OFFICIAL SCH... - YouTube', vid: 'L_Zw5hyjU8I', si: 'XWQ0EJIvn8Yhp1pP', watch: false, t: '', checked: false },
+      { id: 's29', no: 12, kat: 'TIU', sub: 'Numerik - Soal Cerita', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS TIU SUPPLEMENTARY PRACTICE QUESTIONS - YouTube', vid: 'ai3vpyAoDq8', si: '', watch: true, t: '', checked: false },
+      { id: 's30', no: 12, kat: 'TIU', sub: 'Numerik - Soal Cerita', slot: 'B', ch: 'Sang Tutor', title: 'PART 44 | SOAL TIU INI PASTI KELUAR | SERIAL GAMBAR | SKD CPNS & KEDINASAN 2026 - YouTube', vid: '79hX4LN7Mls', si: 'mVHI5rsXbrouFajo', watch: false, t: '', checked: false },
+      { id: 's31', no: 13, kat: 'TIU', sub: 'Figural - Serial', slot: 'B', ch: 'Sang Tutor', title: 'PART 44 | SOAL TIU INI PASTI KELUAR | SERIAL GAMBAR | SKD CPNS & KEDINASAN 2026 - YouTube', vid: '79hX4LN7Mls', si: 'TEADLwITFVx5LLDe', watch: false, t: '', checked: false },
+      { id: 's32', no: 14, kat: 'TIU', sub: 'Figural - Analogi', slot: 'B', ch: 'Sang Tutor', title: 'PART 42 | LATEST FIGURAL QUESTIONS | PICTURE ANALOGY | TIU | SKD CPNS & KEDANSAN 2026 - YouTube', vid: '7RijENJ7mKE', si: 'Fa9QaqWNkA4ah28r', watch: false, t: '', checked: false },
+      { id: 's33', no: 15, kat: 'TIU', sub: 'Figural - Penalaran Matriks', slot: 'B', ch: 'Sang Tutor', title: 'PART 69 | LATEST FIGURAL QUESTIONS | TIU | MATRIX REASONING | SKD CPNS & CIVIL SERVICE ENTRANCE E... - YouTube', vid: 'vudvqbMandE', si: 'Ndsaor0fThnh9RmI', watch: false, t: '', checked: false },
+      { id: 's34', no: 16, kat: 'TKP', sub: 'Pelayanan Publik', slot: 'A', ch: 'Al Faiz', title: 'LEAKED QUESTIONS FOR THE 2024 CPNS PUBLIC SERVICES TKP - YouTube', vid: 'bPA7eh-q6Ww', si: '8KuCO6_raOws5yUs', watch: false, t: '', checked: false },
+      { id: 's35', no: 16, kat: 'TKP', sub: 'Pelayanan Publik', slot: 'B', ch: 'Fandi AP', title: 'CPNS TKP Series - Public Service - YouTube', vid: '-bsj_uJBNgU', si: 'HRR_to64QlVG5ck0', watch: false, t: '', checked: false },
+      { id: 's36', no: 17, kat: 'TKP', sub: 'Jejaring Kerja', slot: 'B', ch: 'Fandi AP', title: 'CPNS Personal Characteristics Test Series - Networking - YouTube', vid: 'CQUbIQ3Z5Lo', si: '79SAd08pxnfF5NuR', watch: false, t: '', checked: false },
+      { id: 's37', no: 20, kat: 'TKP', sub: 'Profesionalisme', slot: 'A', ch: 'Al Faiz', title: '2026 CPNS AND CIVIL SERVICE PERSONALITY TEST QUESTIONS PART 1 - YouTube', vid: 'Xz92Kc0tnsA', si: 'inAk3PdCRB3aHPkW', watch: false, t: '', checked: false },
+      { id: 's38', no: 21, kat: 'TKP', sub: 'Anti Radikalisme', slot: 'B', ch: 'Fandi AP', title: 'CPNS PERSONAL CHARACTERISTICS TEST: ANTI-RADICALISM ACCORDING TO THE 2021 OFFICIAL SYLLABUS - YouTube', vid: 'KB5C68qLDSw', si: 'hofl2k14NkcIYeLk', watch: false, t: '', checked: false }
+    ];
+
+    function buildSumberHref(item) {
+      if (!item || !item.vid) return '';
+      return item.watch
+        ? 'https://www.youtube.com/watch?v=' + item.vid + (item.t ? '&t=' + item.t : '')
+        : 'https://youtu.be/' + item.vid + (item.si ? '?si=' + item.si : '');
+    }
+
+    function buildDefaultData() {
+      const progress = [
+        { id: 1, kategori: 'TWK', submateri: 'Nasionalisme', status: 'Sudah dipahami', soal: 46, benar: 30 },
+        { id: 2, kategori: 'TWK', submateri: 'Integritas', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 3, kategori: 'TWK', submateri: 'Bela Negara', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 4, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 5, kategori: 'TWK', submateri: 'Bahasa Indonesia', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 6, kategori: 'TIU', submateri: 'Verbal - Silogisme', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 7, kategori: 'TIU', submateri: 'Verbal - Penalaran Induktif', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 8, kategori: 'TIU', submateri: 'Verbal - Analitis', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 9, kategori: 'TIU', submateri: 'Numerik - Berhitung', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 10, kategori: 'TIU', submateri: 'Numerik - Deret Angka', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 11, kategori: 'TIU', submateri: 'Numerik - Perbandingan Kuantitatif', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 12, kategori: 'TIU', submateri: 'Numerik - Soal Cerita', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 13, kategori: 'TIU', submateri: 'Figural - Serial', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 14, kategori: 'TIU', submateri: 'Figural - Analogi', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 15, kategori: 'TIU', submateri: 'Figural - Penalaran Matriks', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 16, kategori: 'TKP', submateri: 'Pelayanan Publik', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 17, kategori: 'TKP', submateri: 'Jejaring Kerja', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 18, kategori: 'TKP', submateri: 'Sosial Budaya', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 19, kategori: 'TKP', submateri: 'Adaptasi Teknologi Informasi dan Komunikasi', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 20, kategori: 'TKP', submateri: 'Profesionalisme', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 21, kategori: 'TKP', submateri: 'Anti Radikalisme', status: 'Belum dipelajari', soal: 0, benar: 0 }
+      ];
+
+      const sumber = RAW_SUMBER.map((x) => ({ ...x }));
+
+      const jadwalRaw = [
+        ['2026-12-22', 'TWK - Nasionalisme', 161, 'Selesai'],
+        ['2026-12-23', 'TWK - Integritas', 0, 'Belum'],
+        ['2026-12-24', 'TWK - Bela Negara', 0, 'Belum'],
+        ['2026-12-25', 'TWK - 4 Konsensus: Pancasila', 0, 'Belum'],
+        ['2026-12-26', 'TWK - 4 Konsensus: UUD 1945', 0, 'Belum'],
+        ['2026-12-27', 'TWK - 4 Konsensus: NKRI', 0, 'Belum'],
+        ['2026-12-28', 'TWK - 4 Konsensus: Bhinneka Tunggal Ika', 0, 'Belum'],
+        ['2026-12-29', 'TWK - Bahasa Indonesia', 0, 'Belum'],
+        ['2026-12-30', 'TRYOUT TWK', 0, 'Belum'],
+        ['2026-12-31', 'TIU Verbal - Silogisme', 0, 'Belum'],
+        ['2027-01-01', 'TIU Verbal - Penalaran Induktif', 0, 'Belum'],
+        ['2027-01-02', 'TIU Verbal - Analitis', 0, 'Belum'],
+        ['2027-01-03', 'TIU Numerik - Berhitung', 0, 'Belum'],
+        ['2027-01-04', 'TIU Numerik - Suku ke-', 0, 'Belum'],
+        ['2027-01-05', 'TIU Numerik - Pecahan & Desimal', 0, 'Belum'],
+        ['2027-01-06', 'TIU Numerik - Perbandingan', 0, 'Belum'],
+        ['2027-01-07', 'TIU Numerik - Deret Angka', 0, 'Belum'],
+        ['2027-01-08', 'TIU Numerik - Perbandingan Kuantitatif', 0, 'Belum'],
+        ['2027-01-09', 'TIU Numerik - Soal Cerita', 0, 'Belum'],
+        ['2027-01-10', 'TIU Figural - Serial', 0, 'Belum'],
+        ['2027-01-11', 'TIU Figural - Analogi', 0, 'Belum'],
+        ['2027-01-12', 'TIU Figural - Penalaran Matriks', 0, 'Belum'],
+        ['2027-01-13', 'TRYOUT TIU', 0, 'Belum'],
+        ['2027-01-14', 'TKP - Pelayanan Publik', 0, 'Belum'],
+        ['2027-01-15', 'TKP - Jejaring Kerja', 0, 'Belum'],
+        ['2027-01-16', 'TKP - Sosial Budaya', 0, 'Belum'],
+        ['2027-01-17', 'TKP - Adaptasi TIK', 0, 'Belum'],
+        ['2027-01-18', 'TKP - Profesionalisme', 0, 'Belum'],
+        ['2027-01-19', 'TKP - Anti Radikalisme', 0, 'Belum'],
+        ['2027-01-20', 'TRYOUT TKP', 0, 'Belum']
+      ];
+      const jadwal = jadwalRaw.map((r, i) => {
+        const topik = r[1];
+        const kategori = topik.startsWith('TRYOUT')
+          ? 'TRYOUT'
+          : topik.startsWith('TIU')
+            ? 'TIU'
+            : topik.startsWith('TKP')
+              ? 'TKP'
+              : 'TWK';
+        return {
+          id: `j-${i + 1}`,
+          day: i + 1,
+          tanggal: r[0],
+          kategori,
+          topik,
+          menit: r[2],
+          status: r[3],
+          catatan: ''
+        };
+      });
+
+      const checklist = progress.map((p) => ({
+        id: p.id,
+        kategori: p.kategori,
+        submateri: p.submateri,
+        youtube: p.id === 1,
+        buku: p.id === 1,
+        latihan: p.id === 1
+      }));
+
+      const catatan = [
+        {
+          id: 'c1',
+          tanggal: '2026-12-22',
+          kategori: 'TWK',
+          topik: 'Nasionalisme',
+          points: [
+            'Urutannya: cinta tanah air (sayang & bangga), nasionalisme, patriotisme (berani rela berkorban), bela negara (kewajiban warga).',
+            'Renan (mau), Bauer (nasib), Kohn (setia).',
+            'Budi Utomo (08), Sumpah Pemuda (28), Proklamasi (45).',
+            'Chauvinisme (overproud hingga merendahkan yang lain).',
+            'Identitas nasional: bahasa, bendera, lagu, lambang, budaya.',
+            'Pasal 36: Bahasa Indonesia sebagai bahasa negara.',
+            'Pasal 32 ayat 2: pemeliharaan bahasa daerah.',
+            'Alinea 2: merdeka, bersatu, berdaulat, adil, dan makmur.',
+            'Alinea 4: mencerdaskan kehidupan bangsa.',
+            'UU 24/2009 mengutamakan Bahasa Indonesia di ruang publik tanpa melarang aksara lokal maupun bahasa asing sebagai pendamping.'
+          ]
+        },
+        {
+          id: 'c2',
+          tanggal: '2026-12-23',
+          kategori: 'TWK',
+          topik: 'Integritas',
+          points: [
+            'Integritas itu soal konsisten: pikiran, ucapan, dan tindakan sama, termasuk saat tidak ada yang lihat.'
+          ]
+        }
+      ];
+
+      const tryout = Array.from({ length: 17 }, (_, i) => ({
+        id: i + 1,
+        name: `TO ${i + 1}`,
+        tanggal: '',
+        twk: '',
+        tiu: '',
+        tkp: '',
+        evaluasi: ''
+      }));
+
+      return {
+        targets: { twk: 100, tiu: 130, tkp: 190 },
+        progress,
+        sumber,
+        jadwal,
+        checklist,
+        catatan,
+        tryout
+      };
+    }
+
+    function parseBullets(rawOrPoints) {
+      if (Array.isArray(rawOrPoints)) {
+        return rawOrPoints.map((p) => String(p ?? '').replace(/^[\s•\-*]+/, '').trim()).filter(Boolean);
+      }
+      if (typeof rawOrPoints === 'string') {
+        return rawOrPoints
+          .split(/\r?\n/)
+          .map((line) => line.replace(/^[\s•\-*]+/, '').trim())
+          .filter(Boolean);
+      }
+      return [];
+    }
+
+    function normalizeJadwalKategori(item) {
+      if (item.kategori) return item.kategori;
+      const topik = String(item.topik || '');
+      if (topik.startsWith('TRYOUT')) return 'TRYOUT';
+      if (topik.startsWith('TIU')) return 'TIU';
+      if (topik.startsWith('TKP')) return 'TKP';
+      return 'TWK';
+    }
+
+    function sortAndRenumberJadwal() {
+      state.jadwal.sort((a, b) => {
+        const da = String(a.tanggal || '9999-12-31');
+        const db = String(b.tanggal || '9999-12-31');
+        if (da !== db) return da.localeCompare(db);
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
+      state.jadwal.forEach((j, idx) => {
+        j.day = idx + 1;
+        j.kategori = normalizeJadwalKategori(j);
+      });
+    }
+
+    function formatIndoDateShort(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+      const mIdx = Number(parts[1]) - 1;
+      return `${Number(parts[2])} ${months[mIdx] || parts[1]} ${parts[0]}`;
+    }
+
+    function normalizeLoadedState(parsed) {
+      const base = buildDefaultData();
+      const merged = { ...base, ...parsed };
+      if (Array.isArray(merged.catatan)) {
+        merged.catatan = merged.catatan.map((c, idx) => ({
+          id: c.id || `c-${idx + 1}`,
+          tanggal: c.tanggal || '',
+          kategori: c.kategori || 'TWK',
+          topik: c.topik || '',
+          points: parseBullets(c.points ?? c.isi ?? '')
+        }));
+      }
+      if (Array.isArray(merged.jadwal)) {
+        merged.jadwal = merged.jadwal.map((j, idx) => ({
+          id: j.id || `j-${idx + 1}`,
+          day: idx + 1,
+          tanggal: j.tanggal || '',
+          kategori: normalizeJadwalKategori(j),
+          topik: j.topik || '',
+          menit: Number(j.menit) || 0,
+          status: ['Belum', 'Berlangsung', 'Selesai'].includes(j.status) ? j.status : 'Belum',
+          catatan: j.catatan || ''
+        }));
+      }
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.progress)) return normalizeLoadedState(parsed);
+        }
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          const legacyRaw = localStorage.getItem(legacyKey);
+          if (legacyRaw) {
+            const parsed = JSON.parse(legacyRaw);
+            if (parsed && Array.isArray(parsed.progress)) return normalizeLoadedState(parsed);
+          }
+        }
+      } catch (e) {}
+      return buildDefaultData();
+    }
+
+    let state = loadState();
+
+    function setSaveBadge(color, text) {
+      const el = document.getElementById('saveStatus');
+      if (el) {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${color}"></span> ${text}`;
+      }
+    }
+
+    function timeNowStr() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    }
+
+    function saveState(msg = 'Auto-saved') {
+      const ts = timeNowStr();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setSaveBadge('bg-emerald-500', `${msg} (${ts})`);
+      } catch (e) {
+        setSaveBadge('bg-amber-500', 'Browser membatasi penyimpanan');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `${type === 'error' ? 'bg-rose-700' : 'bg-[#18181B]'} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium pointer-events-auto fade-in`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function switchTab(name) {
+      ['dashboard', 'progress', 'sumber', 'jadwal', 'checklist', 'catatan', 'tryout'].forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (t === name) {
+          btn.className = 'tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer';
+          view.classList.remove('hidden');
+        } else {
+          btn.className = 'tab-btn tab-idle px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer';
+          view.classList.add('hidden');
+        }
+      });
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // DASHBOARD
+    function renderDashboard() {
+      const total = state.progress.length;
+      const belum = state.progress.filter((p) => p.status === 'Belum dipelajari').length;
+      const sedang = state.progress.filter((p) => p.status === 'Sedang dipelajari').length;
+      const dipahami = state.progress.filter((p) => p.status === 'Sudah dipahami').length;
+      const dikuasai = state.progress.filter((p) => p.status === 'Dikuasai').length;
+      const pct = total ? Math.round((dikuasai / total) * 100) : 0;
+
+      document.getElementById('dashProgressPct').textContent = `${pct}%`;
+      document.getElementById('dashProgressSub').textContent = `(${dikuasai}/${total})`;
+      document.getElementById('dashProgressBar').style.width = `${pct}%`;
+      document.getElementById('dashBelumCount').textContent = `${belum}/${total}`;
+      document.getElementById('dashSedangCount').textContent = `${sedang}/${total}`;
+      document.getElementById('dashDipahamiCount').textContent = `${dipahami}/${total}`;
+      document.getElementById('dashDikuasaiCount').textContent = `${dikuasai}/${total}`;
+
+      const completedTOs = state.tryout.filter((t) => t.twk !== '' && t.tiu !== '' && t.tkp !== '');
+      document.getElementById('dashToCount').textContent = `${completedTOs.length} / ${state.tryout.length}`;
+      if (completedTOs.length) {
+        const totals = completedTOs.map((t) => Number(t.twk) + Number(t.tiu) + Number(t.tkp));
+        const avg = (totals.reduce((a, b) => a + b, 0) / totals.length).toFixed(1);
+        document.getElementById('dashToAvg').textContent = avg;
+      } else {
+        document.getElementById('dashToAvg').textContent = '—';
+      }
+
+      document.getElementById('dashKategoriBody').innerHTML = ['TWK', 'TIU', 'TKP'].map((k) => {
+        const rows = state.progress.filter((p) => p.kategori === k);
+        const sd = rows.filter((p) => p.status === 'Sedang dipelajari').length;
+        const dp = rows.filter((p) => p.status === 'Sudah dipahami').length;
+        const dk = rows.filter((p) => p.status === 'Dikuasai').length;
+        const kp = rows.length ? Math.round((dk / rows.length) * 100) : 0;
+        return `
+          <tr>
+            <td class="py-3 pr-4 font-bold text-[#18181B]">${k}</td>
+            <td class="py-3 px-3 text-center text-[#52525B]">${rows.length}</td>
+            <td class="py-3 px-3 text-center"><span class="badge-pink px-2 py-0.5 rounded-full text-xs font-bold">${sd}</span></td>
+            <td class="py-3 px-3 text-center"><span class="badge-pink px-2 py-0.5 rounded-full text-xs font-bold">${dp}</span></td>
+            <td class="py-3 px-3 text-center"><span class="badge-pink px-2 py-0.5 rounded-full text-xs font-bold">${dk}</span></td>
+            <td class="py-3 pl-3">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 rounded-full bg-[#FCE4EC] overflow-hidden">
+                  <div class="h-full bg-[#D81B60] rounded-full" style="width:${kp}%"></div>
+                </div>
+                <span class="text-xs font-bold w-9 text-right">${kp}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const jDone = state.jadwal.filter((j) => j.status === 'Selesai').length;
+      const jBerlangsung = state.jadwal.filter((j) => j.status === 'Berlangsung').length;
+      const jBelum = state.jadwal.filter((j) => j.status === 'Belum').length;
+      const jPct = state.jadwal.length ? ((jDone / state.jadwal.length) * 100).toFixed(1) : '0.0';
+      document.getElementById('dashJadwalDone').textContent = jDone;
+      document.getElementById('dashJadwalBerlangsung').textContent = jBerlangsung;
+      document.getElementById('dashJadwalBelum').textContent = jBelum;
+      document.getElementById('dashJadwalPct').textContent = `${jPct}%`;
+      document.getElementById('dashJadwalBar').style.width = `${jPct}%`;
+      if (state.jadwal.length) {
+        const firstD = formatIndoDateShort(state.jadwal[0].tanggal);
+        const lastD = formatIndoDateShort(state.jadwal[state.jadwal.length - 1].tanggal);
+        document.getElementById('dashJadwalRange').textContent = `Otomatis dihitung dari tab Jadwal (${firstD} – ${lastD})`;
+      }
+
+      const lastTO = completedTOs.length ? completedTOs[completedTOs.length - 1] : null;
+      const tTwk = Number(state.targets.twk) || 0;
+      const tTiu = Number(state.targets.tiu) || 0;
+      const tTkp = Number(state.targets.tkp) || 0;
+      const tTotal = tTwk + tTiu + tTkp;
+      const rowsTarget = [
+        { key: 'twk', label: 'TWK', pg: 65, target: tTwk, last: lastTO ? Number(lastTO.twk) : null, editable: true },
+        { key: 'tiu', label: 'TIU', pg: 80, target: tTiu, last: lastTO ? Number(lastTO.tiu) : null, editable: true },
+        { key: 'tkp', label: 'TKP', pg: 166, target: tTkp, last: lastTO ? Number(lastTO.tkp) : null, editable: true },
+        { key: 'total', label: 'Total Skor', pg: 311, target: tTotal, last: lastTO ? (Number(lastTO.twk) + Number(lastTO.tiu) + Number(lastTO.tkp)) : null, editable: false }
+      ];
+      document.getElementById('dashTargetBody').innerHTML = rowsTarget.map((r) => {
+        const diff = r.last !== null ? r.last - r.target : null;
+        const diffText = diff === null ? '—' : (diff >= 0 ? `+${diff}` : `${diff}`);
+        const diffCls = diff === null ? 'text-[#71717A]' : (diff >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold');
+        return `
+          <tr class="${r.key === 'total' ? 'bg-[#FFF8FB] font-bold' : ''}">
+            <td class="py-3 px-3">${r.label}</td>
+            <td class="py-3 px-3 text-center"><span class="badge-sky px-2.5 py-0.5 rounded-full text-xs font-bold">${r.pg}</span></td>
+            <td class="py-3 px-3 text-center">
+              ${r.editable
+                ? `<input type="number" value="${r.target}" onchange="updateTarget('${r.key}', this.value)" class="w-20 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] focus:border-[#D81B60] outline-none font-bold" />`
+                : `<span class="text-[#D81B60] font-extrabold">${r.target}</span>`}
+            </td>
+            <td class="py-3 px-3 text-center font-semibold">${r.last !== null ? r.last : '—'}</td>
+            <td class="py-3 px-3 text-center ${diffCls}">${diffText}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateTarget(key, val) {
+      state.targets[key] = Number(val) || 0;
+      saveState();
+      renderDashboard();
+    }
+
+    // PROGRESS
+    function renderProgress() {
+      const q = document.getElementById('progSearch').value.trim().toLowerCase();
+      const kat = document.getElementById('progKategori').value;
+      const st = document.getElementById('progStatus').value;
+
+      const filtered = state.progress.filter((p) => {
+        if (kat !== 'ALL' && p.kategori !== kat) return false;
+        if (st !== 'ALL' && p.status !== st) return false;
+        if (q && !p.submateri.toLowerCase().includes(q) && !p.kategori.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('progCountLabel').textContent = `${filtered.length} submateri`;
+
+      document.getElementById('progressBody').innerHTML = filtered.map((p) => {
+        const akurasi = p.soal > 0 ? `${((p.benar / p.soal) * 100).toFixed(1)}%` : '0.0%';
+        return `
+          <tr class="hover:bg-[#FFF9FC]">
+            <td class="py-3 px-4 text-center text-[#71717A] font-medium">${p.id}</td>
+            <td class="py-3 px-3"><span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">${p.kategori}</span></td>
+            <td class="py-3 px-3 font-semibold text-[#18181B]">${esc(p.submateri)}</td>
+            <td class="py-3 px-3">
+              <select onchange="updateProgress(${p.id}, 'status', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer badge-pink">
+                <option value="Belum dipelajari" ${p.status === 'Belum dipelajari' ? 'selected' : ''}>Belum dipelajari</option>
+                <option value="Sedang dipelajari" ${p.status === 'Sedang dipelajari' ? 'selected' : ''}>Sedang dipelajari</option>
+                <option value="Sudah dipahami" ${p.status === 'Sudah dipahami' ? 'selected' : ''}>Sudah dipahami</option>
+                <option value="Dikuasai" ${p.status === 'Dikuasai' ? 'selected' : ''}>Dikuasai</option>
+              </select>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <input type="number" min="0" value="${p.soal}" onchange="updateProgress(${p.id}, 'soal', this.value)" class="w-20 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] focus:border-[#D81B60] outline-none" />
+            </td>
+            <td class="py-3 px-3 text-center">
+              <input type="number" min="0" value="${p.benar}" onchange="updateProgress(${p.id}, 'benar', this.value)" class="w-16 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] focus:border-[#D81B60] outline-none" />
+            </td>
+            <td class="py-3 px-4 text-center font-bold text-[#AD1457]">${akurasi}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateProgress(id, field, val) {
+      const item = state.progress.find((p) => p.id === id);
+      if (!item) return;
+      item[field] = field === 'status' ? val : (Number(val) || 0);
+      saveState();
+      renderProgress();
+      renderDashboard();
+    }
+
+    // SUMBER
+    function renderSumber() {
+      const q = document.getElementById('sumberSearch').value.trim().toLowerCase();
+      const kat = document.getElementById('sumberKategori').value;
+      const slot = document.getElementById('sumberSlot').value;
+
+      const filtered = state.sumber.filter((v) => {
+        if (kat !== 'ALL' && v.kat !== kat) return false;
+        if (slot !== 'ALL' && v.slot !== slot) return false;
+        if (q && !v.title.toLowerCase().includes(q) && !v.sub.toLowerCase().includes(q) && !v.ch.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const checkedCount = state.sumber.filter((v) => v.checked).length;
+      document.getElementById('sumberStats').textContent = `${checkedCount} / ${state.sumber.length} video selesai`;
+
+      document.getElementById('sumberBody').innerHTML = filtered.map((v) => {
+        const href = buildSumberHref(v);
+        return `
+          <tr class="hover:bg-[#FFF9FC]">
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" ${v.checked ? 'checked' : ''} onchange="toggleSumber('${v.id}', this.checked)" class="w-4 h-4 accent-[#D81B60] cursor-pointer" />
+            </td>
+            <td class="py-3 px-3 text-center text-[#71717A] font-semibold">${v.no}</td>
+            <td class="py-3 px-3"><span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">${v.kat}</span></td>
+            <td class="py-3 px-3 font-medium text-[#18181B]">${esc(v.sub)}</td>
+            <td class="py-3 px-3 text-center"><span class="${v.slot === 'A' ? 'badge-sky' : 'badge-yellow'} text-[11px] font-bold px-2 py-0.5 rounded-full">${v.slot}</span></td>
+            <td class="py-3 px-3 text-xs font-semibold text-[#52525B]">${esc(v.ch)}</td>
+            <td class="py-3 px-3">
+              ${href
+                ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="text-[#D81B60] hover:underline font-semibold ${v.checked ? 'line-through opacity-60' : ''}">${esc(v.title)} &nearr;</a>`
+                : `<span class="font-semibold ${v.checked ? 'line-through opacity-60' : ''}">${esc(v.title)}</span>`}
+            </td>
+            <td class="py-3 px-3 text-center">
+              <button onclick="deleteSumber('${v.id}')" class="text-xs px-2 py-1 rounded-lg hover:bg-rose-100 text-rose-700 cursor-pointer" title="Hapus">&#128465;</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleSumber(id, checked) {
+      const v = state.sumber.find((x) => x.id === id);
+      if (!v) return;
+      v.checked = checked;
+      saveState();
+      renderSumber();
+    }
+
+    function deleteSumber(id) {
+      state.sumber = state.sumber.filter((x) => x.id !== id);
+      saveState();
+      renderSumber();
+    }
+
+    function openSumberModal() { openModal('sumberModal'); }
+    function saveSumber(e) {
+      e.preventDefault();
+      const kat = document.getElementById('sKat').value;
+      const slot = document.getElementById('sSlot').value;
+      const sub = document.getElementById('sSub').value.trim();
+      const ch = document.getElementById('sCh').value.trim();
+      const title = document.getElementById('sTitle').value.trim();
+      const vid = document.getElementById('sVid').value.trim();
+      const maxNo = state.sumber.reduce((m, x) => Math.max(m, Number(x.no) || 0), 0);
+      state.sumber.push({
+        id: 's-' + Date.now(),
+        no: maxNo + 1,
+        kat,
+        sub,
+        slot,
+        ch,
+        title,
+        vid,
+        si: '',
+        watch: Boolean(vid),
+        t: '',
+        checked: false
+      });
+      saveState();
+      closeModal('sumberModal');
+      e.target.reset();
+      renderSumber();
+      showToast('Video sumber ditambahkan.');
+    }
+
+    // JADWAL
+    function renderJadwal() {
+      sortAndRenumberJadwal();
+      const filterStatus = document.getElementById('jadwalStatusFilter')?.value || 'ALL';
+      const done = state.jadwal.filter((j) => j.status === 'Selesai').length;
+      document.getElementById('jadwalStats').textContent = `${done} / ${state.jadwal.length} Selesai`;
+      if (state.jadwal.length) {
+        const firstD = formatIndoDateShort(state.jadwal[0].tanggal);
+        const lastD = formatIndoDateShort(state.jadwal[state.jadwal.length - 1].tanggal);
+        document.getElementById('jadwalRangeText').textContent = `${firstD} – ${lastD} • Otomatis terurut berdasarkan tanggal`;
+      }
+
+      const filtered = state.jadwal.filter((j) => filterStatus === 'ALL' || j.status === filterStatus);
+      document.getElementById('jadwalBody').innerHTML = filtered.map((j) => `
+        <tr class="hover:bg-[#FFF9FC]">
+          <td class="py-2.5 px-3 text-center font-bold text-[#71717A]">${j.day}</td>
+          <td class="py-2.5 px-3 text-xs font-semibold text-[#52525B] whitespace-nowrap">${esc(j.tanggal)}</td>
+          <td class="py-2.5 px-3"><span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">${esc(j.kategori)}</span></td>
+          <td class="py-2.5 px-3 font-semibold ${j.kategori === 'TRYOUT' ? 'text-[#D81B60]' : 'text-[#18181B]'}">${esc(j.topik)}</td>
+          <td class="py-2.5 px-3 text-center">
+            <input type="number" min="0" value="${j.menit}" onchange="updateJadwal('${j.id}', 'menit', this.value)" class="w-20 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] focus:border-[#D81B60] outline-none" />
+          </td>
+          <td class="py-2.5 px-3">
+            <select onchange="updateJadwal('${j.id}', 'status', this.value)" class="w-full px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer badge-pink">
+              <option value="Belum" ${j.status === 'Belum' ? 'selected' : ''}>Belum</option>
+              <option value="Berlangsung" ${j.status === 'Berlangsung' ? 'selected' : ''}>Berlangsung</option>
+              <option value="Selesai" ${j.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+          </td>
+          <td class="py-2.5 px-3">
+            <input type="text" value="${esc(j.catatan)}" placeholder="Catatan..." onchange="updateJadwal('${j.id}', 'catatan', this.value)" class="w-full px-2 py-1 rounded-lg border border-transparent hover:border-[#F3DFE7] focus:border-[#D81B60] outline-none text-xs" />
+          </td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap">
+            <button onclick="openJadwalModal('${j.id}')" class="px-2 py-1 rounded-lg hover:bg-[#FCE4EC] text-xs cursor-pointer" title="Edit">&#9998;</button>
+            <button onclick="deleteJadwal('${j.id}')" class="px-2 py-1 rounded-lg hover:bg-rose-100 text-rose-700 text-xs cursor-pointer" title="Hapus">&#128465;</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateJadwal(id, field, val) {
+      const j = state.jadwal.find((x) => x.id === id);
+      if (!j) return;
+      j[field] = field === 'menit' ? (Number(val) || 0) : val;
+      sortAndRenumberJadwal();
+      saveState();
+      renderJadwal();
+      renderDashboard();
+    }
+
+    function openJadwalModal(id = null) {
+      document.getElementById('jId').value = '';
+      document.getElementById('jTanggal').value = '2026-12-24';
+      document.getElementById('jKategori').value = 'TWK';
+      document.getElementById('jTopik').value = '';
+      document.getElementById('jMenit').value = '0';
+      document.getElementById('jStatus').value = 'Belum';
+      document.getElementById('jCatatan').value = '';
+      document.getElementById('jadwalModalTitle').textContent = 'Tambah Jadwal';
+      if (id) {
+        const j = state.jadwal.find((x) => x.id === id);
+        if (j) {
+          document.getElementById('jadwalModalTitle').textContent = 'Edit Jadwal';
+          document.getElementById('jId').value = j.id;
+          document.getElementById('jTanggal').value = j.tanggal || '';
+          document.getElementById('jKategori').value = normalizeJadwalKategori(j);
+          document.getElementById('jTopik').value = j.topik || '';
+          document.getElementById('jMenit').value = Number(j.menit) || 0;
+          document.getElementById('jStatus').value = j.status || 'Belum';
+          document.getElementById('jCatatan').value = j.catatan || '';
+        }
+      }
+      openModal('jadwalModal');
+    }
+
+    function saveJadwalModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('jId').value;
+      const payload = {
+        tanggal: document.getElementById('jTanggal').value,
+        kategori: document.getElementById('jKategori').value,
+        topik: document.getElementById('jTopik').value.trim(),
+        menit: Number(document.getElementById('jMenit').value) || 0,
+        status: document.getElementById('jStatus').value,
+        catatan: document.getElementById('jCatatan').value.trim()
+      };
+      if (id) {
+        const idx = state.jadwal.findIndex((x) => x.id === id);
+        if (idx !== -1) state.jadwal[idx] = { ...state.jadwal[idx], ...payload };
+        showToast('Jadwal diperbarui & diurutkan ulang.');
+      } else {
+        state.jadwal.push({ id: 'j-' + Date.now(), day: state.jadwal.length + 1, ...payload });
+        showToast('Jadwal ditambahkan & diurutkan ulang.');
+      }
+      sortAndRenumberJadwal();
+      saveState();
+      closeModal('jadwalModal');
+      renderJadwal();
+      renderDashboard();
+    }
+
+    function deleteJadwal(id) {
+      state.jadwal = state.jadwal.filter((x) => x.id !== id);
+      sortAndRenumberJadwal();
+      saveState();
+      renderJadwal();
+      renderDashboard();
+      showToast('Jadwal dihapus & diurutkan ulang.');
+    }
+
+    // CHECKLIST
+    function renderChecklist() {
+      const totalBox = state.checklist.length * 3;
+      const doneBox = state.checklist.reduce((acc, c) => acc + (c.youtube ? 1 : 0) + (c.buku ? 1 : 0) + (c.latihan ? 1 : 0), 0);
+      const pct = totalBox ? ((doneBox / totalBox) * 100).toFixed(1) : '0.0';
+      document.getElementById('checklistOverallText').textContent = `${doneBox} / ${totalBox} (${pct}%)`;
+      document.getElementById('checklistOverallBar').style.width = `${pct}%`;
+
+      document.getElementById('checklistBody').innerHTML = state.checklist.map((c) => {
+        const count = (c.youtube ? 1 : 0) + (c.buku ? 1 : 0) + (c.latihan ? 1 : 0);
+        const cpct = Math.round((count / 3) * 100);
+        return `
+          <tr class="hover:bg-[#FFF9FC]">
+            <td class="py-3 px-3 text-center text-[#71717A]">${c.id}</td>
+            <td class="py-3 px-3"><span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">${c.kategori}</span></td>
+            <td class="py-3 px-3 font-semibold">${esc(c.submateri)}</td>
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" ${c.youtube ? 'checked' : ''} onchange="toggleChecklist(${c.id}, 'youtube', this.checked)" class="w-4 h-4 accent-[#D81B60] cursor-pointer" />
+            </td>
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" ${c.buku ? 'checked' : ''} onchange="toggleChecklist(${c.id}, 'buku', this.checked)" class="w-4 h-4 accent-[#D81B60] cursor-pointer" />
+            </td>
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" ${c.latihan ? 'checked' : ''} onchange="toggleChecklist(${c.id}, 'latihan', this.checked)" class="w-4 h-4 accent-[#D81B60] cursor-pointer" />
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 rounded-full bg-[#FCE4EC] overflow-hidden">
+                  <div class="h-full bg-[#D81B60] rounded-full transition-all duration-300" style="width:${cpct}%"></div>
+                </div>
+                <span class="text-xs font-bold w-9 text-right">${cpct}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleChecklist(id, field, checked) {
+      const item = state.checklist.find((c) => c.id === id);
+      if (!item) return;
+      item[field] = checked;
+      saveState();
+      renderChecklist();
+    }
+
+    // CATATAN
+    function renderCatatan() {
+      const q = document.getElementById('catatanSearch').value.trim().toLowerCase();
+      const kat = document.getElementById('catatanKategori').value;
+      const filtered = state.catatan.filter((c) => {
+        if (kat !== 'ALL' && c.kategori !== kat) return false;
+        const ptsText = parseBullets(c.points ?? c.isi ?? '').join(' ').toLowerCase();
+        if (q && !c.topik.toLowerCase().includes(q) && !ptsText.includes(q)) return false;
+        return true;
+      });
+      const list = document.getElementById('catatanList');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card p-8 text-center text-sm text-[#71717A] lg:col-span-2">Belum ada catatan yang cocok.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map((c) => {
+        const pts = parseBullets(c.points ?? c.isi ?? '');
+        const bulletsHtml = pts.length
+          ? `<ul class="list-disc pl-5 space-y-1.5 text-sm text-[#3F3F46] leading-relaxed marker:text-[#D81B60]">${pts.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>`
+          : `<p class="text-xs text-[#71717A] italic">Belum ada poin catatan.</p>`;
+        return `
+          <article class="card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">${c.kategori}</span>
+                  <span class="text-xs font-semibold text-[#71717A]">${esc(c.tanggal)}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="openCatatanModal('${c.id}')" class="px-2 py-1 rounded-lg hover:bg-[#FCE4EC] text-xs cursor-pointer">&#9998;</button>
+                  <button onclick="deleteCatatan('${c.id}')" class="px-2 py-1 rounded-lg hover:bg-rose-100 text-rose-700 text-xs cursor-pointer">&#128465;</button>
+                </div>
+              </div>
+              <h3 class="text-base font-extrabold text-[#18181B] mb-2.5">${esc(c.topik)}</h3>
+              ${bulletsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addCatatanBulletInput(value = '') {
+      const container = document.getElementById('cBulletsContainer');
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 bullet-row';
+      row.innerHTML = `
+        <span class="text-[#D81B60] font-extrabold text-base leading-none select-none">&bull;</span>
+        <input type="text" value="${esc(value)}" placeholder="Tulis poin catatan..." class="bullet-input flex-1 px-3 py-1.5 rounded-xl border border-[#F3DFE7] focus:border-[#D81B60] outline-none text-sm" />
+        <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1 rounded-lg hover:bg-rose-100 text-rose-700 text-xs cursor-pointer" title="Hapus poin">&times;</button>
+      `;
+      const input = row.querySelector('.bullet-input');
+      input.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          const nextRow = addCatatanBulletInput('');
+          nextRow.querySelector('.bullet-input')?.focus();
+        }
+      });
+      container.appendChild(row);
+      return row;
+    }
+
+    function openCatatanModal(id = null) {
+      document.getElementById('cId').value = '';
+      document.getElementById('cDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('cKat').value = 'TWK';
+      document.getElementById('cTopik').value = '';
+      const container = document.getElementById('cBulletsContainer');
+      container.innerHTML = '';
+      document.getElementById('catatanModalTitle').textContent = 'Tambah Catatan';
+      if (id) {
+        const c = state.catatan.find((x) => x.id === id);
+        if (c) {
+          document.getElementById('catatanModalTitle').textContent = 'Edit Catatan';
+          document.getElementById('cId').value = c.id;
+          document.getElementById('cDate').value = c.tanggal;
+          document.getElementById('cKat').value = c.kategori;
+          document.getElementById('cTopik').value = c.topik;
+          const pts = parseBullets(c.points ?? c.isi ?? '');
+          if (pts.length) {
+            pts.forEach((pt) => addCatatanBulletInput(pt));
+          } else {
+            addCatatanBulletInput('');
+          }
+        }
+      } else {
+        addCatatanBulletInput('');
+      }
+      openModal('catatanModal');
+    }
+
+    function saveCatatan(e) {
+      e.preventDefault();
+      const id = document.getElementById('cId').value;
+      const points = Array.from(document.querySelectorAll('#cBulletsContainer .bullet-input'))
+        .map((inp) => inp.value.replace(/^[\s•\-*]+/, '').trim())
+        .filter(Boolean);
+      const payload = {
+        tanggal: document.getElementById('cDate').value,
+        kategori: document.getElementById('cKat').value,
+        topik: document.getElementById('cTopik').value.trim(),
+        points
+      };
+      if (id) {
+        const idx = state.catatan.findIndex((x) => x.id === id);
+        if (idx !== -1) state.catatan[idx] = { ...state.catatan[idx], ...payload };
+        showToast('Catatan diperbarui.');
+      } else {
+        state.catatan.unshift({ id: 'c-' + Date.now(), ...payload });
+        showToast('Catatan ditambahkan.');
+      }
+      saveState();
+      closeModal('catatanModal');
+      renderCatatan();
+    }
+
+    function deleteCatatan(id) {
+      state.catatan = state.catatan.filter((x) => x.id !== id);
+      saveState();
+      renderCatatan();
+      showToast('Catatan dihapus.');
+    }
+
+    // TRY OUT
+    function renderTryout() {
+      document.getElementById('tryoutBody').innerHTML = state.tryout.map((t) => {
+        const filled = t.twk !== '' && t.tiu !== '' && t.tkp !== '';
+        const twk = Number(t.twk), tiu = Number(t.tiu), tkp = Number(t.tkp);
+        const total = filled ? (twk + tiu + tkp) : '—';
+        let badge = `<span class="badge-gray text-[11px] font-bold px-2.5 py-0.5 rounded-full">Belum diisi</span>`;
+        if (filled) {
+          const lulus = twk >= 65 && tiu >= 80 && tkp >= 166;
+          badge = lulus
+            ? `<span class="badge-green text-[11px] font-bold px-2.5 py-0.5 rounded-full">Lulus PG</span>`
+            : `<span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">Belum Lulus</span>`;
+        }
+        return `
+          <tr class="hover:bg-[#FFF9FC]">
+            <td class="py-2.5 px-4 font-bold text-[#18181B]">${t.name}</td>
+            <td class="py-2.5 px-3"><input type="date" value="${esc(t.tanggal)}" onchange="updateTO(${t.id}, 'tanggal', this.value)" class="px-2 py-1 rounded-lg border border-[#F3DFE7] text-xs outline-none focus:border-[#D81B60]" /></td>
+            <td class="py-2.5 px-3 text-center"><input type="number" min="0" max="150" placeholder="—" value="${esc(t.twk)}" onchange="updateTO(${t.id}, 'twk', this.value)" class="w-16 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] text-xs outline-none focus:border-[#D81B60]" /></td>
+            <td class="py-2.5 px-3 text-center"><input type="number" min="0" max="175" placeholder="—" value="${esc(t.tiu)}" onchange="updateTO(${t.id}, 'tiu', this.value)" class="w-16 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] text-xs outline-none focus:border-[#D81B60]" /></td>
+            <td class="py-2.5 px-3 text-center"><input type="number" min="0" max="225" placeholder="—" value="${esc(t.tkp)}" onchange="updateTO(${t.id}, 'tkp', this.value)" class="w-16 text-center px-2 py-1 rounded-lg border border-[#F3DFE7] text-xs outline-none focus:border-[#D81B60]" /></td>
+            <td class="py-2.5 px-3 text-center font-extrabold text-[#D81B60]">${total}</td>
+            <td class="py-2.5 px-3 text-center">${badge}</td>
+            <td class="py-2.5 px-3"><input type="text" placeholder="Catatan evaluasi..." value="${esc(t.evaluasi)}" onchange="updateTO(${t.id}, 'evaluasi', this.value)" class="w-full px-2 py-1 rounded-lg border border-transparent hover:border-[#F3DFE7] focus:border-[#D81B60] text-xs outline-none" /></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateTO(id, field, val) {
+      const t = state.tryout.find((x) => x.id === id);
+      if (!t) return;
+      t[field] = val;
+      saveState();
+      renderTryout();
+      renderDashboard();
+    }
+
+    // EXPORT / IMPORT / RESET
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'study-tracker-cpns.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Export JSON berhasil.');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (parsed && Array.isArray(parsed.progress)) {
+            state = normalizeLoadedState(parsed);
+            sortAndRenumberJadwal();
+            saveState('Imported');
+            renderAll();
+            showToast('Import JSON berhasil.');
+          } else {
+            showToast('Format JSON tidak valid.', 'error');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() { openModal('resetModal'); }
+    function confirmReset() {
+      state = buildDefaultData();
+      saveState('Reset');
+      closeModal('resetModal');
+      renderAll();
+      showToast('Data dikembalikan ke awal.');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderProgress();
+      renderSumber();
+      renderJadwal();
+      renderChecklist();
+      renderCatatan();
+      renderTryout();
+      setSaveBadge('bg-emerald-500', `Siap (${timeNowStr()})`);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderAll);
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
