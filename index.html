@@ -658,7 +658,6 @@
     const RAW_SUMBER = [
       { id: 's1', no: 1, kat: 'TWK', sub: 'Nasionalisme', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #23 - MATERIALS + QUESTIONS TWK NATIONALISM - YouTube', vid: 'hiC9cLxevTg', si: 'reeNNBsYJTsrJ5Jq', watch: false, t: '', checked: true },
       { id: 's2', no: 2, kat: 'TWK', sub: 'Integritas', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #22 - INTEGRITY TWK MATERIAL + QUESTIONS - YouTube', vid: 'Cvl4PL9ZUtU', si: 'S_veOexgm8-qSfCs', watch: false, t: '', checked: true },
-      { id: 's3', no: 2, kat: 'TWK', sub: 'Integritas', slot: 'A', ch: 'Dhedi R Ghazali', title: "SO THIS IS THE INTEGRITY TWK MODEL, IT'S SO EASY, BOSS!! - YouTube", vid: 'VMMV2VNyDJM', si: 'VVmmK9rmaoOBjtqx', watch: false, t: '', checked: false },
       { id: 's4', no: 3, kat: 'TWK', sub: 'Bela Negara', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #26 - TWK NATIONAL DEFENSE CONCEPT - YouTube', vid: 'pErwfen8kUM', si: 'y0O3xrMFFOgfmdmp', watch: false, t: '', checked: false },
       { id: 's5', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'COMPLETE DISCUSSION OF THE PILLARS OF THE NATION + PRACTICE QUESTIONS - YouTube', vid: 'HRl4OBGQYwQ', si: '', watch: true, t: '11s', checked: false },
       { id: 's6', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'SUREFIRE TIPS FOR ANSWERING TWK ON THE 1945 CONSTITUTION & STATE INSTITUTIONS - YouTube', vid: 'sFjbUuFmefg', si: 'UZgaGySk_yWu_3WG', watch: false, t: '', checked: false },
@@ -705,9 +704,9 @@
 
     function buildDefaultData() {
       const progress = [
-        { id: 1, kategori: 'TWK', submateri: 'Nasionalisme', status: 'Sudah dipahami', soal: 46, benar: 30 },
-        { id: 2, kategori: 'TWK', submateri: 'Integritas', status: 'Belum dipelajari', soal: 0, benar: 0 },
-        { id: 3, kategori: 'TWK', submateri: 'Bela Negara', status: 'Belum dipelajari', soal: 0, benar: 0 },
+        { id: 1, kategori: 'TWK', submateri: 'Nasionalisme', status: 'Dikuasai', soal: 46, benar: 30 },
+        { id: 2, kategori: 'TWK', submateri: 'Integritas', status: 'Dikuasai', soal: 28, benar: 25 },
+        { id: 3, kategori: 'TWK', submateri: 'Bela Negara', status: 'Sudah dipahami', soal: 48, benar: 35 },
         { id: 4, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan', status: 'Belum dipelajari', soal: 0, benar: 0 },
         { id: 5, kategori: 'TWK', submateri: 'Bahasa Indonesia', status: 'Belum dipelajari', soal: 0, benar: 0 },
         { id: 6, kategori: 'TIU', submateri: 'Verbal - Silogisme', status: 'Belum dipelajari', soal: 0, benar: 0 },
@@ -731,10 +730,10 @@
       const sumber = RAW_SUMBER.map((x) => ({ ...x }));
 
       const jadwalRaw = [
-        ['2026-12-22', 'TWK - Nasionalisme', 161, 'Selesai'],
-        ['2026-12-23', 'TWK - Integritas', 0, 'Belum'],
-        ['2026-12-24', 'TWK - Bela Negara', 0, 'Belum'],
-        ['2026-12-25', 'TWK - 4 Konsensus: Pancasila', 0, 'Belum'],
+        ['2026-12-22', 'TWK - Nasionalisme', 161, 'Selesai', ''],
+        ['2026-12-23', 'TWK - Integritas', 161, 'Selesai', ''],
+        ['2026-12-24', 'TWK - Bela Negara', 105, 'Berlangsung', 'sisa youtube'],
+        ['2026-12-25', 'TWK - 4 Konsensus: Pancasila', 0, 'Belum', ''],
         ['2026-12-26', 'TWK - 4 Konsensus: UUD 1945', 0, 'Belum'],
         ['2026-12-27', 'TWK - 4 Konsensus: NKRI', 0, 'Belum'],
         ['2026-12-28', 'TWK - 4 Konsensus: Bhinneka Tunggal Ika', 0, 'Belum'],
@@ -744,23 +743,7 @@
         ['2027-01-01', 'TIU Verbal - Penalaran Induktif', 0, 'Belum'],
         ['2027-01-02', 'TIU Verbal - Analitis', 0, 'Belum'],
         ['2027-01-03', 'TIU Numerik - Berhitung', 0, 'Belum'],
-        ['2027-01-04', 'TIU Numerik - Suku ke-', 0, 'Belum'],
-        ['2027-01-05', 'TIU Numerik - Pecahan & Desimal', 0, 'Belum'],
-        ['2027-01-06', 'TIU Numerik - Perbandingan', 0, 'Belum'],
-        ['2027-01-07', 'TIU Numerik - Deret Angka', 0, 'Belum'],
-        ['2027-01-08', 'TIU Numerik - Perbandingan Kuantitatif', 0, 'Belum'],
-        ['2027-01-09', 'TIU Numerik - Soal Cerita', 0, 'Belum'],
-        ['2027-01-10', 'TIU Figural - Serial', 0, 'Belum'],
-        ['2027-01-11', 'TIU Figural - Analogi', 0, 'Belum'],
-        ['2027-01-12', 'TIU Figural - Penalaran Matriks', 0, 'Belum'],
-        ['2027-01-13', 'TRYOUT TIU', 0, 'Belum'],
-        ['2027-01-14', 'TKP - Pelayanan Publik', 0, 'Belum'],
-        ['2027-01-15', 'TKP - Jejaring Kerja', 0, 'Belum'],
-        ['2027-01-16', 'TKP - Sosial Budaya', 0, 'Belum'],
-        ['2027-01-17', 'TKP - Adaptasi TIK', 0, 'Belum'],
-        ['2027-01-18', 'TKP - Profesionalisme', 0, 'Belum'],
-        ['2027-01-19', 'TKP - Anti Radikalisme', 0, 'Belum'],
-        ['2027-01-20', 'TRYOUT TKP', 0, 'Belum']
+        ['2027-01-20', 'TRYOUT TKP', 0, 'Belum', '']
       ];
       const jadwal = jadwalRaw.map((r, i) => {
         const topik = r[1];
@@ -779,7 +762,7 @@
           topik,
           menit: r[2],
           status: r[3],
-          catatan: ''
+          catatan: r[4] || ''
         };
       });
 
@@ -787,12 +770,25 @@
         id: p.id,
         kategori: p.kategori,
         submateri: p.submateri,
-        youtube: p.id === 1,
-        buku: p.id === 1,
-        latihan: p.id === 1
+        youtube: p.id === 1 || p.id === 2,
+        buku: p.id === 1 || p.id === 2 || p.id === 3,
+        latihan: p.id === 1 || p.id === 2 || p.id === 3
       }));
 
       const catatan = [
+        {
+          id: 'c-1798168488743',
+          tanggal: '2026-12-24',
+          kategori: 'TWK',
+          topik: 'Bela Negara',
+          points: [
+            'Pasal 27 ayat 3 UUD 1945 : setiap warga negara berhak dan wajib Ikut serta dalam pembelaan negara.',
+            'Pasal 30 ayat 1 UUD 1945 : hak dan kewajiban ikut serta dalam pertahanan dan keamanan negara.',
+            'UU 3/2002 : pertahanan negara.',
+            'UU 23/2019 : pengelolaan sumber daya nasional untuk pertahanan negara.',
+            '5 nilai bela negara (Cin-Sa-Ya-Re-Mam) : Cinta tanah air, sadar berbangsa dan bernegara, yakin Pancasila, rela berkorban, kemampuan awal bela negara.'
+          ]
+        },
         {
           id: 'c1',
           tanggal: '2026-12-22',
@@ -817,7 +813,10 @@
           kategori: 'TWK',
           topik: 'Integritas',
           points: [
-            'Integritas itu soal konsisten: pikiran, ucapan, dan tindakan sama, termasuk saat tidak ada yang lihat.'
+            'Integritas itu soal konsisten: pikiran, ucapan, dan tindakan sama, termasuk saat tidak ada yang lihat.',
+            'Gratifikasi : wajib lapor max 30 hari kerja.',
+            '9 nilai KPK : Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil.',
+            'Nilai dasar ASN (BerAKHLAK) : Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.'
           ]
         }
       ];
@@ -907,37 +906,44 @@
           kategori: normalizeJadwalKategori(j),
           topik: j.topik || '',
           menit: Number(j.menit) || 0,
-          status: ['Belum', 'Berlangsung', 'Selesai'].includes(j.status) ? j.status : 'Belum',
+          status: j.status || 'Belum',
           catatan: j.catatan || ''
         }));
       }
       return merged;
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.progress)) return normalizeLoadedState(parsed);
-        }
-        for (const legacyKey of LEGACY_STORAGE_KEYS) {
-          const legacyRaw = localStorage.getItem(legacyKey);
-          if (legacyRaw) {
-            const parsed = JSON.parse(legacyRaw);
-            if (parsed && Array.isArray(parsed.progress)) return normalizeLoadedState(parsed);
-          }
-        }
-      } catch (e) {}
-      return buildDefaultData();
+    let state = buildDefaultData();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY) || LEGACY_STORAGE_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.progress)) state = normalizeLoadedState(parsed);
+      }
+    } catch (e) {}
+
+    function setSaveBadge(dotClass, text) {
+      const el = document.getElementById('saveStatus');
+      if (!el) return;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span> ${esc(text)}`;
+    }
+      });
+      if (afterRow && afterRow.parentElement === container) {
+        afterRow.insertAdjacentElement('afterend', row);
+      } else {
+        container.appendChild(row);
+      }
+      return row;
     }
 
-    let state = loadState();
-
-    function setSaveBadge(color, text) {
-      const el = document.getElementById('saveStatus');
-      if (el) {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full ${color}"></span> ${text}`;
+    function moveCatatanBullet(btn, direction) {
+      const row = btn.closest('.bullet-row');
+      const container = document.getElementById('cBulletsContainer');
+      if (!row || !container) return;
+      if (direction === -1 && row.previousElementSibling) {
+        container.insertBefore(row, row.previousElementSibling);
+      } else if (direction === 1 && row.nextElementSibling) {
+        container.insertBefore(row.nextElementSibling, row);
       }
     }
 
@@ -1477,30 +1483,30 @@
               </div>
               <h3 class="text-base font-extrabold text-[#18181B] mb-2.5">${esc(c.topik)}</h3>
               ${bulletsHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function addCatatanBulletInput(value = '') {
+    function addCatatanBulletInput(value = '', afterRow = null) {
       const container = document.getElementById('cBulletsContainer');
       const row = document.createElement('div');
-      row.className = 'flex items-center gap-2 bullet-row';
+      row.className = 'flex items-center gap-1.5 bullet-row';
       row.innerHTML = `
         <span class="text-[#D81B60] font-extrabold text-base leading-none select-none">&bull;</span>
         <input type="text" value="${esc(value)}" placeholder="Tulis poin catatan..." class="bullet-input flex-1 px-3 py-1.5 rounded-xl border border-[#F3DFE7] focus:border-[#D81B60] outline-none text-sm" />
+        <button type="button" onclick="moveCatatanBullet(this, -1)" class="px-1.5 py-1 rounded-lg hover:bg-[#FCE4EC] text-[#52525B] text-xs cursor-pointer" title="Geser naik">&uarr;</button>
+        <button type="button" onclick="moveCatatanBullet(this, 1)" class="px-1.5 py-1 rounded-lg hover:bg-[#FCE4EC] text-[#52525B] text-xs cursor-pointer" title="Geser turun">&darr;</button>
         <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1 rounded-lg hover:bg-rose-100 text-rose-700 text-xs cursor-pointer" title="Hapus poin">&times;</button>
       `;
       const input = row.querySelector('.bullet-input');
       input.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter') {
           ev.preventDefault();
-          const nextRow = addCatatanBulletInput('');
+          const nextRow = addCatatanBulletInput('', row);
           nextRow.querySelector('.bullet-input')?.focus();
         }
       });
-      container.appendChild(row);
+      if (afterRow && afterRow.parentElement === container) {
+        afterRow.insertAdjacentElement('afterend', row);
+      } else {
+        container.appendChild(row);
+      }
       return row;
     }
 
