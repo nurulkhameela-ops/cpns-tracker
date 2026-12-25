@@ -130,7 +130,7 @@
             <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Materi</span>
           </div>
           <div>
-            <div id="dashBelumCount" class="text-3xl font-extrabold text-[#18181B]">20/21</div>
+            <div id="dashBelumCount" class="text-3xl font-extrabold text-[#18181B]">18/21</div>
             <p class="text-[11px] text-[#71717A] mt-1.5">Menunggu dipelajari</p>
           </div>
         </div>
@@ -152,8 +152,8 @@
             <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Progress</span>
           </div>
           <div>
-            <div id="dashDipahamiCount" class="text-3xl font-extrabold text-[#18181B]">1/21</div>
-            <p class="text-[11px] text-[#71717A] mt-1.5">Status: Sudah dipahami</p>
+            <div id="dashDipahamiCount" class="text-3xl font-extrabold text-[#18181B]">3/21</div>
+            <p class="text-[11px] text-[#71717A] mt-1.5">Status: Sudah dipahami + Dikuasai</p>
           </div>
         </div>
 
@@ -163,7 +163,7 @@
             <span class="badge-pink text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">Target</span>
           </div>
           <div>
-            <div id="dashDikuasaiCount" class="text-3xl font-extrabold text-[#18181B]">0/21</div>
+            <div id="dashDikuasaiCount" class="text-3xl font-extrabold text-[#18181B]">2/21</div>
             <p class="text-[11px] text-[#71717A] mt-1.5">Siap menghadapi SKD</p>
           </div>
         </div>
@@ -927,14 +927,6 @@
       if (!el) return;
       el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span> ${esc(text)}`;
     }
-      });
-      if (afterRow && afterRow.parentElement === container) {
-        afterRow.insertAdjacentElement('afterend', row);
-      } else {
-        container.appendChild(row);
-      }
-      return row;
-    }
 
     function moveCatatanBullet(btn, direction) {
       const row = btn.closest('.bullet-row');
@@ -1483,6 +1475,12 @@
               </div>
               <h3 class="text-base font-extrabold text-[#18181B] mb-2.5">${esc(c.topik)}</h3>
               ${bulletsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function addCatatanBulletInput(value = '', afterRow = null) {
       const container = document.getElementById('cBulletsContainer');
       const row = document.createElement('div');
