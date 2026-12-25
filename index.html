@@ -1051,7 +1051,7 @@
       const total = state.progress.length;
       const belum = state.progress.filter((p) => p.status === 'Belum dipelajari').length;
       const sedang = state.progress.filter((p) => p.status === 'Sedang dipelajari').length;
-      const dipahami = state.progress.filter((p) => p.status === 'Sudah dipahami').length;
+      const dipahami = state.progress.filter((p) => p.status === 'Sudah dipahami' || p.status === 'Dikuasai').length;
       const dikuasai = state.progress.filter((p) => p.status === 'Dikuasai').length;
       const pct = total ? Math.round((dikuasai / total) * 100) : 0;
 
@@ -1082,7 +1082,7 @@
       document.getElementById('dashKategoriBody').innerHTML = ['TWK', 'TIU', 'TKP'].map((k) => {
         const rows = state.progress.filter((p) => p.kategori === k);
         const sd = rows.filter((p) => p.status === 'Sedang dipelajari').length;
-        const dp = rows.filter((p) => p.status === 'Sudah dipahami').length;
+        const dp = rows.filter((p) => p.status === 'Sudah dipahami' || p.status === 'Dikuasai').length;
         const dk = rows.filter((p) => p.status === 'Dikuasai').length;
         const kp = rows.length ? Math.round((dk / rows.length) * 100) : 0;
         return `
