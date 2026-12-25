@@ -189,9 +189,9 @@
         <div class="card p-4 sm:p-5 flex items-center justify-between gap-3">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">Today's Topic</div>
-            <div class="text-2xl font-extrabold text-[#D81B60] mt-1">Integritas</div>
+            <div id="dashTodayTopic" class="text-2xl font-extrabold text-[#D81B60] mt-1">Integritas</div>
           </div>
-          <span class="badge-sky text-xs font-bold px-3 py-1 rounded-full shrink-0">23 Des 2026</span>
+          <span id="dashTodayDate" class="badge-sky text-xs font-bold px-3 py-1 rounded-full shrink-0">23 Des 2026</span>
         </div>
       </section>
 
@@ -652,6 +652,8 @@
   <script>
     const STORAGE_KEY = 'cpns_tracker_v5';
     const LEGACY_STORAGE_KEYS = ['cpns_tracker_v4', 'cpns_tracker_v3'];
+    const CLOUD_URL = 'https://script.google.com/macros/s/AKfycbzBzt12puRQNvJC74UUAlEgU8fB3Tw7TKNZ5s3cfu1rFTdxRmcZ85wcSgjtOtfTw58Q/exec';
+    let syncTimer = null;
 
     const RAW_SUMBER = [
       { id: 's1', no: 1, kat: 'TWK', sub: 'Nasionalisme', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #23 - MATERIALS + QUESTIONS TWK NATIONALISM - YouTube', vid: 'hiC9cLxevTg', si: 'reeNNBsYJTsrJ5Jq', watch: false, t: '', checked: true },
@@ -952,6 +954,52 @@
       } catch (e) {
         setSaveBadge('bg-amber-500', 'Browser membatasi penyimpanan');
       }
+      scheduleCloudSync();
+    }
+
+    function scheduleCloudSync() {
+      if (!CLOUD_URL) return;
+      clearTimeout(syncTimer);
+      setSaveBadge('bg-amber-400', 'Menyinkronkan ke Sheets...');
+      syncTimer = setTimeout(pushToCloud, 700);
+    }
+
+    async function pushToCloud() {
+      try {
+        await fetch(CLOUD_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(state)
+        });
+        setSaveBadge('bg-emerald-500', `Synced ke Sheets (${timeNowStr()})`);
+      } catch (e) {
+        setSaveBadge('bg-amber-500', 'Offline (tersimpan lokal)');
+      }
+    }
+
+    async function loadFromCloud() {
+      if (!CLOUD_URL) return;
+      try {
+        setSaveBadge('bg-amber-400', 'Memuat dari Sheets...');
+        const res = await fetch(CLOUD_URL);
+        const text = await res.text();
+        if (text && text !== '{}') {
+          const parsed = JSON.parse(text);
+          if (parsed && Array.isArray(parsed.progress)) {
+            state = normalizeLoadedState(parsed);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            renderAll();
+            setSaveBadge('bg-emerald-500', `Synced ke Sheets (${timeNowStr()})`);
+            return;
+          }
+        }
+        setSaveBadge('bg-emerald-500', `Siap (${timeNowStr()})`);
+      } catch (e) {
+        setSaveBadge('bg-amber-500', 'Mode lokal (gagal muat Sheets)');
+      }
     }
 
     function showToast(msg, type = 'info') {
@@ -1018,6 +1066,12 @@
       } else {
         document.getElementById('dashToAvg').textContent = '—';
       }
+
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const todayItem = state.jadwal.find((j) => j.tanggal === todayIso);
+      document.getElementById('dashTodayDate').textContent = formatIndoDateShort(todayIso);
+      document.getElementById('dashTodayTopic').textContent = todayItem ? todayItem.topik : 'Tidak ada jadwal';
 
       document.getElementById('dashKategoriBody').innerHTML = ['TWK', 'TIU', 'TKP'].map((k) => {
         const rows = state.progress.filter((p) => p.kategori === k);
@@ -1607,9 +1661,13 @@
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', renderAll);
+      document.addEventListener('DOMContentLoaded', () => {
+        renderAll();
+        loadFromCloud();
+      });
     } else {
       renderAll();
+      loadFromCloud();
     }
   </script>
 </body>
