@@ -642,15 +642,15 @@
       </form>
     </div>
   </div>
-
-  <!-- Modal: Tambah Submateri Progress -->
+  <!-- Modal: Tambah/Edit Submateri Progress -->
   <div id="progressModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
     <div class="bg-white rounded-2xl border border-[#F3DFE7] max-w-md w-full p-6 shadow-xl fade-in">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-extrabold">Tambah Submateri</h3>
+        <h3 id="progressModalTitle" class="text-base font-extrabold">Tambah Submateri</h3>
         <button onclick="closeModal('progressModal')" class="text-xl text-[#71717A] hover:text-[#D81B60] cursor-pointer">&times;</button>
       </div>
       <form onsubmit="saveProgressModal(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="pId" />
         <div>
           <label class="block text-xs font-bold text-[#52525B] mb-1">Kategori</label>
           <select id="pKat" class="w-full px-3 py-2 rounded-xl border border-[#F3DFE7]">
@@ -761,6 +761,7 @@
         { id: 2, kategori: 'TWK', submateri: 'Integritas', status: 'Dikuasai', soal: 28, benar: 25 },
         { id: 3, kategori: 'TWK', submateri: 'Bela Negara', status: 'Sudah dipahami', soal: 48, benar: 35 },
         { id: 4, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan', status: 'Sedang dipelajari', soal: 0, benar: 0 },
+        { id: 22, kategori: 'TWK', submateri: 'Empat Konsensus : UUD 1945', status: 'Belum dipelajari', soal: 0, benar: 0 },
         { id: 5, kategori: 'TWK', submateri: 'Bahasa Indonesia', status: 'Belum dipelajari', soal: 0, benar: 0 },
         { id: 6, kategori: 'TIU', submateri: 'Verbal - Silogisme', status: 'Belum dipelajari', soal: 0, benar: 0 },
         { id: 7, kategori: 'TIU', submateri: 'Verbal - Penalaran Induktif', status: 'Belum dipelajari', soal: 0, benar: 0 },
@@ -1236,10 +1237,11 @@
       document.getElementById('progCountLabel').textContent = `${filtered.length} submateri`;
 
       document.getElementById('progressBody').innerHTML = filtered.map((p) => {
+        const displayNo = state.progress.findIndex((x) => x.id === p.id) + 1;
         const akurasi = p.soal > 0 ? `${((p.benar / p.soal) * 100).toFixed(1)}%` : '0.0%';
         return `
           <tr class="hover:bg-[#FFF9FC]">
-            <td class="py-3 px-4 text-center text-[#71717A] font-medium">${p.id}</td>
+            <td class="py-3 px-4 text-center text-[#71717A] font-medium">${displayNo}</td>
             <td class="py-3 px-3"><span class="badge-pink text-[11px] font-bold px-2.5 py-0.5 rounded-full">${p.kategori}</span></td>
             <td class="py-3 px-3 font-semibold text-[#18181B]">${esc(p.submateri)}</td>
             <td class="py-3 px-3">
@@ -1258,6 +1260,7 @@
             </td>
             <td class="py-3 px-3 text-center font-bold text-[#AD1457]">${akurasi}</td>
             <td class="py-3 px-3 text-center whitespace-nowrap">
+              <button onclick="openProgressModal(${p.id})" class="text-xs px-1.5 py-1 rounded-lg hover:bg-[#FCE4EC] text-[#52525B] cursor-pointer" title="Edit submateri">&#9998;</button>
               <button onclick="moveProgress(${p.id}, -1)" class="text-xs px-1.5 py-1 rounded-lg hover:bg-[#FCE4EC] text-[#52525B] cursor-pointer" title="Geser naik">&uarr;</button>
               <button onclick="moveProgress(${p.id}, 1)" class="text-xs px-1.5 py-1 rounded-lg hover:bg-[#FCE4EC] text-[#52525B] cursor-pointer" title="Geser turun">&darr;</button>
               <button onclick="deleteProgress(${p.id})" class="text-xs px-1.5 py-1 rounded-lg hover:bg-rose-100 text-rose-700 cursor-pointer" title="Hapus submateri">&#128465;</button>
@@ -1266,13 +1269,68 @@
         `;
       }).join('');
     }
+    function openProgressModal(id = null) {
+      document.getElementById('pId').value = '';
+      document.getElementById('progressModalTitle').textContent = 'Tambah Submateri';
+      document.getElementById('pKat').value = 'TWK';
+      document.getElementById('pSub').value = '';
+      document.getElementById('pStatus').value = 'Belum dipelajari';
+      document.getElementById('pSoal').value = '0';
+      document.getElementById('pBenar').value = '0';
 
-    function updateProgress(id, field, val) {
-      const item = state.progress.find((p) => p.id === id);
-      if (!item) return;
-      item[field] = field === 'status' ? val : (Number(val) || 0);
+      if (id !== null) {
+        const item = state.progress.find((p) => p.id === id);
+        if (item) {
+          document.getElementById('progressModalTitle').textContent = 'Edit Submateri';
+          document.getElementById('pId').value = String(item.id);
+          document.getElementById('pKat').value = item.kategori;
+          document.getElementById('pSub').value = item.submateri;
+          document.getElementById('pStatus').value = item.status;
+          document.getElementById('pSoal').value = String(item.soal || 0);
+          document.getElementById('pBenar').value = String(item.benar || 0);
+        }
+      }
+      openModal('progressModal');
+    }
+
+    function saveProgressModal(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('pId').value;
+      const kategori = document.getElementById('pKat').value;
+      const submateri = document.getElementById('pSub').value.trim();
+      const status = document.getElementById('pStatus').value;
+      const soal = Number(document.getElementById('pSoal').value) || 0;
+      const benar = Number(document.getElementById('pBenar').value) || 0;
+
+      if (idVal) {
+        const targetId = Number(idVal);
+        const item = state.progress.find((p) => p.id === targetId);
+        if (item) {
+          item.kategori = kategori;
+          item.submateri = submateri;
+          item.status = status;
+          item.soal = soal;
+          item.benar = benar;
+        }
+        const chk = state.checklist.find((c) => c.id === targetId);
+        if (chk) {
+          chk.kategori = kategori;
+          chk.submateri = submateri;
+        }
+        showToast('Submateri diperbarui.');
+      } else {
+        const maxId = state.progress.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
+        const newId = maxId + 1;
+
+        state.progress.push({ id: newId, kategori, submateri, status, soal, benar });
+        state.checklist.push({ id: newId, kategori, submateri, youtube: false, buku: false, latihan: false });
+        showToast('Submateri baru ditambahkan.');
+      }
+
       saveState();
+      closeModal('progressModal');
       renderProgress();
+      renderChecklist();
       renderDashboard();
     }
 
