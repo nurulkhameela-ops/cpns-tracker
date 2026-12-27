@@ -193,44 +193,44 @@
             <p class="mt-0.5 text-xs text-slate-500">Otomatis dihitung dari tab Jadwal & Progress</p>
             <div class="mt-4 grid grid-cols-2 gap-3">
               <div class="rounded-2xl border border-pink-100 bg-pink-50/50 p-3.5">
-                <p class="text-[11px] font-semibold text-slate-500">Total Waktu Belajar</p>
-                <p id="statTotalMenit" class="mt-1.5 text-xl font-extrabold text-[#db145c]">9j 14m</p>
-                <p id="statHariSelesai" class="mt-0.5 text-[11px] text-slate-500">3 hari selesai</p>
+        <!-- Right: Jadwal Belajar (persis seperti screenshot + Total Waktu & Soal) -->
+        <div class="card-soft flex flex-col justify-between p-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Jadwal Belajar</h3>
+            <p class="mt-0.5 text-xs text-slate-500">Otomatis dihitung dari tab Jadwal (22 Des 2026 – 20 Jan 2027)</p>
+
+            <!-- 3 Kotak Status: Selesai / Berlangsung / Belum -->
+            <div class="mt-4 grid grid-cols-3 gap-2.5">
+              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-2 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Selesai</p>
+                <p id="statJadwalSelesai" class="mt-1 text-2xl font-extrabold text-slate-900">3</p>
               </div>
-              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 p-3.5">
-                <p class="text-[11px] font-semibold text-slate-500">Total Latihan Soal</p>
-                <p id="statTotalSoal" class="mt-1.5 text-xl font-extrabold text-slate-900">122</p>
-                <p id="statAkurasi" class="mt-0.5 text-[11px] text-slate-500">Akurasi: 73.8%</p>
+              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-2 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Berlangsung</p>
+                <p id="statJadwalBerlangsung" class="mt-1 text-2xl font-extrabold text-slate-900">1</p>
+              </div>
+              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-2 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Belum</p>
+                <p id="statJadwalBelum" class="mt-1 text-2xl font-extrabold text-slate-900">26</p>
               </div>
             </div>
-          </div>
-          <button onclick="switchTab('jadwal')" class="mt-4 w-full rounded-xl bg-pink-50 py-2 text-xs font-bold text-[#db145c] transition hover:bg-pink-100">
-            Buka Jadwal Lengkap →
-          </button>
-        </div>
-      </div>
 
-      <!-- Target Skor SKD -->
-      <div class="card-soft p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Target Skor SKD</h3>
-            <p class="text-xs text-slate-500">Sesuaikan target skor TWK, TIU, dan TKP kamu.</p>
-          </div>
-          <span id="targetTotalBadge" class="pill-pink rounded-full px-3 py-1 text-xs font-bold">Total Target: 420</span>
-        </div>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="rounded-xl bg-pink-50/60 p-4 border border-pink-100">
-            <label class="text-xs font-semibold text-slate-600">Target TWK (Passing Grade 65)</label>
-            <input id="targetTwk" type="number" min="0" max="150" oninput="updateTarget('twk', this.value)" class="mt-2 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-lg font-bold text-slate-900 focus:border-[#db145c] focus:outline-none" />
-          </div>
-          <div class="rounded-xl bg-pink-50/60 p-4 border border-pink-100">
-            <label class="text-xs font-semibold text-slate-600">Target TIU (Passing Grade 80)</label>
-            <input id="targetTiu" type="number" min="0" max="175" oninput="updateTarget('tiu', this.value)" class="mt-2 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-lg font-bold text-slate-900 focus:border-[#db145c] focus:outline-none" />
-          </div>
-          <div class="rounded-xl bg-pink-50/60 p-4 border border-pink-100">
-            <label class="text-xs font-semibold text-slate-600">Target TKP (Passing Grade 166)</label>
-            <input id="targetTkp" type="number" min="0" max="225" oninput="updateTarget('tkp', this.value)" class="mt-2 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-lg font-bold text-slate-900 focus:border-[#db145c] focus:outline-none" />
+            <!-- Progress Bar Progres Jadwal -->
+            <div class="mt-4">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                <span>Progres Jadwal</span>
+                <span id="statJadwalPct">10.0%</span>
+              </div>
+              <div class="mt-2 h-2.5 w-full rounded-full bg-pink-100 overflow-hidden">
+                <div id="barJadwal" class="h-full rounded-full bg-[#db145c]" style="width: 10%"></div>
+              </div>
+            </div>
+
+            <!-- Ringkasan Total Waktu Belajar & Total Latihan Soal -->
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-pink-100 pt-3 text-xs text-slate-600">
+              <span>Waktu: <strong id="statTotalMenit" class="text-[#db145c]">9j 14m</strong></span>
+              <span>Soal: <strong id="statTotalSoal" class="text-slate-900">122</strong> (<span id="statAkurasi">73.8%</span>)</span>
+            </div>
           </div>
         </div>
       </div>
@@ -848,9 +848,15 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('main > section').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.style.display = 'none';
+      });
       const target = document.getElementById('tab-' + tabName);
-      if (target) target.classList.remove('hidden');
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.display = 'block';
+      }
       document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
           btn.classList.add('tab-active');
@@ -947,12 +953,21 @@
       const totalBenar = state.progress.reduce((s, p) => s + (Number(p.benar) || 0), 0);
       const akurasi = totalSoal > 0 ? ((totalBenar / totalSoal) * 100).toFixed(1) : '0.0';
       document.getElementById('statTotalSoal').textContent = totalSoal;
-      document.getElementById('statAkurasi').textContent = `Akurasi: ${akurasi}%`;
+      document.getElementById('statAkurasi').textContent = `${akurasi}%`;
 
       const totalMenit = state.jadwal.reduce((s, j) => s + (Number(j.menit) || 0), 0);
       const hariSelesai = state.jadwal.filter(j => j.status === 'Selesai').length;
+      const hariBerlangsung = state.jadwal.filter(j => j.status === 'Berlangsung').length;
+      const hariBelum = state.jadwal.filter(j => j.status === 'Belum').length;
+      const totalJadwal = state.jadwal.length || 1;
+      const pctJadwal = ((hariSelesai / totalJadwal) * 100).toFixed(1);
+
       document.getElementById('statTotalMenit').textContent = `${Math.floor(totalMenit / 60)}j ${totalMenit % 60}m`;
-      document.getElementById('statHariSelesai').textContent = `${hariSelesai} hari selesai`;
+      document.getElementById('statJadwalSelesai').textContent = hariSelesai;
+      document.getElementById('statJadwalBerlangsung').textContent = hariBerlangsung;
+      document.getElementById('statJadwalBelum').textContent = hariBelum;
+      document.getElementById('statJadwalPct').textContent = `${pctJadwal}%`;
+      document.getElementById('barJadwal').style.width = `${pctJadwal}%`;
 
       // Progress per Kategori
       const tbody = document.getElementById('dashboardKategoriBody');
@@ -1523,10 +1538,23 @@
       renderTryout();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
       loadState();
       renderAll();
-    });
+      switchTab('dashboard');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchTab(btn.dataset.tab);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
