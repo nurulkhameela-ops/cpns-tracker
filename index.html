@@ -1018,13 +1018,6 @@
       if (elTotalBadge) elTotalBadge.textContent = `Total Target: ${total}`;
     }
 
-    function updateTarget(key, val) {
-      state.targets[key] = Number(val) || 0;
-      saveState();
-      const total = (Number(state.targets.twk) || 0) + (Number(state.targets.tiu) || 0) + (Number(state.targets.tkp) || 0);
-      document.getElementById('targetTotalBadge').textContent = `Total Target: ${total}`;
-    }
-
     function renderProgress() {
       const filter = document.getElementById('progressFilterKat').value;
       const tbody = document.getElementById('progressTableBody');
