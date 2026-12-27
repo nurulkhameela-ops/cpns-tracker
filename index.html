@@ -1000,10 +1000,22 @@
       const twk = Number(state.targets.twk) || 0;
       const tiu = Number(state.targets.tiu) || 0;
       const tkp = Number(state.targets.tkp) || 0;
-      document.getElementById('targetTwk').value = twk;
-      document.getElementById('targetTiu').value = tiu;
-      document.getElementById('targetTkp').value = tkp;
-      document.getElementById('targetTotalBadge').textContent = `Total Target: ${twk + tiu + tkp}`;
+      const elTwk = document.getElementById('targetTwk');
+      const elTiu = document.getElementById('targetTiu');
+      const elTkp = document.getElementById('targetTkp');
+      const elTotalBadge = document.getElementById('targetTotalBadge');
+      if (elTwk) elTwk.value = twk;
+      if (elTiu) elTiu.value = tiu;
+      if (elTkp) elTkp.value = tkp;
+      if (elTotalBadge) elTotalBadge.textContent = `Total Target: ${twk + tiu + tkp}`;
+    }
+
+    function updateTarget(key, val) {
+      state.targets[key] = Number(val) || 0;
+      saveState();
+      const total = (Number(state.targets.twk) || 0) + (Number(state.targets.tiu) || 0) + (Number(state.targets.tkp) || 0);
+      const elTotalBadge = document.getElementById('targetTotalBadge');
+      if (elTotalBadge) elTotalBadge.textContent = `Total Target: ${total}`;
     }
 
     function updateTarget(key, val) {
