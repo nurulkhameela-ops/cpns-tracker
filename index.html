@@ -186,13 +186,6 @@
           </div>
         </div>
 
-        <!-- Right: Jadwal Belajar (Total Waktu & Latihan Soal) -->
-        <div class="card-soft flex flex-col justify-between p-5">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Jadwal Belajar</h3>
-            <p class="mt-0.5 text-xs text-slate-500">Otomatis dihitung dari tab Jadwal & Progress</p>
-            <div class="mt-4 grid grid-cols-2 gap-3">
-              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 p-3.5">
         <!-- Right: Jadwal Belajar (persis seperti screenshot + Total Waktu & Soal) -->
         <div class="card-soft flex flex-col justify-between p-5">
           <div>
@@ -225,12 +218,12 @@
                 <div id="barJadwal" class="h-full rounded-full bg-[#db145c]" style="width: 10%"></div>
               </div>
             </div>
+          </div>
 
-            <!-- Ringkasan Total Waktu Belajar & Total Latihan Soal -->
-            <div class="mt-4 flex items-center justify-between gap-2 border-t border-pink-100 pt-3 text-xs text-slate-600">
-              <span>Waktu: <strong id="statTotalMenit" class="text-[#db145c]">9j 14m</strong></span>
-              <span>Soal: <strong id="statTotalSoal" class="text-slate-900">122</strong> (<span id="statAkurasi">73.8%</span>)</span>
-            </div>
+          <!-- Ringkasan Total Waktu Belajar & Total Latihan Soal -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-pink-100 pt-3 text-xs text-slate-600">
+            <span class="rounded-full bg-pink-50 px-3 py-1 font-medium">Waktu: <strong id="statTotalMenit" class="text-[#db145c]">9j 14m</strong></span>
+            <span class="rounded-full bg-slate-50 px-3 py-1 font-medium">Soal: <strong id="statTotalSoal" class="text-slate-900">122</strong> (<span id="statAkurasi" class="font-semibold text-emerald-600">73.8%</span>)</span>
           </div>
         </div>
       </div>
@@ -347,18 +340,39 @@
 
     <!-- ==================== TAB: SUMBER VIDEO ==================== -->
     <section id="tab-sumber" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">Sumber Video YouTube</h2>
-          <p class="text-xs text-slate-500">Centang video yang sudah selesai ditonton.</p>
+      <div class="card-soft p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Sumber Video YouTube</h2>
+            <p class="text-xs text-slate-500">Centang video yang sudah selesai ditonton. Klik tombol Tonton untuk membuka langsung di YouTube.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Progress Tonton</p>
+              <p id="sumberStatsText" class="text-sm font-extrabold text-[#db145c]">3/37 selesai</p>
+            </div>
+            <div class="h-2.5 w-24 overflow-hidden rounded-full bg-pink-100">
+              <div id="sumberStatsBar" class="h-full rounded-full bg-[#db145c] transition-all" style="width: 8%"></div>
+            </div>
+          </div>
         </div>
-        <select id="sumberFilterKat" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
-          <option value="ALL">Semua Kategori</option>
-          <option value="TWK">TWK</option>
-          <option value="TIU">TIU</option>
-          <option value="TKP">TKP</option>
-        </select>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-pink-100 pt-3">
+          <input id="sumberSearch" type="text" oninput="renderSumber()" placeholder="Cari submateri, channel, atau judul..." class="min-w-[200px] flex-1 rounded-full border border-pink-200 bg-white px-4 py-1.5 text-xs text-slate-700 focus:border-[#db145c] focus:outline-none" />
+          <select id="sumberFilterKat" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
+            <option value="ALL">Semua Kategori</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+          </select>
+          <select id="sumberFilterStatus" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
+            <option value="ALL">Semua Status</option>
+            <option value="UNWATCHED">Belum Ditonton</option>
+            <option value="WATCHED">Selesai Ditonton</option>
+          </select>
+        </div>
       </div>
+
       <div id="sumberList" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
     </section>
 
@@ -1284,25 +1298,58 @@
     }
 
     function renderSumber() {
-      const filter = document.getElementById('sumberFilterKat').value;
+      const filterKat = document.getElementById('sumberFilterKat').value;
+      const filterStatusEl = document.getElementById('sumberFilterStatus');
+      const filterStatus = filterStatusEl ? filterStatusEl.value : 'ALL';
+      const searchEl = document.getElementById('sumberSearch');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
       const container = document.getElementById('sumberList');
-      const rows = state.sumber.filter(s => filter === 'ALL' || s.kat === filter);
+
+      // Update summary stats
+      const totalAll = state.sumber.length;
+      const doneAll = state.sumber.filter(s => s.checked).length;
+      const pctAll = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+      const statsText = document.getElementById('sumberStatsText');
+      const statsBar = document.getElementById('sumberStatsBar');
+      if (statsText) statsText.textContent = `${doneAll}/${totalAll} selesai`;
+      if (statsBar) statsBar.style.width = `${pctAll}%`;
+
+      const rows = state.sumber.filter(s => {
+        if (filterKat !== 'ALL' && s.kat !== filterKat) return false;
+        if (filterStatus === 'WATCHED' && !s.checked) return false;
+        if (filterStatus === 'UNWATCHED' && s.checked) return false;
+        if (query) {
+          const hay = `${s.kat} ${s.sub} ${s.ch} ${s.title}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (rows.length === 0) {
+        container.innerHTML = '<div class="col-span-full card-soft p-8 text-center text-sm text-slate-400">Tidak ada video yang cocok dengan filter.</div>';
+        return;
+      }
 
       container.innerHTML = rows.map(s => {
         const url = s.vid ? `https://www.youtube.com/watch?v=${s.vid}${s.t ? '&t=' + s.t : ''}` : '#';
         return `
-          <div class="card-soft flex items-start gap-3 p-4 ${s.checked ? 'bg-pink-50/40' : ''}">
-            <input type="checkbox" ${s.checked ? 'checked' : ''} onchange="toggleSumber('${s.id}', this.checked)" class="mt-1 h-4 w-4 rounded accent-[#db145c] cursor-pointer" />
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${katBadgeClass(s.kat)}">${s.kat}</span>
-                <span class="text-xs font-semibold text-slate-600">${escapeHtml(s.sub)}</span>
-                <span class="text-xs text-slate-400">· ${escapeHtml(s.ch)}</span>
+          <div class="card-soft flex items-center justify-between gap-3 p-4 transition ${s.checked ? 'bg-pink-50/40 opacity-80' : 'hover:border-pink-300'}">
+            <div class="flex min-w-0 flex-1 items-start gap-3">
+              <input type="checkbox" ${s.checked ? 'checked' : ''} onchange="toggleSumber('${s.id}', this.checked)" class="mt-1 h-4 w-4 shrink-0 rounded accent-[#db145c] cursor-pointer" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${katBadgeClass(s.kat)}">${s.kat}</span>
+                  <span class="truncate text-xs font-semibold text-slate-700">${escapeHtml(s.sub)}</span>
+                </div>
+                <p class="mt-1 line-clamp-2 text-sm font-medium leading-snug ${s.checked ? 'line-through text-slate-400' : 'text-slate-900'}" title="${escapeHtml(s.title)}">
+                  ${escapeHtml(s.title)}
+                </p>
+                <p class="mt-1 text-[11px] font-medium text-slate-400">Channel: ${escapeHtml(s.ch)}</p>
               </div>
-              <a href="${url}" target="_blank" rel="noopener" class="mt-1 block text-sm font-semibold ${s.checked ? 'line-through text-slate-400' : 'text-[#db145c] hover:underline'}">
-                ${escapeHtml(s.title)}
-              </a>
             </div>
+            <a href="${url}" target="_blank" rel="noopener" class="shrink-0 rounded-full border ${s.checked ? 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50' : 'border-pink-200 bg-pink-50 text-[#db145c] hover:bg-[#db145c] hover:text-white'} px-3.5 py-1.5 text-xs font-bold transition">
+              Tonton ↗
+            </a>
           </div>
         `;
       }).join('');
