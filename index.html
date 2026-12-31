@@ -39,10 +39,11 @@
 <body class="text-slate-900 min-h-screen antialiased">
 
   <!-- Toast / Message Box (tanpa alert/confirm) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all" style="display:none"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all"></div>
 
   <!-- Header -->
   <header class="mx-auto max-w-7xl px-4 pt-4 pb-2 sm:px-6">
+    <!-- Top Utility Row -->
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#db145c]">SKD CPNS PREPARATION TRACKER</p>
       <div class="flex flex-wrap items-center gap-2">
@@ -50,30 +51,31 @@
           <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
           Tersimpan Lokal
         </span>
-        <button type="button" onclick="exportJSON()" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50">
+        <button onclick="exportJSON()" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50">
           Export JSON
         </button>
         <label class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50">
           Import JSON
           <input id="importInput" type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
         </label>
-        <button type="button" onclick="resetToDefaultConfirm()" class="rounded-full border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#db145c] shadow-sm transition hover:bg-rose-50">
+        <button onclick="resetToDefaultConfirm()" class="rounded-full border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#db145c] shadow-sm transition hover:bg-rose-50">
           Reset Data
         </button>
       </div>
     </div>
 
+    <!-- Title + Pill Navigation Row -->
     <div class="mt-2 flex flex-wrap items-center justify-between gap-4">
       <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Study Tracker CPNS</h1>
       <nav class="flex flex-wrap items-center gap-2">
-        <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn tab-active whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition sm:text-sm">Dashboard</button>
-        <button type="button" data-tab="progress" onclick="switchTab('progress')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Progress</button>
-        <button type="button" data-tab="sumber" onclick="switchTab('sumber')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Sumber</button>
-        <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Jadwal</button>
-        <button type="button" data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Checklist</button>
-        <button type="button" data-tab="catatan" onclick="switchTab('catatan')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Catatan</button>
-        <button type="button" data-tab="tryout" onclick="switchTab('tryout')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Try Out</button>
-        <button type="button" data-tab="drilling" onclick="switchTab('drilling')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Drilling TWK</button>
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn tab-active whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition sm:text-sm">Dashboard</button>
+        <button data-tab="progress" onclick="switchTab('progress')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Progress</button>
+        <button data-tab="sumber" onclick="switchTab('sumber')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Sumber</button>
+        <button data-tab="jadwal" onclick="switchTab('jadwal')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Jadwal</button>
+        <button data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Checklist</button>
+        <button data-tab="catatan" onclick="switchTab('catatan')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Catatan</button>
+        <button data-tab="drilling" onclick="switchTab('drilling')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Drilling</button>
+        <button data-tab="tryout" onclick="switchTab('tryout')" class="tab-btn tab-inactive whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm">Try Out</button>
       </nav>
     </div>
   </header>
@@ -83,19 +85,19 @@
 
     <!-- ==================== TAB: DASHBOARD ==================== -->
     <section id="tab-dashboard" class="space-y-4">
-      <!-- Row 1: 4 Metric Cards -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Row 1: 5 Metric Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div class="card-soft p-5">
           <div class="flex items-center justify-between gap-2">
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Progress Materi</p>
             <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold">Dikuasai</span>
           </div>
           <div class="mt-3 flex items-baseline gap-2">
-            <span id="statPctDikuasai" class="text-3xl font-extrabold text-slate-900">0%</span>
-            <span id="statFracDikuasai" class="text-xs font-medium text-slate-500">(0/0)</span>
+            <span id="statPctDikuasai" class="text-3xl font-extrabold text-slate-900">10%</span>
+            <span id="statFracDikuasai" class="text-xs font-medium text-slate-500">(2/21)</span>
           </div>
           <div class="mt-4 h-2 w-full rounded-full bg-pink-100 overflow-hidden">
-            <div id="barDikuasai" class="h-full rounded-full bg-[#db145c]" style="width: 0%"></div>
+            <div id="barDikuasai" class="h-full rounded-full bg-[#db145c]" style="width: 10%"></div>
           </div>
         </div>
 
@@ -104,7 +106,7 @@
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Belum Dipelajari</p>
             <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold">Materi</span>
           </div>
-          <p id="statBelum" class="mt-3 text-3xl font-extrabold text-slate-900">0/0</p>
+          <p id="statBelum" class="mt-3 text-3xl font-extrabold text-slate-900">17/21</p>
           <p class="mt-2 text-xs text-slate-500">Menunggu dipelajari</p>
         </div>
 
@@ -113,8 +115,17 @@
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Sedang Dipelajari</p>
             <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold">Materi</span>
           </div>
-          <p id="statSedang" class="mt-3 text-3xl font-extrabold text-slate-900">0/0</p>
+          <p id="statSedang" class="mt-3 text-3xl font-extrabold text-slate-900">1/21</p>
           <p class="mt-2 text-xs text-slate-500">Sedang berlangsung</p>
+        </div>
+
+        <div class="card-soft p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Materi Dipahami</p>
+            <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold">Progress</span>
+          </div>
+          <p id="statDipahami" class="mt-3 text-3xl font-extrabold text-slate-900">3/21</p>
+          <p class="mt-2 text-xs text-slate-500">Status: Sudah dipahami</p>
         </div>
 
         <div class="card-soft p-5">
@@ -122,7 +133,7 @@
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Materi Dikuasai</p>
             <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold">Target</span>
           </div>
-          <p id="statDikuasai" class="mt-3 text-3xl font-extrabold text-slate-900">0/0</p>
+          <p id="statDikuasai" class="mt-3 text-3xl font-extrabold text-slate-900">2/21</p>
           <p class="mt-2 text-xs text-slate-500">Siap menghadapi SKD</p>
         </div>
       </div>
@@ -132,66 +143,43 @@
         <div class="card-soft flex items-center justify-between gap-4 p-5">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Try Out Selesai</p>
-            <p id="statTryoutDone" class="mt-3 text-3xl font-extrabold text-slate-900">0 / 17</p>
+            <p id="statTryoutDone" class="mt-2 text-2xl font-extrabold text-slate-900">0 / 17</p>
           </div>
-          <span class="pill-blue rounded-full px-3.5 py-1 text-xs font-bold">TO SKD</span>
+          <span class="pill-blue rounded-full px-3 py-1 text-xs font-bold">TO SKD</span>
         </div>
 
         <div class="card-soft flex items-center justify-between gap-4 p-5">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Rata-rata Skor TO</p>
-            <p id="statTryoutAvg" class="mt-3 text-3xl font-extrabold text-slate-900">—</p>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Rata-Rata Skor TO</p>
+            <p id="statTryoutAvg" class="mt-2 text-2xl font-extrabold text-slate-900">—</p>
           </div>
-          <span class="pill-pink rounded-full px-3.5 py-1 text-xs font-bold">PG 311</span>
+          <span class="pill-pink rounded-full px-3 py-1 text-xs font-bold">PG 311</span>
         </div>
 
-        <div class="card-soft flex items-start justify-between gap-4 p-5">
+        <div class="card-soft flex items-center justify-between gap-4 p-5">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Today's Topic</p>
-            <h2 id="todayTopicTitle" class="mt-2 text-xl font-extrabold leading-tight text-[#db145c] sm:text-2xl">Memuat topik...</h2>
+            <p id="todayTopicTitle" class="mt-1.5 text-lg font-extrabold leading-tight text-[#db145c]">TWK - 4 Konsensus: NKRI</p>
           </div>
-          <span id="todayTopicDate" class="pill-blue whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-bold">-</span>
+          <span id="todayTopicDate" class="pill-blue shrink-0 rounded-full px-3 py-1 text-xs font-bold">31 Des 2026</span>
         </div>
       </div>
 
-      <!-- Row 3: Drilling TWK Summary Card -->
-      <div class="card-soft flex flex-wrap items-center justify-between gap-4 p-5">
-        <div class="flex flex-wrap items-center gap-5">
-          <div id="dashDrillingDonut" class="shrink-0"></div>
-          <div>
-            <div class="flex items-center gap-2">
-              <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Drilling TWK</p>
-              <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold">Target 100</span>
-            </div>
-            <div class="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <p class="text-sm font-semibold text-slate-700">
-                <strong id="statDrillingCount" class="text-xl font-extrabold text-slate-900">0</strong> sesi
-              </p>
-              <p class="text-sm font-semibold text-slate-700">
-                Rata-rata: <strong id="statDrillingAvg" class="text-xl font-extrabold text-[#db145c]">—</strong>
-              </p>
-            </div>
-            <p id="statDrillingWeak" class="mt-1 text-xs font-medium text-slate-500">Fokus materi: Belum ada data sesi</p>
-          </div>
-        </div>
-        <button type="button" onclick="switchTab('drilling')" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
-          Buka Drilling TWK →
-        </button>
-      </div>
-
-      <!-- Row 4: Progress per Kategori & Jadwal Belajar -->
+      <!-- Row 3: 2 Columns (Progress per Kategori + Jadwal Belajar) -->
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <!-- Left: Progress per Kategori -->
         <div class="card-soft p-5 lg:col-span-2">
           <h3 class="text-base font-bold text-slate-900">Progress per Kategori</h3>
-          <div class="mt-4 overflow-x-auto table-scroll">
+          <div class="mt-3 overflow-x-auto table-scroll">
             <table class="w-full text-left text-sm">
-              <thead>
-                <tr class="border-b border-pink-100 text-[11px] font-bold uppercase text-slate-500">
-                  <th class="py-2.5 pr-3">Kategori</th>
-                  <th class="py-2.5 px-2 text-center">Total</th>
-                  <th class="py-2.5 px-2 text-center">Sedang</th>
-                  <th class="py-2.5 px-2 text-center">Dikuasai</th>
-                  <th class="py-2.5 pl-3 w-44">Progress Dikuasai</th>
+              <thead class="text-[11px] font-bold uppercase tracking-wide text-slate-400 border-b border-pink-100">
+                <tr>
+                  <th class="py-2 pr-3">Kategori</th>
+                  <th class="py-2 px-2 text-center">Total</th>
+                  <th class="py-2 px-2 text-center">Sedang</th>
+                  <th class="py-2 px-2 text-center">Dipahami</th>
+                  <th class="py-2 px-2 text-center">Dikuasai</th>
+                  <th class="py-2 pl-3 min-w-[140px]">Progress Dikuasai</th>
                 </tr>
               </thead>
               <tbody id="dashboardKategoriBody" class="divide-y divide-pink-50"></tbody>
@@ -199,40 +187,92 @@
           </div>
         </div>
 
+        <!-- Right: Jadwal Belajar (persis seperti screenshot + Total Waktu & Soal) -->
         <div class="card-soft flex flex-col justify-between p-5">
           <div>
             <h3 class="text-base font-bold text-slate-900">Jadwal Belajar</h3>
             <p class="mt-0.5 text-xs text-slate-500">Otomatis dihitung dari tab Jadwal (22 Des 2026 – 20 Jan 2027)</p>
 
+            <!-- 3 Kotak Status: Selesai / Berlangsung / Belum -->
             <div class="mt-4 grid grid-cols-3 gap-2.5">
               <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-2 text-center">
-                <p class="not-italic whitespace-nowrap text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Selesai</p>
-                <p id="statJadwalSelesai" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
-              </div>
-              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-1.5 text-center">
-                <p class="not-italic whitespace-nowrap text-[10px] font-bold uppercase tracking-tight text-[#db145c]">Berlangsung</p>
-                <p id="statJadwalBerlangsung" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
+                <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Selesai</p>
+                <p id="statJadwalSelesai" class="mt-1 text-2xl font-extrabold text-slate-900">3</p>
               </div>
               <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-2 text-center">
-                <p class="not-italic whitespace-nowrap text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Belum</p>
-                <p id="statJadwalBelum" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
+                <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Berlangsung</p>
+                <p id="statJadwalBerlangsung" class="mt-1 text-2xl font-extrabold text-slate-900">1</p>
+              </div>
+              <div class="rounded-2xl border border-pink-100 bg-pink-50/50 py-3 px-2 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Belum</p>
+                <p id="statJadwalBelum" class="mt-1 text-2xl font-extrabold text-slate-900">26</p>
               </div>
             </div>
 
+            <!-- Progress Bar Progres Jadwal -->
             <div class="mt-4">
               <div class="flex items-center justify-between text-xs font-bold text-slate-800">
                 <span>Progres Jadwal</span>
-                <span id="statJadwalPct">0.0%</span>
+                <span id="statJadwalPct">10.0%</span>
               </div>
               <div class="mt-2 h-2.5 w-full rounded-full bg-pink-100 overflow-hidden">
-                <div id="barJadwal" class="h-full rounded-full bg-[#db145c]" style="width: 0%"></div>
+                <div id="barJadwal" class="h-full rounded-full bg-[#db145c]" style="width: 10%"></div>
               </div>
             </div>
           </div>
 
+          <!-- Ringkasan Total Waktu Belajar & Total Latihan Soal -->
           <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-pink-100 pt-3 text-xs text-slate-600">
-            <span class="rounded-full bg-pink-50 px-3 py-1 font-medium">Waktu: <strong id="statTotalMenit" class="text-[#db145c]">0j 0m</strong></span>
-            <span class="rounded-full bg-slate-50 px-3 py-1 font-medium">Soal: <strong id="statTotalSoal" class="text-slate-900">0</strong></span>
+            <span class="rounded-full bg-pink-50 px-3 py-1 font-medium">Waktu: <strong id="statTotalMenit" class="text-[#db145c]">9j 14m</strong></span>
+            <span class="rounded-full bg-slate-50 px-3 py-1 font-medium">Soal: <strong id="statTotalSoal" class="text-slate-900">122</strong> (<span id="statAkurasi" class="font-semibold text-emerald-600">73.8%</span>)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Ringkasan Drilling & Try Out -->
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <!-- Ringkasan Drilling Soal -->
+        <div class="card-soft p-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Ringkasan Drilling Soal</h3>
+              <p class="text-xs text-slate-500">Akurasi per subtes dari tab Drilling</p>
+            </div>
+            <button onclick="switchTab('drilling')" class="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-bold text-[#db145c] hover:bg-[#db145c] hover:text-white transition">Lihat Drilling →</button>
+          </div>
+          <div id="dashDrillingGrid" class="mt-4 grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Ringkasan Try Out -->
+        <div class="card-soft p-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Ringkasan Try Out</h3>
+              <p class="text-xs text-slate-500">Target <strong class="text-[#db145c]">450</strong> (TWK 130 · TIU 140 · TKP 180) · Ambang 65-80-166</p>
+            </div>
+            <button onclick="switchTab('tryout')" class="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-bold text-[#db145c] hover:bg-[#db145c] hover:text-white transition">Lihat TO →</button>
+          </div>
+          <div class="mt-4 grid grid-cols-4 gap-2.5 text-center">
+            <div class="rounded-2xl border border-pink-100 bg-pink-50/60 p-2.5">
+              <p class="text-[10px] font-bold uppercase text-[#db145c]">Total</p>
+              <p id="dashToTotal" class="mt-1 text-lg font-extrabold text-slate-900">-</p>
+              <p class="text-[10px] text-slate-400">/ 450</p>
+            </div>
+            <div class="rounded-2xl border border-pink-100 bg-pink-50/30 p-2.5">
+              <p class="text-[10px] font-bold uppercase text-slate-500">TWK</p>
+              <p id="dashToTwk" class="mt-1 text-lg font-extrabold text-slate-900">-</p>
+              <p class="text-[10px] text-slate-400">PG 65</p>
+            </div>
+            <div class="rounded-2xl border border-pink-100 bg-pink-50/30 p-2.5">
+              <p class="text-[10px] font-bold uppercase text-slate-500">TIU</p>
+              <p id="dashToTiu" class="mt-1 text-lg font-extrabold text-slate-900">-</p>
+              <p class="text-[10px] text-slate-400">PG 80</p>
+            </div>
+            <div class="rounded-2xl border border-pink-100 bg-pink-50/30 p-2.5">
+              <p class="text-[10px] font-bold uppercase text-slate-500">TKP</p>
+              <p id="dashToTkp" class="mt-1 text-lg font-extrabold text-slate-900">-</p>
+              <p class="text-[10px] text-slate-400">PG 166</p>
+            </div>
           </div>
         </div>
       </div>
@@ -252,7 +292,7 @@
             <option value="TIU">TIU</option>
             <option value="TKP">TKP</option>
           </select>
-          <button type="button" onclick="openProgressModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
+          <button onclick="openProgressModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
             + Tambah Submateri
           </button>
         </div>
@@ -279,44 +319,6 @@
       </div>
     </section>
 
-    <!-- ==================== TAB: SUMBER VIDEO ==================== -->
-    <section id="tab-sumber" class="hidden space-y-4">
-      <div class="card-soft p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Sumber Video YouTube</h2>
-            <p class="text-xs text-slate-500">Centang video yang sudah selesai ditonton. Klik tombol Tonton untuk membuka langsung di YouTube.</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Progress Tonton</p>
-              <p id="sumberStatsText" class="text-sm font-extrabold text-[#db145c]">0/0 selesai</p>
-            </div>
-            <div class="h-2.5 w-24 overflow-hidden rounded-full bg-pink-100">
-              <div id="sumberStatsBar" class="h-full rounded-full bg-[#db145c] transition-all" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-pink-100 pt-3">
-          <input id="sumberSearch" type="text" oninput="renderSumber()" placeholder="Cari submateri, channel, atau judul..." class="min-w-[200px] flex-1 rounded-full border border-pink-200 bg-white px-4 py-1.5 text-xs text-slate-700 focus:border-[#db145c] focus:outline-none" />
-          <select id="sumberFilterKat" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
-            <option value="ALL">Semua Kategori</option>
-            <option value="TWK">TWK</option>
-            <option value="TIU">TIU</option>
-            <option value="TKP">TKP</option>
-          </select>
-          <select id="sumberFilterStatus" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
-            <option value="ALL">Semua Status</option>
-            <option value="UNWATCHED">Belum Ditonton</option>
-            <option value="WATCHED">Selesai Ditonton</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="sumberList" class="grid grid-cols-1 gap-3"></div>
-    </section>
-
     <!-- ==================== TAB: JADWAL ==================== -->
     <section id="tab-jadwal" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -324,7 +326,7 @@
           <h2 class="text-lg font-bold text-slate-900">Jadwal Belajar 30 Hari</h2>
           <p class="text-xs text-slate-500">Topik hari ini otomatis tampil di kartu Today's Topic di Dashboard.</p>
         </div>
-        <button type="button" onclick="openJadwalModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
+        <button onclick="openJadwalModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
           + Tambah Jadwal
         </button>
       </div>
@@ -335,13 +337,13 @@
             <thead class="bg-pink-50/70 text-xs font-bold uppercase text-slate-500 border-b border-pink-100">
               <tr>
                 <th class="py-3 px-3 text-center w-14">Hari</th>
-                <th class="py-3 px-3 min-w-[165px] whitespace-nowrap">Tanggal</th>
+                <th class="py-3 px-3 w-36">Tanggal</th>
                 <th class="py-3 px-3 w-24">Kategori</th>
                 <th class="py-3 px-3 min-w-[200px]">Topik</th>
                 <th class="py-3 px-3 text-center w-24">Menit</th>
                 <th class="py-3 px-3 w-32">Status</th>
                 <th class="py-3 px-3 min-w-[160px]">Catatan</th>
-                <th class="py-3 px-3 text-center w-28">Aksi</th>
+                <th class="py-3 px-3 text-center w-24">Aksi</th>
               </tr>
             </thead>
             <tbody id="jadwalTableBody" class="divide-y divide-pink-50"></tbody>
@@ -385,6 +387,44 @@
       </div>
     </section>
 
+    <!-- ==================== TAB: SUMBER VIDEO ==================== -->
+    <section id="tab-sumber" class="hidden space-y-4">
+      <div class="card-soft p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Sumber Video YouTube</h2>
+            <p class="text-xs text-slate-500">Centang video yang sudah selesai ditonton. Klik tombol Tonton untuk membuka langsung di YouTube.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Progress Tonton</p>
+              <p id="sumberStatsText" class="text-sm font-extrabold text-[#db145c]">3/37 selesai</p>
+            </div>
+            <div class="h-2.5 w-24 overflow-hidden rounded-full bg-pink-100">
+              <div id="sumberStatsBar" class="h-full rounded-full bg-[#db145c] transition-all" style="width: 8%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-pink-100 pt-3">
+          <input id="sumberSearch" type="text" oninput="renderSumber()" placeholder="Cari submateri, channel, atau judul..." class="min-w-[200px] flex-1 rounded-full border border-pink-200 bg-white px-4 py-1.5 text-xs text-slate-700 focus:border-[#db145c] focus:outline-none" />
+          <select id="sumberFilterKat" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
+            <option value="ALL">Semua Kategori</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+          </select>
+          <select id="sumberFilterStatus" onchange="renderSumber()" class="rounded-full border border-pink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
+            <option value="ALL">Semua Status</option>
+            <option value="UNWATCHED">Belum Ditonton</option>
+            <option value="WATCHED">Selesai Ditonton</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="sumberList" class="grid grid-cols-1 gap-3"></div>
+    </section>
+
     <!-- ==================== TAB: CATATAN ==================== -->
     <section id="tab-catatan" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -399,7 +439,7 @@
             <option value="TIU">TIU</option>
             <option value="TKP">TKP</option>
           </select>
-          <button type="button" onclick="openCatatanModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
+          <button onclick="openCatatanModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
             + Tambah Catatan
           </button>
         </div>
@@ -409,6 +449,73 @@
 
     <!-- ==================== TAB: TRYOUT ==================== -->
     <section id="tab-tryout" class="hidden space-y-4">
+      <!-- Kartu Ringkasan Skor Tryout Terakhir (ala screenshot, tema pink) -->
+      <div class="card-soft p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <!-- Progress Ring SVG -->
+            <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
+              <svg class="h-24 w-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" stroke="#fce7f3" stroke-width="10" fill="none" />
+                <circle id="toRingCircle" cx="50" cy="50" r="42" stroke="#db145c" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="toRingScore" class="text-xl font-extrabold text-slate-900 leading-none">-</span>
+                <span class="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#db145c]">Target</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#db145c]">Skor Tryout Terakhir</p>
+              <p id="toLastName" class="mt-0.5 text-sm font-bold text-slate-800">Belum ada TO diisi</p>
+              <p class="mt-1 text-xs text-slate-500"><span id="toLastTotalText" class="font-bold text-slate-900">-</span> dari target <span id="toTargetTotalText" class="font-bold text-slate-700">450</span></p>
+            </div>
+          </div>
+          <span id="toCountdownBadge" class="pill-pink rounded-full px-3.5 py-1.5 text-xs font-bold">TO SKD</span>
+        </div>
+
+        <!-- 3 Mini-Kartu: TWK, TIU, TKP dengan Ambang Batas (PG) -->
+        <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-600">TWK</p>
+              <span class="text-[11px] font-semibold text-slate-400">target <span id="toTargetTwkLabel">130</span></span>
+            </div>
+            <p id="toLastTwk" class="mt-2 text-2xl font-extrabold text-slate-900">-</p>
+            <div class="relative mt-3 h-2 w-full rounded-full bg-pink-100">
+              <div id="toBarTwk" class="h-full rounded-full bg-[#db145c] transition-all" style="width: 0%"></div>
+              <span class="absolute top-1/2 -translate-y-1/2 h-3.5 w-0.5 rounded bg-slate-700" style="left: 43.3%" title="Ambang 65 / 150"></span>
+            </div>
+            <p class="mt-2 text-[11px] font-bold text-slate-600">Ambang 65</p>
+          </div>
+
+          <div class="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-600">TIU</p>
+              <span class="text-[11px] font-semibold text-slate-400">target <span id="toTargetTiuLabel">140</span></span>
+            </div>
+            <p id="toLastTiu" class="mt-2 text-2xl font-extrabold text-slate-900">-</p>
+            <div class="relative mt-3 h-2 w-full rounded-full bg-pink-100">
+              <div id="toBarTiu" class="h-full rounded-full bg-sky-500 transition-all" style="width: 0%"></div>
+              <span class="absolute top-1/2 -translate-y-1/2 h-3.5 w-0.5 rounded bg-slate-700" style="left: 45.7%" title="Ambang 80 / 175"></span>
+            </div>
+            <p class="mt-2 text-[11px] font-bold text-slate-600">Ambang 80</p>
+          </div>
+
+          <div class="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-600">TKP</p>
+              <span class="text-[11px] font-semibold text-slate-400">target <span id="toTargetTkpLabel">180</span></span>
+            </div>
+            <p id="toLastTkp" class="mt-2 text-2xl font-extrabold text-slate-900">-</p>
+            <div class="relative mt-3 h-2 w-full rounded-full bg-pink-100">
+              <div id="toBarTkp" class="h-full rounded-full bg-emerald-500 transition-all" style="width: 0%"></div>
+              <span class="absolute top-1/2 -translate-y-1/2 h-3.5 w-0.5 rounded bg-slate-700" style="left: 73.8%" title="Ambang 166 / 225"></span>
+            </div>
+            <p class="mt-2 text-[11px] font-bold text-slate-600">Ambang 166</p>
+          </div>
+        </div>
+      </div>
+
       <div>
         <h2 class="text-lg font-bold text-slate-900">Rekap Skor Try Out SKD</h2>
         <p class="text-xs text-slate-500">Nilai otomatis tersimpan saat kamu mengetik dan terhitung di Dashboard.</p>
@@ -433,71 +540,44 @@
       </div>
     </section>
 
-    <!-- ==================== TAB: DRILLING TWK ==================== -->
+    <!-- ==================== TAB: DRILLING SOAL ==================== -->
     <section id="tab-drilling" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Drilling TWK</h2>
-          <p class="text-xs text-slate-500">Database sesi drilling TWK yang rapi dengan visualisasi donat. Klik Detail untuk melihat rincian 8 materi.</p>
+          <h2 class="text-lg font-bold text-slate-900">Drilling Soal</h2>
+          <p class="text-xs text-slate-500">Catat sesi latihan soal kapan saja untuk TWK, TIU, dan TKP. Daftar materi otomatis mengikuti tab Progress.</p>
         </div>
-        <button type="button" onclick="openDrillingModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
-          + Tambah Sesi
-        </button>
-      </div>
-
-      <!-- 4 Kartu Ringkasan dengan Donut Chart SVG -->
-      <div class="card-soft p-5">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="flex items-center gap-3.5 rounded-2xl border border-pink-100 bg-pink-50/40 p-3.5">
-            <div id="drillDonutNilai" class="shrink-0"></div>
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Rata-rata Nilai</p>
-              <p id="drillAvgNilaiText" class="mt-0.5 text-xl font-extrabold text-slate-900">—</p>
-              <p class="text-[11px] font-medium text-slate-500">Target TWK: 100</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5 rounded-2xl border border-sky-100 bg-sky-50/40 p-3.5">
-            <div id="drillDonutSesi" class="shrink-0"></div>
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Total Sesi</p>
-              <p id="drillTotalSesiText" class="mt-0.5 text-xl font-extrabold text-slate-900">0</p>
-              <p id="drillTotalSoalText" class="text-[11px] font-medium text-slate-500">0 total soal</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-3.5">
-            <div id="drillDonutStrong" class="shrink-0"></div>
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-emerald-700">Materi Terkuat</p>
-              <p id="drillStrongName" class="mt-0.5 truncate text-sm font-extrabold text-slate-900">—</p>
-              <p id="drillStrongPct" class="text-[11px] font-semibold text-emerald-700">Rata-rata 0%</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5 rounded-2xl border border-rose-100 bg-rose-50/40 p-3.5">
-            <div id="drillDonutWeak" class="shrink-0"></div>
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-[#db145c]">Materi Terlemah</p>
-              <p id="drillWeakName" class="mt-0.5 truncate text-sm font-extrabold text-slate-900">—</p>
-              <p id="drillWeakPct" class="text-[11px] font-semibold text-[#db145c]">Rata-rata 0%</p>
-            </div>
-          </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="drillingFilterKat" onchange="renderDrilling()" class="rounded-full border border-pink-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 focus:border-[#db145c] focus:outline-none">
+            <option value="ALL">Semua Kategori (TWK / TIU / TKP)</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+          </select>
+          <button onclick="openDrillingModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#b8114d]">
+            + Tambah Drilling
+          </button>
         </div>
       </div>
 
-      <!-- Tabel Ramping 6 Kolom -->
+      <!-- Ringkasan Drilling per Kategori (TWK, TIU, TKP) -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3" id="drillingSummaryCards"></div>
+
+      <!-- Tabel Log Sesi Drilling Soal (tanpa kolom hasil akhir) -->
+      <!-- Tabel Log Sesi Drilling Soal (per subtes & hasil akhir) -->
       <div class="card-soft overflow-hidden">
         <div class="overflow-x-auto table-scroll">
           <table class="w-full text-left text-sm">
-            <thead class="bg-pink-50/70 text-[11px] font-bold uppercase text-slate-500 border-b border-pink-100">
+            <thead class="bg-pink-50/70 text-xs font-bold uppercase text-slate-500 border-b border-pink-100">
               <tr>
-                <th class="py-3 px-4 text-center w-14">No</th>
-                <th class="py-3 px-4 whitespace-nowrap">Tanggal</th>
-                <th class="py-3 px-4 text-center whitespace-nowrap">Jumlah Soal</th>
-                <th class="py-3 px-4 whitespace-nowrap w-56">Rata-rata Akurasi</th>
-                <th class="py-3 px-4 text-center whitespace-nowrap">Nilai Akhir</th>
-                <th class="py-3 px-4 text-center whitespace-nowrap w-44">Aksi</th>
+                <th class="py-3 px-3 text-center w-12">No</th>
+                <th class="py-3 px-3 w-32">Tanggal</th>
+                <th class="py-3 px-3 w-24">Subtes</th>
+                <th class="py-3 px-3 min-w-[220px]">Cakupan Materi</th>
+                <th class="py-3 px-3 text-center w-24">Skor / Benar</th>
+                <th class="py-3 px-3 text-center w-24">Akurasi</th>
+                <th class="py-3 px-3 min-w-[160px]">Catatan</th>
+                <th class="py-3 px-3 text-center w-28">Aksi</th>
               </tr>
             </thead>
             <tbody id="drillingTableBody" class="divide-y divide-pink-50"></tbody>
@@ -507,12 +587,61 @@
     </section>
   </main>
 
+  <!-- ==================== MODAL: DRILLING ==================== -->
+  <div id="drillingModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[90vh] w-full max-w-md flex-col rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+      <div class="flex items-center justify-between">
+        <h3 id="drillingModalTitle" class="text-base font-bold text-slate-900">Tambah Sesi Drilling</h3>
+        <button onclick="closeDrillingModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+      </div>
+      <input type="hidden" id="dmId" />
+      <div class="mt-4 space-y-3 overflow-y-auto pr-1 table-scroll">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Tanggal</label>
+            <input id="dmTanggal" type="date" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Subtes</label>
+            <select id="dmKat" onchange="populateDrillingSubOptions()" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none">
+              <option value="TWK">TWK</option>
+              <option value="TIU">TIU</option>
+              <option value="TKP">TKP</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Pilih Materi yang Dikerjakan (bisa lebih dari 1)</label>
+          <div id="dmSubList" class="mt-1.5 max-h-40 space-y-1.5 overflow-y-auto rounded-xl border border-pink-200 bg-pink-50/30 p-2.5 table-scroll"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Total Soal</label>
+            <input id="dmSoal" type="number" min="0" value="30" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Benar</label>
+            <input id="dmBenar" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Catatan / Evaluasi</label>
+          <input id="dmCatatan" type="text" placeholder="Opsional..." class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2 border-t border-pink-100 pt-3">
+        <button onclick="closeDrillingModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button onclick="saveDrillingModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: PROGRESS ==================== -->
-  <div id="progressModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" style="display:none">
+  <div id="progressModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
       <div class="flex items-center justify-between">
         <h3 id="progressModalTitle" class="text-base font-bold text-slate-900">Tambah Submateri</h3>
-        <button type="button" onclick="closeProgressModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+        <button onclick="closeProgressModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
       <input type="hidden" id="pmId" />
       <div class="mt-4 space-y-3">
@@ -525,7 +654,7 @@
           </select>
         </div>
         <div>
-          <label class="text-xs font-semibold text-slate-600">Nama Submateri</label>
+          <label class="text-xs font-semibold text-slate-600">Submateri</label>
           <input id="pmSub" type="text" placeholder="Contoh: Empat Konsensus : UUD 1945" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
         </div>
         <div>
@@ -549,18 +678,18 @@
         </div>
       </div>
       <div class="mt-5 flex justify-end gap-2">
-        <button type="button" onclick="closeProgressModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-        <button type="button" onclick="saveProgressModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
+        <button onclick="closeProgressModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button onclick="saveProgressModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL: JADWAL ==================== -->
-  <div id="jadwalModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" style="display:none">
+  <div id="jadwalModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
       <div class="flex items-center justify-between">
         <h3 id="jadwalModalTitle" class="text-base font-bold text-slate-900">Edit Jadwal</h3>
-        <button type="button" onclick="closeJadwalModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+        <button onclick="closeJadwalModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
       <input type="hidden" id="jmId" />
       <div class="mt-4 space-y-3">
@@ -603,18 +732,18 @@
         </div>
       </div>
       <div class="mt-5 flex justify-end gap-2">
-        <button type="button" onclick="closeJadwalModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-        <button type="button" onclick="saveJadwalModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
+        <button onclick="closeJadwalModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button onclick="saveJadwalModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL: CATATAN ==================== -->
-  <div id="catatanModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" style="display:none">
+  <div id="catatanModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
     <div class="flex max-h-[90vh] w-full max-w-xl flex-col rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
       <div class="flex items-center justify-between">
         <h3 id="catatanModalTitle" class="text-base font-bold text-slate-900">Tambah Catatan</h3>
-        <button type="button" onclick="closeCatatanModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+        <button onclick="closeCatatanModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
       <input type="hidden" id="cmId" />
       <div class="mt-4 space-y-3 overflow-y-auto pr-1 table-scroll">
@@ -638,114 +767,27 @@
         </div>
         <div>
           <div class="flex items-center justify-between">
-            <label class="text-xs font-semibold text-slate-600">Poin Catatan (Tekan Enter untuk baris baru)</label>
+            <label class="text-xs font-semibold text-slate-600">Poin Catatan (Tekan Enter untuk baris tepat di bawah)</label>
             <button type="button" onclick="addCatatanBulletInput('')" class="text-xs font-bold text-[#db145c] hover:underline">+ Poin</button>
           </div>
           <div id="cmBullets" class="mt-2 space-y-2"></div>
         </div>
       </div>
       <div class="mt-5 flex justify-end gap-2 border-t border-pink-100 pt-4">
-        <button type="button" onclick="closeCatatanModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-        <button type="button" onclick="saveCatatanModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: DRILLING TWK ==================== -->
-  <div id="drillingModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" style="display:none">
-    <div class="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
-      <div class="flex items-center justify-between">
-        <h3 id="drillingModalTitle" class="text-base font-bold text-slate-900">Tambah Sesi Drilling TWK</h3>
-        <button type="button" onclick="closeDrillingModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
-      </div>
-      <input type="hidden" id="dmId" />
-      <div class="mt-4 space-y-4 overflow-y-auto pr-1 table-scroll">
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
-            <label class="text-xs font-semibold text-slate-600">Tanggal</label>
-            <input id="dmTanggal" type="date" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
-          </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-600">Jumlah Soal</label>
-            <input id="dmJumlahSoal" type="number" min="0" value="30" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm focus:border-[#db145c] focus:outline-none" />
-          </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-600">Nilai Akhir</label>
-            <input id="dmNilaiAkhir" type="number" min="0" max="150" value="0" class="mt-1 w-full rounded-xl border border-pink-200 px-3 py-2 text-sm font-bold text-[#db145c] focus:border-[#db145c] focus:outline-none" />
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
-          <p class="text-xs font-bold uppercase tracking-wide text-[#db145c]">Akurasi per Materi (%)</p>
-          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label class="text-xs font-semibold text-slate-600">1. Nasionalisme</label>
-              <input id="dmNasionalisme" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">2. Integritas</label>
-              <input id="dmIntegritas" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">3. Bela Negara</label>
-              <input id="dmBelaNegara" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">4. 4 Konsensus: Pancasila</label>
-              <input id="dmPancasila" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">5. 4 Konsensus: UUD 1945</label>
-              <input id="dmUud1945" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">6. 4 Konsensus: NKRI</label>
-              <input id="dmNkri" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">7. 4 Konsensus: Bhinneka Tunggal Ika</label>
-              <input id="dmBhinneka" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">8. Bahasa Indonesia</label>
-              <input id="dmBahasa" type="number" min="0" max="100" value="0" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="mt-5 flex justify-end gap-2 border-t border-pink-100 pt-4">
-        <button type="button" onclick="closeDrillingModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-        <button type="button" onclick="saveDrillingModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: DETAIL DRILLING TWK ==================== -->
-  <div id="drillingDetailModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" style="display:none">
-    <div class="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="pill-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase">Detail Sesi</span>
-          <h3 id="ddTitle" class="mt-1.5 text-lg font-extrabold text-slate-900">Drilling TWK #1</h3>
-          <p id="ddSubtitle" class="text-xs text-slate-500">-</p>
-        </div>
-        <button type="button" onclick="closeDrillingDetail()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
-      </div>
-      <div id="ddGrid" class="mt-4 grid grid-cols-2 gap-3 overflow-y-auto pr-1 table-scroll sm:grid-cols-4"></div>
-      <div class="mt-5 flex justify-end gap-2 border-t border-pink-100 pt-4">
-        <button type="button" onclick="closeDrillingDetail()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Tutup</button>
+        <button onclick="closeCatatanModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button onclick="saveCatatanModal()" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Simpan</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL: KONFIRMASI ==================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" style="display:none">
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl">
       <h3 class="text-base font-bold text-slate-900">Konfirmasi</h3>
       <p id="confirmMessage" class="mt-2 text-sm text-slate-600"></p>
       <div class="mt-5 flex justify-end gap-2">
-        <button type="button" onclick="closeConfirmModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-        <button type="button" id="confirmOkBtn" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Ya, Lanjutkan</button>
+        <button onclick="closeConfirmModal()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button id="confirmOkBtn" class="rounded-full bg-[#db145c] px-4 py-2 text-xs font-bold text-white hover:bg-[#b8114d]">Ya, Lanjutkan</button>
       </div>
     </div>
   </div>
@@ -753,17 +795,14 @@
   <script>
     const STORAGE_KEY = 'skd_cpns_tracker_data_v3';
 
-    const DEFAULT_TARGETS = { twk: 100, tiu: 130, tkp: 190 };
+    const DEFAULT_TARGETS = { twk: 130, tiu: 140, tkp: 180 };
 
     const DEFAULT_PROGRESS = [
       { id: 1, kategori: 'TWK', submateri: 'Nasionalisme', status: 'Dikuasai', soal: 46, benar: 30 },
       { id: 2, kategori: 'TWK', submateri: 'Integritas', status: 'Dikuasai', soal: 28, benar: 25 },
-      { id: 3, kategori: 'TWK', submateri: 'Bela Negara', status: 'Dikuasai', soal: 48, benar: 35 },
-      { id: 4, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan : Pancasila', status: 'Dikuasai', soal: 50, benar: 35 },
-      { id: 22, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan : UUD 1945', status: 'Sedang dipelajari', soal: 0, benar: 0 },
-      { id: 23, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan : NKRI', status: 'Sudah dipahami', soal: 20, benar: 16 },
-      { id: 24, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan : Bhinneka Tunggal Ika', status: 'Dikuasai', soal: 69, benar: 59 },
-      { id: 5, kategori: 'TWK', submateri: 'Bahasa Indonesia', status: 'Sudah dipahami', soal: 60, benar: 43 },
+      { id: 3, kategori: 'TWK', submateri: 'Bela Negara', status: 'Sudah dipahami', soal: 48, benar: 35 },
+      { id: 4, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan', status: 'Sedang dipelajari', soal: 0, benar: 0 },
+      { id: 5, kategori: 'TWK', submateri: 'Bahasa Indonesia', status: 'Belum dipelajari', soal: 0, benar: 0 },
       { id: 6, kategori: 'TIU', submateri: 'Verbal - Silogisme', status: 'Belum dipelajari', soal: 0, benar: 0 },
       { id: 7, kategori: 'TIU', submateri: 'Verbal - Penalaran Induktif', status: 'Belum dipelajari', soal: 0, benar: 0 },
       { id: 8, kategori: 'TIU', submateri: 'Verbal - Analitis', status: 'Belum dipelajari', soal: 0, benar: 0 },
@@ -783,60 +822,173 @@
     ];
 
     const DEFAULT_SUMBER = [
-      { id: 's1', no: 1, kat: 'TWK', sub: 'Nasionalisme', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #23 - MATERIALS + QUESTIONS TWK NATIONALISM - YouTube', vid: 'hiC9cLxevTg', t: '', checked: true },
-      { id: 's2', no: 2, kat: 'TWK', sub: 'Integritas', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #22 - INTEGRITY TWK MATERIAL + QUESTIONS - YouTube', vid: 'Cvl4PL9ZUtU', t: '', checked: true },
-      { id: 's4', no: 3, kat: 'TWK', sub: 'Bela Negara', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #26 - TWK NATIONAL DEFENSE CONCEPT - YouTube', vid: 'pErwfen8kUM', t: '', checked: true },
-      { id: 's5', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'COMPLETE DISCUSSION OF THE PILLARS OF THE NATION + PRACTICE QUESTIONS - YouTube', vid: 'HRl4OBGQYwQ', t: '11s', checked: false },
-      { id: 's6', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'SUREFIRE TIPS FOR ANSWERING TWK ON THE 1945 CONSTITUTION & STATE INSTITUTIONS - YouTube', vid: 'sFjbUuFmefg', t: '', checked: false },
-      { id: 's7', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #53 - LATEST PANCASILA PRACTICE QUESTIONS - YouTube', vid: 'WechJ_mWqNQ', t: '', checked: true },
-      { id: 's8', no: 5, kat: 'TWK', sub: 'Bahasa Indonesia', slot: 'A', ch: 'Dhedi R Ghazali', title: 'FOKUS TWK #25 - TWK GAGASAN UTAMA DAN KESIMPULAN - YouTube', vid: 'cd3a1TdoIKg', t: '', checked: false },
-      { id: 's9', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS TIU QUESTIONS SYLLOGISM - YouTube', vid: 'hvTHuECwzlI', t: '', checked: false },
-      { id: 's10', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'B', ch: 'Sang Tutor', title: 'PART 33 | TRIK HITUNGAN DETIK SILOGISME | TIU | SKD CPNS & KEDINASAN 2026 - YouTube', vid: 'N4tKi78Sxcs', t: '', checked: false },
-      { id: 's11', no: 7, kat: 'TIU', sub: 'Verbal - Penalaran Induktif', slot: 'A', ch: 'Al Faiz', title: 'TIU CPNS AND CIVIL SERVANTS 2025 ANALYTICAL REASONING QUESTIONS - YouTube', vid: 'bavznhx6E-A', t: '', checked: false },
-      { id: 's12', no: 8, kat: 'TIU', sub: 'Verbal - Analitis', slot: 'B', ch: 'Sang Tutor', title: 'PART 64 | LATEST TIU QUESTIONS | ANALYTICAL REASONING', vid: 'Yno5-NHP-mc', t: '', checked: false },
-      { id: 's13', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'A', ch: 'Al Faiz', title: 'CPNS AND OFFICIAL ENTRANCE EXAM TIU QUESTIONS 2026 PART 7 NUMBER PATTERNS - YouTube', vid: '_Ez3NT7mh24', t: '', checked: false },
-      { id: 's14', no: 16, kat: 'TKP', sub: 'Pelayanan Publik', slot: 'A', ch: 'Al Faiz', title: 'LEAKED QUESTIONS FOR THE 2024 CPNS PUBLIC SERVICES TKP - YouTube', vid: 'bPA7eh-q6Ww', t: '', checked: false }
+      { id: 's1', no: 1, kat: 'TWK', sub: 'Nasionalisme', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #23 - MATERIALS + QUESTIONS TWK NATIONALISM - YouTube', vid: 'hiC9cLxevTg', si: 'reeNNBsYJTsrJ5Jq', watch: false, t: '', checked: true },
+      { id: 's2', no: 2, kat: 'TWK', sub: 'Integritas', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #22 - INTEGRITY TWK MATERIAL + QUESTIONS - YouTube', vid: 'Cvl4PL9ZUtU', si: 'S_veOexgm8-qSfCs', watch: false, t: '', checked: true },
+      { id: 's4', no: 3, kat: 'TWK', sub: 'Bela Negara', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #26 - TWK NATIONAL DEFENSE CONCEPT - YouTube', vid: 'pErwfen8kUM', si: 'y0O3xrMFFOgfmdmp', watch: false, t: '', checked: true },
+      { id: 's5', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'COMPLETE DISCUSSION OF THE PILLARS OF THE NATION + PRACTICE QUESTIONS - YouTube', vid: 'HRl4OBGQYwQ', si: '', watch: true, t: '11s', checked: false },
+      { id: 's6', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'SUREFIRE TIPS FOR ANSWERING TWK ON THE 1945 CONSTITUTION & STATE INSTITUTIONS - YouTube', vid: 'sFjbUuFmefg', si: 'UZgaGySk_yWu_3WG', watch: false, t: '', checked: false },
+      { id: 's7', no: 4, kat: 'TWK', sub: '4 Konsensus Kebangsaan', slot: 'A', ch: 'Dhedi R Ghazali', title: 'TWK FOCUS #53 - LATEST PANCASILA PRACTICE QUESTIONS - YouTube', vid: 'WechJ_mWqNQ', si: 'TIuOPEQurrUdkciW', watch: false, t: '', checked: false },
+      { id: 's8', no: 5, kat: 'TWK', sub: 'Bahasa Indonesia', slot: 'A', ch: 'Dhedi R Ghazali', title: 'FOKUS TWK #25 - TWK GAGASAN UTAMA DAN KESIMPULAN - YouTube', vid: 'cd3a1TdoIKg', si: '', watch: true, t: '', checked: false },
+      { id: 's9', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS TIU QUESTIONS SYLLOGISM - YouTube', vid: 'hvTHuECwzlI', si: 'JpnqiCg8xpZ_i7lS', watch: false, t: '', checked: false },
+      { id: 's10', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'B', ch: 'Sang Tutor', title: 'PART 33 | TRIK HITUNGAN DETIK SILOGISME | TIU | SKD CPNS & KEDINASAN 2026 - YouTube', vid: 'N4tKi78Sxcs', si: 'Xenkbk5AxvLXU046', watch: false, t: '', checked: false },
+      { id: 's11', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS QUESTIONS TIU SYLLOGISM - YouTube', vid: 'WXBGpt4WI1g', si: '7ouUpFKbgvF8af0h', watch: false, t: '', checked: false },
+      { id: 's12', no: 6, kat: 'TIU', sub: 'Verbal - Silogisme', slot: 'B', ch: 'Sang Tutor', title: 'PART 46 | THE SECRET OF 3-PREMISED SYLLOGISM | TIU | SKD CPNS & KEDANSAN 2026 - YouTube', vid: 'k01WuuRDl_Y', si: 'yt-cY2tiEgvaNtwE', watch: false, t: '', checked: false },
+      { id: 's13', no: 7, kat: 'TIU', sub: 'Verbal - Penalaran Induktif', slot: 'A', ch: 'Al Faiz', title: 'TIU CPNS AND CIVIL SERVANTS 2025 ANALYTICAL REASONING QUESTIONS - YouTube', vid: 'bavznhx6E-A', si: 'HPAzTia5RLwn-1uX', watch: false, t: '', checked: false },
+      { id: 's14', no: 7, kat: 'TIU', sub: 'Verbal - Penalaran Induktif', slot: 'B', ch: 'Sang Tutor', title: 'PART 66 | LATEST TIU QUESTIONS !!! DEDUCTIVE & INDUCTIVE REASONING | CPNS & OFFICIAL SCHOOL ENTRA... - YouTube', vid: '0UXBNlYEMjg', si: 'rH_ao_l5K6mI69lE', watch: false, t: '', checked: false },
+      { id: 's15', no: 8, kat: 'TIU', sub: 'Verbal - Analitis', slot: 'B', ch: 'Sang Tutor', title: 'PART 64 | LATEST TIU QUESTIONS | ANALYTICAL REASONING | SKD CPNS & OFFICIAL SERVICE EXAM 2026/2027', vid: 'Yno5-NHP-mc', si: 'Yu-KZzlyzSqjnW5c', watch: false, t: '', checked: false },
+      { id: 's16', no: 9, kat: 'TIU', sub: 'Numerik - Berhitung (Pecahan & Desimal)', slot: 'A', ch: 'Al Faiz', title: '2026 CPNS AND CIVIL SERVICE ENTRANCE EXAM TIU QUESTIONS PART 5: FRACTIONS AND DECIMALS - YouTube', vid: 'AwR7fu3kJZI', si: 'AxtIljoUpIujs-6h', watch: false, t: '', checked: false },
+      { id: 's17', no: 9, kat: 'TIU', sub: 'Numerik - Berhitung (Suku ke-)', slot: 'A', ch: 'Al Faiz', title: '2027 CPNS TIU PRACTICE QUESTIONS: DETERMINING THE n-th TERM FROM A TABLE - YouTube', vid: 'BGgYu44_h1o', si: '', watch: true, t: '', checked: false },
+      { id: 's18', no: 9, kat: 'TIU', sub: 'Numerik - Berhitung (Perbandingan)', slot: 'A', ch: 'Al Faiz', title: '2025 CPNS AND CIVIL SERVANT EXAM QUESTIONS COMPARISON (AL FAIZ PLEASE) - YouTube', vid: '3ql4QJ-mU3E', si: 'lXOPE-QVKbi8CtBT', watch: false, t: '', checked: false },
+      { id: 's19', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'A', ch: 'Al Faiz', title: 'CPNS AND OFFICIAL ENTRANCE EXAM TIU QUESTIONS 2026 PART 7 NUMBER PATTERNS - YouTube', vid: '_Ez3NT7mh24', si: '1ZHjFiRZJ8q2kSq1', watch: false, t: '', checked: false },
+      { id: 's20', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'B', ch: 'Sang Tutor', title: 'PART 9 | ORIGINAL QUESTIONS ON NUMBER SERIES | GENERAL INTELLIGENCE TEST | SKD CPNS & KEDANSAN 2026 - YouTube', vid: 'OfOL5yzvTss', si: 'xfA0y3SemSpAQqCh', watch: false, t: '', checked: false },
+      { id: 's21', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'A', ch: 'Al Faiz', title: 'TIU CPNS AND CIVIL SERIES 2025 QUESTIONS SERIES OF NUMBERS - YouTube', vid: '4XYfTxhP5a0', si: 'LU2qwMvpCaMvR6lA', watch: false, t: '', checked: false },
+      { id: 's22', no: 10, kat: 'TIU', sub: 'Numerik - Deret Angka', slot: 'B', ch: 'Sang Tutor', title: '[PART 41] SOAL ASLI DERET ANGKA | TIU | SKD CPNS & KEDINASAN 2024 - YouTube', vid: '58tyLlr8Kyw', si: 'O1gDrVTvVoo1d3-y', watch: false, t: '', checked: false },
+      { id: 's23', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'A', ch: 'Al Faiz', title: 'SOAL TIU CPNS DAN KEDINASAN 2026 PART 6 PERBANDINGAN X DAN Y', vid: 'PGQkP4mgDrs', si: '884BQN8JWqDrDLdl', watch: false, t: '', checked: false },
+      { id: 's24', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'B', ch: 'Sang Tutor', title: 'PART 51 | HOTS TIU PRACTICE QUESTIONS | QUANTITATIVE COMPARISON | SKD CPNS & OFFICIAL ADMISSION 2... - YouTube', vid: 'GlnXrrqBSaA', si: 'P1dSjLFXeXu-QMaP', watch: false, t: '', checked: false },
+      { id: 's25', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'A', ch: 'Al Faiz', title: '2025 CPNS AND CIVIL SERVANT EXAM QUESTIONS COMPARISON (AL FAIZ PLEASE) - YouTube', vid: '3ql4QJ-mU3E', si: 'CyWkpRN1JovHBVue', watch: false, t: '', checked: false },
+      { id: 's26', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'B', ch: 'Sang Tutor', title: 'PART 16 | HOTS TIU QUESTIONS | QUANTITATIVE COMPARISON | SKD CPNS & KEDANSAN 2026 - YouTube', vid: 'GLyvcKmw4FQ', si: '7N37SHEjCiUYpK0x', watch: false, t: '', checked: false },
+      { id: 's27', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'A', ch: 'Al Faiz', title: 'CPNS 2027 TIU PRACTICE QUESTIONS - DIRECT AND INVERSE PROPORTIONS - YouTube', vid: 'Q_VQbDra88U', si: '', watch: true, t: '', checked: false },
+      { id: 's28', no: 11, kat: 'TIU', sub: 'Numerik - Perbandingan Kuantitatif', slot: 'B', ch: 'Sang Tutor', title: 'PART 67 | LATEST TIU QUESTIONS | QUANTITATIVE COMPARISON OF 3 DATA SETS | SKD CPNS & OFFICIAL SCH... - YouTube', vid: 'L_Zw5hyjU8I', si: 'XWQ0EJIvn8Yhp1pP', watch: false, t: '', checked: false },
+      { id: 's29', no: 12, kat: 'TIU', sub: 'Numerik - Soal Cerita', slot: 'A', ch: 'Al Faiz', title: '2024 CPNS TIU SUPPLEMENTARY PRACTICE QUESTIONS - YouTube', vid: 'ai3vpyAoDq8', si: '', watch: true, t: '', checked: false },
+      { id: 's30', no: 12, kat: 'TIU', sub: 'Numerik - Soal Cerita', slot: 'B', ch: 'Sang Tutor', title: 'PART 44 | SOAL TIU INI PASTI KELUAR | SERIAL GAMBAR | SKD CPNS & KEDINASAN 2026 - YouTube', vid: '79hX4LN7Mls', si: 'mVHI5rsXbrouFajo', watch: false, t: '', checked: false },
+      { id: 's31', no: 13, kat: 'TIU', sub: 'Figural - Serial', slot: 'B', ch: 'Sang Tutor', title: 'PART 44 | SOAL TIU INI PASTI KELUAR | SERIAL GAMBAR | SKD CPNS & KEDINASAN 2026 - YouTube', vid: '79hX4LN7Mls', si: 'TEADLwITFVx5LLDe', watch: false, t: '', checked: false },
+      { id: 's32', no: 14, kat: 'TIU', sub: 'Figural - Analogi', slot: 'B', ch: 'Sang Tutor', title: 'PART 42 | LATEST FIGURAL QUESTIONS | PICTURE ANALOGY | TIU | SKD CPNS & KEDANSAN 2026 - YouTube', vid: '7RijENJ7mKE', si: 'Fa9QaqWNkA4ah28r', watch: false, t: '', checked: false },
+      { id: 's33', no: 15, kat: 'TIU', sub: 'Figural - Penalaran Matriks', slot: 'B', ch: 'Sang Tutor', title: 'PART 69 | LATEST FIGURAL QUESTIONS | TIU | MATRIX REASONING | SKD CPNS & CIVIL SERVICE ENTRANCE E... - YouTube', vid: 'vudvqbMandE', si: 'Ndsaor0fThnh9RmI', watch: false, t: '', checked: false },
+      { id: 's34', no: 16, kat: 'TKP', sub: 'Pelayanan Publik', slot: 'A', ch: 'Al Faiz', title: 'LEAKED QUESTIONS FOR THE 2024 CPNS PUBLIC SERVICES TKP - YouTube', vid: 'bPA7eh-q6Ww', si: '8KuCO6_raOws5yUs', watch: false, t: '', checked: false },
+      { id: 's35', no: 16, kat: 'TKP', sub: 'Pelayanan Publik', slot: 'B', ch: 'Fandi AP', title: 'CPNS TKP Series - Public Service - YouTube', vid: '-bsj_uJBNgU', si: 'HRR_to64QlVG5ck0', watch: false, t: '', checked: false },
+      { id: 's36', no: 17, kat: 'TKP', sub: 'Jejaring Kerja', slot: 'B', ch: 'Fandi AP', title: 'CPNS Personal Characteristics Test Series - Networking - YouTube', vid: 'CQUbIQ3Z5Lo', si: '79SAd08pxnfF5NuR', watch: false, t: '', checked: false },
+      { id: 's37', no: 20, kat: 'TKP', sub: 'Profesionalisme', slot: 'A', ch: 'Al Faiz', title: '2026 CPNS AND CIVIL SERVICE PERSONALITY TEST QUESTIONS PART 1 - YouTube', vid: 'Xz92Kc0tnsA', si: 'inAk3PdCRB3aHPkW', watch: false, t: '', checked: false },
+      { id: 's38', no: 21, kat: 'TKP', sub: 'Anti Radikalisme', slot: 'B', ch: 'Fandi AP', title: 'CPNS PERSONAL CHARACTERISTICS TEST: ANTI-RADICALISM ACCORDING TO THE 2021 OFFICIAL SYLLABUS - YouTube', vid: 'KB5C68qLDSw', si: 'hofl2k14NkcIYeLk', watch: false, t: '', checked: false }
     ];
 
     const DEFAULT_JADWAL = [
       { id: 'j-1', day: 1, tanggal: '2026-12-22', kategori: 'TWK', topik: 'TWK - Nasionalisme', menit: 161, status: 'Selesai', catatan: '' },
       { id: 'j-2', day: 2, tanggal: '2026-12-23', kategori: 'TWK', topik: 'TWK - Integritas', menit: 161, status: 'Selesai', catatan: '' },
       { id: 'j-3', day: 3, tanggal: '2026-12-24', kategori: 'TWK', topik: 'TWK - Bela Negara', menit: 125, status: 'Selesai', catatan: '' },
-      { id: 'j-4', day: 4, tanggal: '2026-12-25', kategori: 'TWK', topik: 'TWK - 4 Konsensus: Pancasila', menit: 135, status: 'Selesai', catatan: '' },
-      { id: 'j-5', day: 5, tanggal: '2026-12-27', kategori: 'TWK', topik: 'TWK - 4 Konsensus: UUD 1945', menit: 23, status: 'Berlangsung', catatan: 'SUSAH BGT' },
-      { id: 'j-6', day: 6, tanggal: '2026-12-28', kategori: 'TWK', topik: 'TWK - 4 Konsensus: NKRI', menit: 48, status: 'Selesai', catatan: '' },
-      { id: 'j-7', day: 7, tanggal: '2026-12-29', kategori: 'TWK', topik: 'TWK - 4 Konsensus: Bhinneka Tunggal Ika', menit: 109, status: 'Selesai', catatan: '' },
-      { id: 'j-8', day: 8, tanggal: '2026-12-30', kategori: 'TWK', topik: 'TWK - Bahasa Indonesia', menit: 43, status: 'Selesai', catatan: '' },
-      { id: 'j-9', day: 9, tanggal: '2026-12-31', kategori: 'TRYOUT', topik: 'TRYOUT TWK', menit: 0, status: 'Belum', catatan: '' }
+      { id: 'j-4', day: 4, tanggal: '2026-12-25', kategori: 'TWK', topik: 'TWK - 4 Konsensus: Pancasila', menit: 107, status: 'Berlangsung', catatan: 'belum nonton yt' },
+      { id: 'j-5', day: 5, tanggal: '2026-12-26', kategori: 'TWK', topik: 'TWK - 4 Konsensus: UUD 1945', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-6', day: 6, tanggal: '2026-12-27', kategori: 'TWK', topik: 'TWK - 4 Konsensus: NKRI', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-7', day: 7, tanggal: '2026-12-28', kategori: 'TWK', topik: 'TWK - 4 Konsensus: Bhinneka Tunggal Ika', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-8', day: 8, tanggal: '2026-12-29', kategori: 'TWK', topik: 'TWK - Bahasa Indonesia', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-9', day: 9, tanggal: '2026-12-30', kategori: 'TRYOUT', topik: 'TRYOUT TWK', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-10', day: 10, tanggal: '2026-12-31', kategori: 'TIU', topik: 'TIU Verbal - Silogisme', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-11', day: 11, tanggal: '2027-01-01', kategori: 'TIU', topik: 'TIU Verbal - Penalaran Induktif', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-12', day: 12, tanggal: '2027-01-02', kategori: 'TIU', topik: 'TIU Verbal - Analitis', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-13', day: 13, tanggal: '2027-01-03', kategori: 'TIU', topik: 'TIU Numerik - Berhitung', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-14', day: 14, tanggal: '2027-01-04', kategori: 'TIU', topik: 'TIU Numerik - Suku ke-', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-15', day: 15, tanggal: '2027-01-05', kategori: 'TIU', topik: 'TIU Numerik - Pecahan & Desimal', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-16', day: 16, tanggal: '2027-01-06', kategori: 'TIU', topik: 'TIU Numerik - Perbandingan', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-17', day: 17, tanggal: '2027-01-07', kategori: 'TIU', topik: 'TIU Numerik - Deret Angka', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-18', day: 18, tanggal: '2027-01-08', kategori: 'TIU', topik: 'TIU Numerik - Perbandingan Kuantitatif', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-19', day: 19, tanggal: '2027-01-09', kategori: 'TIU', topik: 'TIU Numerik - Soal Cerita', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-20', day: 20, tanggal: '2027-01-10', kategori: 'TIU', topik: 'TIU Figural - Serial', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-21', day: 21, tanggal: '2027-01-11', kategori: 'TIU', topik: 'TIU Figural - Analogi', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-22', day: 22, tanggal: '2027-01-12', kategori: 'TIU', topik: 'TIU Figural - Penalaran Matriks', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-23', day: 23, tanggal: '2027-01-13', kategori: 'TRYOUT', topik: 'TRYOUT TIU', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-24', day: 24, tanggal: '2027-01-14', kategori: 'TKP', topik: 'TKP - Pelayanan Publik', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-25', day: 25, tanggal: '2027-01-15', kategori: 'TKP', topik: 'TKP - Jejaring Kerja', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-26', day: 26, tanggal: '2027-01-16', kategori: 'TKP', topik: 'TKP - Sosial Budaya', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-27', day: 27, tanggal: '2027-01-17', kategori: 'TKP', topik: 'TKP - Adaptasi TIK', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-28', day: 28, tanggal: '2027-01-18', kategori: 'TKP', topik: 'TKP - Profesionalisme', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-29', day: 29, tanggal: '2027-01-19', kategori: 'TKP', topik: 'TKP - Anti Radikalisme', menit: 0, status: 'Belum', catatan: '' },
+      { id: 'j-30', day: 30, tanggal: '2027-01-20', kategori: 'TRYOUT', topik: 'TRYOUT TKP', menit: 0, status: 'Belum', catatan: '' }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 1, kategori: 'TWK', submateri: 'Nasionalisme', youtube: true, buku: true, latihan: true },
+      { id: 2, kategori: 'TWK', submateri: 'Integritas', youtube: true, buku: true, latihan: true },
+      { id: 3, kategori: 'TWK', submateri: 'Bela Negara', youtube: true, buku: true, latihan: true },
+      { id: 4, kategori: 'TWK', submateri: 'Empat Konsensus Kebangsaan', youtube: false, buku: false, latihan: false },
+      { id: 5, kategori: 'TWK', submateri: 'Bahasa Indonesia', youtube: false, buku: false, latihan: false },
+      { id: 6, kategori: 'TIU', submateri: 'Verbal - Silogisme', youtube: false, buku: false, latihan: false },
+      { id: 7, kategori: 'TIU', submateri: 'Verbal - Penalaran Induktif', youtube: false, buku: false, latihan: false },
+      { id: 8, kategori: 'TIU', submateri: 'Verbal - Analitis', youtube: false, buku: false, latihan: false },
+      { id: 9, kategori: 'TIU', submateri: 'Numerik - Berhitung', youtube: false, buku: false, latihan: false },
+      { id: 10, kategori: 'TIU', submateri: 'Numerik - Deret Angka', youtube: false, buku: false, latihan: false },
+      { id: 11, kategori: 'TIU', submateri: 'Numerik - Perbandingan Kuantitatif', youtube: false, buku: false, latihan: false },
+      { id: 12, kategori: 'TIU', submateri: 'Numerik - Soal Cerita', youtube: false, buku: false, latihan: false },
+      { id: 13, kategori: 'TIU', submateri: 'Figural - Serial', youtube: false, buku: false, latihan: false },
+      { id: 14, kategori: 'TIU', submateri: 'Figural - Analogi', youtube: false, buku: false, latihan: false },
+      { id: 15, kategori: 'TIU', submateri: 'Figural - Penalaran Matriks', youtube: false, buku: false, latihan: false },
+      { id: 16, kategori: 'TKP', submateri: 'Pelayanan Publik', youtube: false, buku: false, latihan: false },
+      { id: 17, kategori: 'TKP', submateri: 'Jejaring Kerja', youtube: false, buku: false, latihan: false },
+      { id: 18, kategori: 'TKP', submateri: 'Sosial Budaya', youtube: false, buku: false, latihan: false },
+      { id: 19, kategori: 'TKP', submateri: 'Adaptasi Teknologi Informasi dan Komunikasi', youtube: false, buku: false, latihan: false },
+      { id: 20, kategori: 'TKP', submateri: 'Profesionalisme', youtube: false, buku: false, latihan: false },
+      { id: 21, kategori: 'TKP', submateri: 'Anti Radikalisme', youtube: false, buku: false, latihan: false }
     ];
 
     const DEFAULT_CATATAN = [
       {
-        id: 'c-1798684857213',
-        tanggal: '2026-12-30',
+        id: 'c-1798177901994',
+        tanggal: '2026-12-25',
         kategori: 'TWK',
-        topik: 'Bahasa Indonesia',
+        topik: '4 Konsensus : Pancasila',
         points: [
-          'Deduktif : Gagasan utama di awal kalimat.',
-          'Induktif : Gagasan utama di akhir kalimat.'
+          'Inti pancasila : (1) ibadah, (2) kemanusiaan, (3) persatuan, (4) musyawarah, (5) keadilan',
+          '3 tingkat nilai pancasila : dasar (sesuai 5 sila), instrumental (UUD, UU, bisa menyesuaikan zaman), praksis (tolak gratifikasi, buang sampah).',
+          '45 butir pancasila : 7-10-7-10-11',
+          'Jumlah bulu garuda : 17 (sayap/sisi) - 8 (ekor) - 19 (pangkal ekor) - 45 (leher).',
+          'Sila 2 (kemanusiaan) : HAM, empati.',
+          'Sila 3 (persatuan) : produk lokal, kompak lintas suku daerah.',
+          'Sila 4 (kerakyatan) : musyawarah, pemilu',
+          'Sila 5 (leadilan) : gaji layak, BPJS, subsidi merata.',
+          'Pidato 1 Juni 1945 (Soekarno) memeras pancasila menjadi Trisila sosio-nasionalisme, sosio-demokrasi, dan Ketuhanan. Jika diperas lagi menjadi satu, jadi Ekasila: gotong royong.',
+          'Pasal 2 UU 12/2011 : Pancasila merupakan sumber segala sumber hukum negara.'
+        ]
+      },
+      {
+        id: 'c-1798168488743',
+        tanggal: '2026-12-24',
+        kategori: 'TWK',
+        topik: 'Bela Negara',
+        points: [
+          'Pasal 27 ayat 3 UUD 1945 : setiap warga negara berhak dan wajib Ikut serta dalam pembelaan negara.',
+          'Pasal 30 ayat 1 UUD 1945 : hak dan kewajiban ikut serta dalam pertahanan dan keamanan negara.',
+          'UU 3/2002 : pertahanan negara.',
+          'UU 23/2019 : pengelolaan sumber daya nasional untuk pertahanan negara.',
+          '5 nilai bela negara (Cin-Sa-Ya-Re-Mam) : Cinta tanah air, sadar berbangsa dan bernegara, yakin Pancasila, rela berkorban, kemampuan awal bela negara.',
+          'Bela negara (fisik) : ikut perang',
+          'Bela negara (nonfisik) : menaati hukum'
+        ]
+      },
+      {
+        id: 'c1',
+        tanggal: '2026-12-22',
+        kategori: 'TWK',
+        topik: 'Nasionalisme',
+        points: [
+          'Urutannya: cinta tanah air (sayang & bangga), nasionalisme, patriotisme (berani rela berkorban), bela negara (kewajiban warga).',
+          'Renan (mau), Bauer (nasib), Kohn (setia).',
+          'Budi Utomo (08), Sumpah Pemuda (28), Proklamasi (45).',
+          'Chauvinisme (overproud hingga merendahkan yang lain).',
+          'Identitas nasional: bahasa, bendera, lagu, lambang, budaya.',
+          'Pasal 36: Bahasa Indonesia sebagai bahasa negara.',
+          'Pasal 32 ayat 2: pemeliharaan bahasa daerah.',
+          'Alinea 2: merdeka, bersatu, berdaulat, adil, dan makmur.',
+          'Alinea 4: mencerdaskan kehidupan bangsa.',
+          'UU 24/2009 mengutamakan Bahasa Indonesia di ruang publik tanpa melarang aksara lokal maupun bahasa asing sebagai pendamping.'
+        ]
+      },
+      {
+        id: 'c2',
+        tanggal: '2026-12-23',
+        kategori: 'TWK',
+        topik: 'Integritas',
+        points: [
+          'Integritas itu soal konsisten: pikiran, ucapan, dan tindakan sama, termasuk saat tidak ada yang lihat.',
+          'Gratifikasi : wajib lapor max 30 hari kerja.',
+          '9 nilai KPK (Ju-Pe-Man-Di-Jawab-Keras-Hana-Berani-Adil) : Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil.',
+          'Nilai dasar ASN (BerAKHLAK) : Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.'
         ]
       }
     ];
 
     const DEFAULT_TRYOUT = Array.from({ length: 17 }, (_, i) => ({
-      id: i + 1, name: 'TO ' + (i + 1), tanggal: '', twk: '', tiu: '', tkp: '', evaluasi: ''
+      id: i + 1, name: `TO ${i + 1}`, tanggal: '', twk: '', tiu: '', tkp: '', evaluasi: ''
     }));
 
-    const DRILLING_FIELDS = [
-      { key: 'nasionalisme', label: 'Nasionalisme', color: '#db145c', track: '#fce7f3' },
-      { key: 'integritas', label: 'Integritas', color: '#0ea5e9', track: '#e0f2fe' },
-      { key: 'bela_negara', label: 'Bela Negara', color: '#10b981', track: '#d1fae5' },
-      { key: 'konsensus_pancasila', label: 'Pancasila', color: '#f59e0b', track: '#fef3c7' },
-      { key: 'konsensus_uud_1945', label: 'UUD 1945', color: '#e11d48', track: '#ffe4e6' },
-      { key: 'konsensus_nkri', label: 'NKRI', color: '#0284c7', track: '#e0f2fe' },
-      { key: 'konsensus_bhinneka_tunggal_ika', label: 'Bhinneka', color: '#059669', track: '#d1fae5' },
-      { key: 'bahasa_indonesia', label: 'B. Indonesia', color: '#ec4899', track: '#fce7f3' }
-    ];
+    const DEFAULT_DRILLING = [];
 
     let state = null;
     let confirmCallback = null;
@@ -847,23 +999,11 @@
         progress: JSON.parse(JSON.stringify(DEFAULT_PROGRESS)),
         sumber: JSON.parse(JSON.stringify(DEFAULT_SUMBER)),
         jadwal: JSON.parse(JSON.stringify(DEFAULT_JADWAL)),
-        checklist: DEFAULT_PROGRESS.map(p => ({ id: p.id, kategori: p.kategori, submateri: p.submateri, youtube: false, buku: false, latihan: false })),
+        checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
         catatan: JSON.parse(JSON.stringify(DEFAULT_CATATAN)),
         tryout: JSON.parse(JSON.stringify(DEFAULT_TRYOUT)),
-        drilling_twk: []
+        drilling: JSON.parse(JSON.stringify(DEFAULT_DRILLING))
       };
-    }
-
-    function ensureStateShape(obj) {
-      if (!obj.targets) obj.targets = JSON.parse(JSON.stringify(DEFAULT_TARGETS));
-      if (!Array.isArray(obj.progress)) obj.progress = [];
-      if (!Array.isArray(obj.sumber)) obj.sumber = [];
-      if (!Array.isArray(obj.jadwal)) obj.jadwal = [];
-      if (!Array.isArray(obj.checklist)) obj.checklist = [];
-      if (!Array.isArray(obj.catatan)) obj.catatan = [];
-      if (!Array.isArray(obj.tryout)) obj.tryout = JSON.parse(JSON.stringify(DEFAULT_TRYOUT));
-      if (!Array.isArray(obj.drilling_twk)) obj.drilling_twk = [];
-      return obj;
     }
 
     function loadState() {
@@ -871,9 +1011,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.progress)) {
-            state = ensureStateShape(parsed);
-            syncChecklistOrder();
+          if (parsed && Array.isArray(parsed.progress) && parsed.progress.length > 0) {
+            state = parsed;
+            if (!Array.isArray(state.drilling)) state.drilling = [];
             return;
           }
         }
@@ -904,33 +1044,17 @@
       el.textContent = msg;
       el.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-xl transition-all ' +
         (type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900');
-      el.style.display = 'block';
+      el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.style.display = 'none';
-      }, 2600);
-    }
-
-    function showModal(id) {
-      const modal = document.getElementById(id);
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      modal.style.display = 'flex';
-    }
-
-    function hideModal(id) {
-      const modal = document.getElementById(id);
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      modal.style.display = 'none';
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function openConfirmModal(message, onConfirm) {
       confirmCallback = onConfirm;
       document.getElementById('confirmMessage').textContent = message;
-      showModal('confirmModal');
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
       document.getElementById('confirmOkBtn').onclick = () => {
         closeConfirmModal();
         if (typeof confirmCallback === 'function') confirmCallback();
@@ -938,11 +1062,13 @@
     }
 
     function closeConfirmModal() {
-      hideModal('confirmModal');
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function resetToDefaultConfirm() {
-      openConfirmModal('Reset semua data ke bawaan awal?', () => {
+      openConfirmModal('Reset semua data ke bawaan study-tracker-cpns (2).json?', () => {
         state = cloneDefaultData();
         saveState();
         renderAll();
@@ -973,7 +1099,7 @@
 
     function getTodayISO() {
       const now = new Date();
-      return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function formatDateID(iso) {
@@ -981,7 +1107,7 @@
       const parts = iso.split('-');
       if (parts.length !== 3) return iso;
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      return parseInt(parts[2], 10) + ' ' + (months[parseInt(parts[1], 10) - 1] || parts[1]) + ' ' + parts[0];
+      return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1] || parts[1]} ${parts[0]}`;
     }
 
     function katBadgeClass(kat) {
@@ -1011,69 +1137,25 @@
       });
     }
 
-    function createDonutSVG(value, max, color, trackColor, size, stroke, labelText) {
-      const safeMax = max || 100;
-      const pct = Math.max(0, Math.min(100, (Number(value) / safeMax) * 100));
-      const r = (size - stroke) / 2;
-      const c = 2 * Math.PI * r;
-      const offset = c - (pct / 100) * c;
-      const center = size / 2;
-      const text = labelText !== null && labelText !== undefined ? labelText : Math.round(pct) + '%';
-      return '<div class="relative inline-flex items-center justify-center" style="width:' + size + 'px;height:' + size + 'px">' +
-        '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" class="-rotate-90">' +
-        '<circle cx="' + center + '" cy="' + center + '" r="' + r + '" fill="none" stroke="' + trackColor + '" stroke-width="' + stroke + '"></circle>' +
-        '<circle cx="' + center + '" cy="' + center + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>' +
-        '</svg>' +
-        '<span class="absolute text-[11px] font-extrabold text-slate-800">' + escapeHtml(text) + '</span>' +
-        '</div>';
-    }
-
-    function getDrillingAvgAkurasi(item) {
-      const ak = item.akurasi || {};
-      const sum = DRILLING_FIELDS.reduce((s, f) => s + (Number(ak[f.key]) || 0), 0);
-      return Math.round(sum / DRILLING_FIELDS.length);
-    }
-
-    function getDrillingStats() {
-      const list = Array.isArray(state.drilling_twk) ? state.drilling_twk : [];
-      if (list.length === 0) {
-        return { count: 0, totalSoal: 0, avgNilai: 0, strong: null, weak: null };
-      }
-      const totalSoal = list.reduce((s, d) => s + (Number(d.jumlah_soal) || 0), 0);
-      const sumNilai = list.reduce((s, d) => s + (Number(d.nilai_akhir) || 0), 0);
-      const avgNilai = Math.round(sumNilai / list.length);
-
-      const fieldAvgs = DRILLING_FIELDS.map(f => {
-        const sum = list.reduce((s, d) => s + (Number((d.akurasi || {})[f.key]) || 0), 0);
-        return { ...f, avg: Math.round(sum / list.length) };
-      });
-      const sorted = [...fieldAvgs].sort((a, b) => b.avg - a.avg);
-      return {
-        count: list.length,
-        totalSoal: totalSoal,
-        avgNilai: avgNilai,
-        strong: sorted[0],
-        weak: sorted[sorted.length - 1]
-      };
-    }
-
     function renderDashboard() {
       const total = state.progress.length;
       const dikuasai = state.progress.filter(p => p.status === 'Dikuasai').length;
+      const dipahami = state.progress.filter(p => p.status === 'Sudah dipahami' || p.status === 'Dikuasai').length;
       const sedang = state.progress.filter(p => p.status === 'Sedang dipelajari').length;
       const belum = state.progress.filter(p => p.status === 'Belum dipelajari').length;
       const pctDikuasai = total > 0 ? Math.round((dikuasai / total) * 100) : 0;
 
-      document.getElementById('statPctDikuasai').textContent = pctDikuasai + '%';
-      document.getElementById('statFracDikuasai').textContent = '(' + dikuasai + '/' + total + ')';
-      document.getElementById('barDikuasai').style.width = pctDikuasai + '%';
-      document.getElementById('statBelum').textContent = belum + '/' + total;
-      document.getElementById('statSedang').textContent = sedang + '/' + total;
-      document.getElementById('statDikuasai').textContent = dikuasai + '/' + total;
+      document.getElementById('statPctDikuasai').textContent = `${pctDikuasai}%`;
+      document.getElementById('statFracDikuasai').textContent = `(${dikuasai}/${total})`;
+      document.getElementById('barDikuasai').style.width = `${pctDikuasai}%`;
+      document.getElementById('statBelum').textContent = `${belum}/${total}`;
+      document.getElementById('statSedang').textContent = `${sedang}/${total}`;
+      document.getElementById('statDipahami').textContent = `${dipahami}/${total}`;
+      document.getElementById('statDikuasai').textContent = `${dikuasai}/${total}`;
 
       // Try Out Stats
       const filledTO = state.tryout.filter(t => t.twk !== '' || t.tiu !== '' || t.tkp !== '');
-      document.getElementById('statTryoutDone').textContent = filledTO.length + ' / ' + state.tryout.length;
+      document.getElementById('statTryoutDone').textContent = `${filledTO.length} / ${state.tryout.length}`;
       if (filledTO.length > 0) {
         const sumTO = filledTO.reduce((s, t) => s + (Number(t.twk) || 0) + (Number(t.tiu) || 0) + (Number(t.tkp) || 0), 0);
         document.getElementById('statTryoutAvg').textContent = Math.round(sumTO / filledTO.length);
@@ -1095,20 +1177,12 @@
         document.getElementById('todayTopicDate').textContent = formatDateID(todayISO);
       }
 
-      // Drilling TWK Summary on Dashboard
-      const dStats = getDrillingStats();
-      document.getElementById('dashDrillingDonut').innerHTML = createDonutSVG(
-        dStats.count > 0 ? dStats.avgNilai : 0, 100, '#db145c', '#fce7f3', 62, 7, dStats.count > 0 ? String(dStats.avgNilai) : '—'
-      );
-      document.getElementById('statDrillingCount').textContent = dStats.count;
-      document.getElementById('statDrillingAvg').textContent = dStats.count > 0 ? dStats.avgNilai : '—';
-      document.getElementById('statDrillingWeak').textContent = dStats.weak
-        ? 'Fokus materi: ' + dStats.weak.label + ' (' + dStats.weak.avg + '%)'
-        : 'Fokus materi: Belum ada data sesi';
-
       // Total Waktu & Latihan Soal
       const totalSoal = state.progress.reduce((s, p) => s + (Number(p.soal) || 0), 0);
+      const totalBenar = state.progress.reduce((s, p) => s + (Number(p.benar) || 0), 0);
+      const akurasi = totalSoal > 0 ? ((totalBenar / totalSoal) * 100).toFixed(1) : '0.0';
       document.getElementById('statTotalSoal').textContent = totalSoal;
+      document.getElementById('statAkurasi').textContent = `${akurasi}%`;
 
       const totalMenit = state.jadwal.reduce((s, j) => s + (Number(j.menit) || 0), 0);
       const hariSelesai = state.jadwal.filter(j => j.status === 'Selesai').length;
@@ -1117,12 +1191,12 @@
       const totalJadwal = state.jadwal.length || 1;
       const pctJadwal = ((hariSelesai / totalJadwal) * 100).toFixed(1);
 
-      document.getElementById('statTotalMenit').textContent = Math.floor(totalMenit / 60) + 'j ' + (totalMenit % 60) + 'm';
+      document.getElementById('statTotalMenit').textContent = `${Math.floor(totalMenit / 60)}j ${totalMenit % 60}m`;
       document.getElementById('statJadwalSelesai').textContent = hariSelesai;
       document.getElementById('statJadwalBerlangsung').textContent = hariBerlangsung;
       document.getElementById('statJadwalBelum').textContent = hariBelum;
-      document.getElementById('statJadwalPct').textContent = pctJadwal + '%';
-      document.getElementById('barJadwal').style.width = pctJadwal + '%';
+      document.getElementById('statJadwalPct').textContent = `${pctJadwal}%`;
+      document.getElementById('barJadwal').style.width = `${pctJadwal}%`;
 
       // Progress per Kategori
       const tbody = document.getElementById('dashboardKategoriBody');
@@ -1131,19 +1205,88 @@
         const tot = items.length;
         const sdg = items.filter(p => p.status === 'Sedang dipelajari').length;
         const dku = items.filter(p => p.status === 'Dikuasai').length;
+        const dph = items.filter(p => p.status === 'Sudah dipahami' || p.status === 'Dikuasai').length;
         const pct = tot > 0 ? Math.round((dku / tot) * 100) : 0;
-        return '<tr>' +
-          '<td class="py-3 pr-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ' + katBadgeClass(kat) + '">' + kat + '</span></td>' +
-          '<td class="py-3 px-2 text-center font-medium">' + tot + '</td>' +
-          '<td class="py-3 px-2 text-center text-slate-600">' + sdg + '</td>' +
-          '<td class="py-3 px-2 text-center font-bold text-slate-900">' + dku + '</td>' +
-          '<td class="py-3 pl-3"><div class="flex items-center gap-2">' +
-            '<div class="h-2 flex-1 rounded-full bg-pink-100 overflow-hidden">' +
-            '<div class="h-full rounded-full bg-[#db145c]" style="width:' + pct + '%"></div></div>' +
-            '<span class="w-9 text-right text-xs font-bold text-slate-600">' + pct + '%</span>' +
-          '</div></td>' +
-        '</tr>';
+        return `
+          <tr>
+            <td class="py-3 pr-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(kat)}">${kat}</span></td>
+            <td class="py-3 px-2 text-center font-medium">${tot}</td>
+            <td class="py-3 px-2 text-center text-slate-600">${sdg}</td>
+            <td class="py-3 px-2 text-center font-bold text-[#db145c]">${dph}</td>
+            <td class="py-3 px-2 text-center font-bold text-slate-900">${dku}</td>
+            <td class="py-3 pl-3">
+              <div class="flex items-center gap-2">
+                <div class="h-2 flex-1 rounded-full bg-pink-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-[#db145c]" style="width: ${pct}%"></div>
+                </div>
+                <span class="w-9 text-right text-xs font-bold text-slate-600">${pct}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
       }).join('');
+
+      const twk = Number(state.targets.twk) || 0;
+      const tiu = Number(state.targets.tiu) || 0;
+      const tkp = Number(state.targets.tkp) || 0;
+      const elTwk = document.getElementById('targetTwk');
+      const elTiu = document.getElementById('targetTiu');
+      const elTkp = document.getElementById('targetTkp');
+      const elTotalBadge = document.getElementById('targetTotalBadge');
+      if (elTwk) elTwk.value = twk;
+      if (elTiu) elTiu.value = tiu;
+      if (elTkp) elTkp.value = tkp;
+      if (elTotalBadge) elTotalBadge.textContent = `Total Target: ${twk + tiu + tkp}`;
+
+      // Ringkasan Drilling di Dashboard
+      const dashDrillingGrid = document.getElementById('dashDrillingGrid');
+      if (dashDrillingGrid) {
+        const dList = Array.isArray(state.drilling) ? state.drilling : [];
+        dashDrillingGrid.innerHTML = ['TWK', 'TIU', 'TKP'].map(kat => {
+          const items = dList.filter(d => d.kategori === kat);
+          const s = items.reduce((a, d) => a + (Number(d.soal) || 0), 0);
+          const b = items.reduce((a, d) => a + (Number(d.benar) || 0), 0);
+          const acc = s > 0 ? Math.round((b / s) * 100) + '%' : '-';
+          return `
+            <div class="rounded-2xl border border-pink-100 bg-pink-50/40 p-2.5 text-center">
+              <p class="text-[10px] font-bold uppercase text-[#db145c]">${kat}</p>
+              <p class="mt-1 text-lg font-extrabold text-slate-900">${acc}</p>
+              <p class="text-[10px] text-slate-400">${items.length} sesi</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Ringkasan Try Out terakhir di Dashboard
+      const lastTO = filledTO.length > 0 ? filledTO[filledTO.length - 1] : null;
+      const elDtoTotal = document.getElementById('dashToTotal');
+      const elDtoTwk = document.getElementById('dashToTwk');
+      const elDtoTiu = document.getElementById('dashToTiu');
+      const elDtoTkp = document.getElementById('dashToTkp');
+      if (elDtoTotal) {
+        if (lastTO) {
+          const sTwk = Number(lastTO.twk) || 0;
+          const sTiu = Number(lastTO.tiu) || 0;
+          const sTkp = Number(lastTO.tkp) || 0;
+          elDtoTotal.textContent = sTwk + sTiu + sTkp;
+          elDtoTwk.textContent = sTwk;
+          elDtoTiu.textContent = sTiu;
+          elDtoTkp.textContent = sTkp;
+        } else {
+          elDtoTotal.textContent = '-';
+          elDtoTwk.textContent = '-';
+          elDtoTiu.textContent = '-';
+          elDtoTkp.textContent = '-';
+        }
+      }
+    }
+
+    function updateTarget(key, val) {
+      state.targets[key] = Number(val) || 0;
+      saveState();
+      const total = (Number(state.targets.twk) || 0) + (Number(state.targets.tiu) || 0) + (Number(state.targets.tkp) || 0);
+      const elTotalBadge = document.getElementById('targetTotalBadge');
+      if (elTotalBadge) elTotalBadge.textContent = `Total Target: ${total}`;
     }
 
     function renderProgress() {
@@ -1154,28 +1297,32 @@
       tbody.innerHTML = rows.map(p => {
         const realIdx = state.progress.findIndex(x => x.id === p.id);
         const acc = p.soal > 0 ? ((p.benar / p.soal) * 100).toFixed(0) + '%' : '-';
-        return '<tr class="hover:bg-pink-50/40">' +
-          '<td class="py-2.5 px-3 text-center text-xs font-bold text-slate-500">' + (realIdx + 1) + '</td>' +
-          '<td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ' + katBadgeClass(p.kategori) + '">' + p.kategori + '</span></td>' +
-          '<td class="py-2.5 px-3 font-medium text-slate-900">' + escapeHtml(p.submateri) + '</td>' +
-          '<td class="py-2.5 px-3">' +
-            '<select onchange="updateProgressField(' + p.id + ', \'status\', this.value)" class="w-full rounded-lg border border-pink-200 bg-white px-2 py-1 text-xs font-medium focus:border-[#db145c] focus:outline-none">' +
-              '<option value="Belum dipelajari"' + (p.status === 'Belum dipelajari' ? ' selected' : '') + '>Belum dipelajari</option>' +
-              '<option value="Sedang dipelajari"' + (p.status === 'Sedang dipelajari' ? ' selected' : '') + '>Sedang dipelajari</option>' +
-              '<option value="Sudah dipahami"' + (p.status === 'Sudah dipahami' ? ' selected' : '') + '>Sudah dipahami</option>' +
-              '<option value="Dikuasai"' + (p.status === 'Dikuasai' ? ' selected' : '') + '>Dikuasai</option>' +
-            '</select>' +
-          '</td>' +
-          '<td class="py-2.5 px-3 text-center"><input type="number" min="0" value="' + p.soal + '" onchange="updateProgressField(' + p.id + ', \'soal\', Number(this.value)||0)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-          '<td class="py-2.5 px-3 text-center"><input type="number" min="0" value="' + p.benar + '" onchange="updateProgressField(' + p.id + ', \'benar\', Number(this.value)||0)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-          '<td class="py-2.5 px-3 text-center text-xs font-semibold text-slate-600">' + acc + '</td>' +
-          '<td class="py-2.5 px-3 text-center"><div class="inline-flex items-center gap-1">' +
-            '<button type="button" onclick="moveProgress(' + p.id + ', -1)" title="Naik"' + (realIdx === 0 ? ' disabled' : '') + ' class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-600 hover:bg-pink-50 disabled:opacity-30">↑</button>' +
-            '<button type="button" onclick="moveProgress(' + p.id + ', 1)" title="Turun"' + (realIdx === state.progress.length - 1 ? ' disabled' : '') + ' class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-600 hover:bg-pink-50 disabled:opacity-30">↓</button>' +
-            '<button type="button" onclick="openProgressModal(' + p.id + ')" title="Edit" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-[#db145c] hover:bg-pink-50">✎</button>' +
-            '<button type="button" onclick="deleteProgress(' + p.id + ')" title="Hapus" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-rose-600 hover:bg-rose-50">✕</button>' +
-          '</div></td>' +
-        '</tr>';
+        return `
+          <tr class="hover:bg-pink-50/40">
+            <td class="py-2.5 px-3 text-center text-xs font-bold text-slate-500">${realIdx + 1}</td>
+            <td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(p.kategori)}">${p.kategori}</span></td>
+            <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(p.submateri)}</td>
+            <td class="py-2.5 px-3">
+              <select onchange="updateProgressField(${p.id}, 'status', this.value)" class="w-full rounded-lg border border-pink-200 bg-white px-2 py-1 text-xs font-medium focus:border-[#db145c] focus:outline-none">
+                <option value="Belum dipelajari" ${p.status === 'Belum dipelajari' ? 'selected' : ''}>Belum dipelajari</option>
+                <option value="Sedang dipelajari" ${p.status === 'Sedang dipelajari' ? 'selected' : ''}>Sedang dipelajari</option>
+                <option value="Sudah dipahami" ${p.status === 'Sudah dipahami' ? 'selected' : ''}>Sudah dipahami</option>
+                <option value="Dikuasai" ${p.status === 'Dikuasai' ? 'selected' : ''}>Dikuasai</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3 text-center"><input type="number" min="0" value="${p.soal}" onchange="updateProgressField(${p.id}, 'soal', Number(this.value)||0)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>
+            <td class="py-2.5 px-3 text-center"><input type="number" min="0" value="${p.benar}" onchange="updateProgressField(${p.id}, 'benar', Number(this.value)||0)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>
+            <td class="py-2.5 px-3 text-center text-xs font-semibold text-slate-600">${acc}</td>
+            <td class="py-2.5 px-3 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="moveProgress(${p.id}, -1)" title="Naik" ${realIdx === 0 ? 'disabled' : ''} class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-600 hover:bg-pink-50 disabled:opacity-30">↑</button>
+                <button onclick="moveProgress(${p.id}, 1)" title="Turun" ${realIdx === state.progress.length - 1 ? 'disabled' : ''} class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-600 hover:bg-pink-50 disabled:opacity-30">↓</button>
+                <button onclick="openProgressModal(${p.id})" title="Edit" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-[#db145c] hover:bg-pink-50">✎</button>
+                <button onclick="deleteProgress(${p.id})" title="Hapus" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-rose-600 hover:bg-rose-50">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
       }).join('');
     }
 
@@ -1201,8 +1348,9 @@
       renderChecklist();
     }
 
-    function openProgressModal(editId) {
-      if (editId !== undefined && editId !== null) {
+    function openProgressModal(editId = null) {
+      const modal = document.getElementById('progressModal');
+      if (editId !== null) {
         const item = state.progress.find(p => p.id === editId);
         if (!item) return;
         document.getElementById('progressModalTitle').textContent = 'Edit Submateri';
@@ -1221,11 +1369,14 @@
         document.getElementById('pmSoal').value = 0;
         document.getElementById('pmBenar').value = 0;
       }
-      showModal('progressModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeProgressModal() {
-      hideModal('progressModal');
+      const modal = document.getElementById('progressModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function saveProgressModal() {
@@ -1253,7 +1404,7 @@
         showToast('Submateri berhasil diperbarui.', 'success');
       } else {
         const maxId = state.progress.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
-        state.progress.push({ id: maxId + 1, kategori: kat, submateri: sub, status: status, soal: soal, benar: benar });
+        state.progress.push({ id: maxId + 1, kategori: kat, submateri: sub, status, soal, benar });
         showToast('Submateri berhasil ditambahkan.', 'success');
       }
 
@@ -1282,28 +1433,31 @@
       const todayISO = getTodayISO();
       tbody.innerHTML = state.jadwal.map(j => {
         const isToday = j.tanggal === todayISO;
-        const badgeCls = j.status === 'Selesai' ? 'bg-emerald-50 text-emerald-700' : j.status === 'Berlangsung' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-600';
-        return '<tr class="' + (isToday ? 'bg-pink-50/80' : 'hover:bg-pink-50/40') + '">' +
-          '<td class="py-2.5 px-3 text-center text-xs font-bold text-slate-600">' + j.day + '</td>' +
-          '<td class="py-2.5 px-3 text-xs font-medium text-slate-700 whitespace-nowrap"><div class="flex flex-col items-start gap-1"><span>' + formatDateID(j.tanggal) + '</span>' + (isToday ? '<span class="inline-block whitespace-nowrap rounded-full bg-[#db145c] px-2.5 py-0.5 text-[10px] font-bold text-white">Hari Ini</span>' : '') + '</div></td>' +
-          '<td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ' + katBadgeClass(j.kategori) + '">' + j.kategori + '</span></td>' +
-          '<td class="py-2.5 px-3 font-medium text-slate-900">' + escapeHtml(j.topik) + '</td>' +
-          '<td class="py-2.5 px-3 text-center text-xs">' + (j.menit || 0) + '</td>' +
-          '<td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ' + badgeCls + '">' + j.status + '</span></td>' +
-          '<td class="py-2.5 px-3 text-xs text-slate-500">' + escapeHtml(j.catatan || '-') + '</td>' +
-          '<td class="py-2.5 px-3 text-center"><div class="inline-flex gap-1">' +
-            '<button type="button" onclick="openJadwalModal(\'' + j.id + '\')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-[#db145c] hover:bg-pink-50">Edit</button>' +
-            '<button type="button" onclick="deleteJadwal(\'' + j.id + '\')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">✕</button>' +
-          '</div></td>' +
-        '</tr>';
+        return `
+          <tr class="${isToday ? 'bg-pink-50/80' : 'hover:bg-pink-50/40'}">
+            <td class="py-2.5 px-3 text-center text-xs font-bold text-slate-600">${j.day}</td>
+            <td class="py-2.5 px-3 text-xs font-medium text-slate-700">${formatDateID(j.tanggal)}${isToday ? ' <span class="ml-1 rounded-full bg-[#db145c] px-2 py-0.5 text-[10px] font-bold text-white">Hari Ini</span>' : ''}</td>
+            <td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(j.kategori)}">${j.kategori}</span></td>
+            <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(j.topik)}</td>
+            <td class="py-2.5 px-3 text-center text-xs">${j.menit || 0}</td>
+            <td class="py-2.5 px-3">
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${j.status === 'Selesai' ? 'bg-emerald-50 text-emerald-700' : j.status === 'Berlangsung' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-600'}">${j.status}</span>
+            </td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${escapeHtml(j.catatan || '-')}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button onclick="openJadwalModal('${j.id}')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-[#db145c] hover:bg-pink-50">Edit</button>
+            </td>
+          </tr>
+        `;
       }).join('');
     }
 
-    function openJadwalModal(id) {
+    function openJadwalModal(id = null) {
+      const modal = document.getElementById('jadwalModal');
       if (id) {
         const item = state.jadwal.find(j => j.id === id);
         if (!item) return;
-        document.getElementById('jadwalModalTitle').textContent = 'Edit Jadwal Hari ke-' + item.day;
+        document.getElementById('jadwalModalTitle').textContent = `Edit Jadwal Hari ke-${item.day}`;
         document.getElementById('jmId').value = item.id;
         document.getElementById('jmTanggal').value = item.tanggal;
         document.getElementById('jmKat').value = item.kategori;
@@ -1321,11 +1475,14 @@
         document.getElementById('jmStatus').value = 'Belum';
         document.getElementById('jmCatatan').value = '';
       }
-      showModal('jadwalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeJadwalModal() {
-      hideModal('jadwalModal');
+      const modal = document.getElementById('jadwalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function saveJadwalModal() {
@@ -1356,12 +1513,7 @@
         state.jadwal.push({
           id: 'j-' + Date.now(),
           day: state.jadwal.length + 1,
-          tanggal: tanggal,
-          kategori: kategori,
-          topik: topik,
-          menit: menit,
-          status: status,
-          catatan: catatan
+          tanggal, kategori, topik, menit, status, catatan
         });
       }
 
@@ -1372,16 +1524,6 @@
       showToast('Jadwal tersimpan.', 'success');
     }
 
-    function deleteJadwal(id) {
-      openConfirmModal('Hapus jadwal ini?', () => {
-        state.jadwal = state.jadwal.filter(j => j.id !== id);
-        saveState();
-        renderJadwal();
-        renderDashboard();
-        showToast('Jadwal dihapus.', 'success');
-      });
-    }
-
     function renderChecklist() {
       const filter = document.getElementById('checklistFilterKat').value;
       const tbody = document.getElementById('checklistTableBody');
@@ -1390,15 +1532,17 @@
       tbody.innerHTML = rows.map(c => {
         const realIdx = state.checklist.findIndex(x => x.id === c.id);
         const done = [c.youtube, c.buku, c.latihan].filter(Boolean).length;
-        return '<tr class="hover:bg-pink-50/40">' +
-          '<td class="py-2.5 px-3 text-center text-xs font-bold text-slate-500">' + (realIdx + 1) + '</td>' +
-          '<td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ' + katBadgeClass(c.kategori) + '">' + c.kategori + '</span></td>' +
-          '<td class="py-2.5 px-3 font-medium text-slate-900">' + escapeHtml(c.submateri) + '</td>' +
-          '<td class="py-2.5 px-3 text-center"><input type="checkbox"' + (c.youtube ? ' checked' : '') + ' onchange="toggleChecklist(' + c.id + ', \'youtube\', this.checked)" class="h-4 w-4 rounded accent-[#db145c] cursor-pointer" /></td>' +
-          '<td class="py-2.5 px-3 text-center"><input type="checkbox"' + (c.buku ? ' checked' : '') + ' onchange="toggleChecklist(' + c.id + ', \'buku\', this.checked)" class="h-4 w-4 rounded accent-[#db145c] cursor-pointer" /></td>' +
-          '<td class="py-2.5 px-3 text-center"><input type="checkbox"' + (c.latihan ? ' checked' : '') + ' onchange="toggleChecklist(' + c.id + ', \'latihan\', this.checked)" class="h-4 w-4 rounded accent-[#db145c] cursor-pointer" /></td>' +
-          '<td class="py-2.5 px-3 text-center text-xs font-bold ' + (done === 3 ? 'text-emerald-600' : 'text-slate-500') + '">' + done + '/3</td>' +
-        '</tr>';
+        return `
+          <tr class="hover:bg-pink-50/40">
+            <td class="py-2.5 px-3 text-center text-xs font-bold text-slate-500">${realIdx + 1}</td>
+            <td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(c.kategori)}">${c.kategori}</span></td>
+            <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(c.submateri)}</td>
+            <td class="py-2.5 px-3 text-center"><input type="checkbox" ${c.youtube ? 'checked' : ''} onchange="toggleChecklist(${c.id}, 'youtube', this.checked)" class="h-4 w-4 rounded accent-[#db145c] cursor-pointer" /></td>
+            <td class="py-2.5 px-3 text-center"><input type="checkbox" ${c.buku ? 'checked' : ''} onchange="toggleChecklist(${c.id}, 'buku', this.checked)" class="h-4 w-4 rounded accent-[#db145c] cursor-pointer" /></td>
+            <td class="py-2.5 px-3 text-center"><input type="checkbox" ${c.latihan ? 'checked' : ''} onchange="toggleChecklist(${c.id}, 'latihan', this.checked)" class="h-4 w-4 rounded accent-[#db145c] cursor-pointer" /></td>
+            <td class="py-2.5 px-3 text-center text-xs font-bold ${done === 3 ? 'text-emerald-600' : 'text-slate-500'}">${done}/3</td>
+          </tr>
+        `;
       }).join('');
     }
 
@@ -1412,48 +1556,59 @@
 
     function renderSumber() {
       const filterKat = document.getElementById('sumberFilterKat').value;
-      const filterStatus = document.getElementById('sumberFilterStatus').value;
-      const query = document.getElementById('sumberSearch').value.trim().toLowerCase();
+      const filterStatusEl = document.getElementById('sumberFilterStatus');
+      const filterStatus = filterStatusEl ? filterStatusEl.value : 'ALL';
+      const searchEl = document.getElementById('sumberSearch');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
       const container = document.getElementById('sumberList');
 
+      // Update summary stats
       const totalAll = state.sumber.length;
       const doneAll = state.sumber.filter(s => s.checked).length;
       const pctAll = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
-      document.getElementById('sumberStatsText').textContent = doneAll + '/' + totalAll + ' selesai';
-      document.getElementById('sumberStatsBar').style.width = pctAll + '%';
+      const statsText = document.getElementById('sumberStatsText');
+      const statsBar = document.getElementById('sumberStatsBar');
+      if (statsText) statsText.textContent = `${doneAll}/${totalAll} selesai`;
+      if (statsBar) statsBar.style.width = `${pctAll}%`;
 
       const rows = state.sumber.filter(s => {
         if (filterKat !== 'ALL' && s.kat !== filterKat) return false;
         if (filterStatus === 'WATCHED' && !s.checked) return false;
         if (filterStatus === 'UNWATCHED' && s.checked) return false;
         if (query) {
-          const hay = (s.kat + ' ' + s.sub + ' ' + s.ch + ' ' + s.title).toLowerCase();
+          const hay = `${s.kat} ${s.sub} ${s.ch} ${s.title}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
       });
 
       if (rows.length === 0) {
-        container.innerHTML = '<div class="card-soft p-8 text-center text-sm text-slate-400">Tidak ada video yang cocok dengan filter.</div>';
+        container.innerHTML = '<div class="col-span-full card-soft p-8 text-center text-sm text-slate-400">Tidak ada video yang cocok dengan filter.</div>';
         return;
       }
 
       container.innerHTML = rows.map(s => {
-        const url = s.vid ? 'https://www.youtube.com/watch?v=' + s.vid + (s.t ? '&t=' + s.t : '') : '#';
-        return '<div class="card-soft flex items-center justify-between gap-3 p-4 transition ' + (s.checked ? 'bg-pink-50/40 opacity-80' : 'hover:border-pink-300') + '">' +
-          '<div class="flex min-w-0 flex-1 items-start gap-3">' +
-            '<input type="checkbox"' + (s.checked ? ' checked' : '') + ' onchange="toggleSumber(\'' + s.id + '\', this.checked)" class="mt-1 h-4 w-4 shrink-0 rounded accent-[#db145c] cursor-pointer" />' +
-            '<div class="min-w-0 flex-1">' +
-              '<div class="flex flex-wrap items-center gap-1.5">' +
-                '<span class="rounded-full px-2 py-0.5 text-[10px] font-bold ' + katBadgeClass(s.kat) + '">' + s.kat + '</span>' +
-                '<span class="truncate text-xs font-semibold text-slate-700">' + escapeHtml(s.sub) + '</span>' +
-              '</div>' +
-              '<p class="mt-1 text-sm font-medium leading-snug ' + (s.checked ? 'line-through text-slate-400' : 'text-slate-900') + '">' + escapeHtml(s.title) + '</p>' +
-              '<p class="mt-1 text-[11px] font-medium text-slate-400">Channel: ' + escapeHtml(s.ch) + '</p>' +
-            '</div>' +
-          '</div>' +
-          '<a href="' + url + '" target="_blank" rel="noopener" class="shrink-0 rounded-full border ' + (s.checked ? 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50' : 'border-pink-200 bg-pink-50 text-[#db145c] hover:bg-[#db145c] hover:text-white') + ' px-3.5 py-1.5 text-xs font-bold transition">Tonton ↗</a>' +
-        '</div>';
+        const url = s.vid ? `https://www.youtube.com/watch?v=${s.vid}${s.t ? '&t=' + s.t : ''}` : '#';
+        return `
+          <div class="card-soft flex items-center justify-between gap-3 p-4 transition ${s.checked ? 'bg-pink-50/40 opacity-80' : 'hover:border-pink-300'}">
+            <div class="flex min-w-0 flex-1 items-start gap-3">
+              <input type="checkbox" ${s.checked ? 'checked' : ''} onchange="toggleSumber('${s.id}', this.checked)" class="mt-1 h-4 w-4 shrink-0 rounded accent-[#db145c] cursor-pointer" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${katBadgeClass(s.kat)}">${s.kat}</span>
+                  <span class="truncate text-xs font-semibold text-slate-700">${escapeHtml(s.sub)}</span>
+                </div>
+                <p class="mt-1 line-clamp-2 text-sm font-medium leading-snug ${s.checked ? 'line-through text-slate-400' : 'text-slate-900'}" title="${escapeHtml(s.title)}">
+                  ${escapeHtml(s.title)}
+                </p>
+                <p class="mt-1 text-[11px] font-medium text-slate-400">Channel: ${escapeHtml(s.ch)}</p>
+              </div>
+            </div>
+            <a href="${url}" target="_blank" rel="noopener" class="shrink-0 rounded-full border ${s.checked ? 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50' : 'border-pink-200 bg-pink-50 text-[#db145c] hover:bg-[#db145c] hover:text-white'} px-3.5 py-1.5 text-xs font-bold transition">
+              Tonton ↗
+            </a>
+          </div>
+        `;
       }).join('');
     }
 
@@ -1475,36 +1630,39 @@
         return;
       }
 
-      container.innerHTML = rows.map(c => {
-        const pts = (c.points || []).map(pt => '<li>' + escapeHtml(pt) + '</li>').join('');
-        return '<div class="card-soft flex flex-col p-5">' +
-          '<div class="flex items-start justify-between gap-2">' +
-            '<div>' +
-              '<div class="flex items-center gap-2">' +
-                '<span class="rounded-full px-2.5 py-0.5 text-xs font-bold ' + katBadgeClass(c.kategori) + '">' + c.kategori + '</span>' +
-                '<span class="text-xs text-slate-400">' + formatDateID(c.tanggal) + '</span>' +
-              '</div>' +
-              '<h3 class="mt-1.5 text-base font-bold text-slate-900">' + escapeHtml(c.topik) + '</h3>' +
-            '</div>' +
-            '<div class="flex items-center gap-1">' +
-              '<button type="button" onclick="openCatatanModal(\'' + c.id + '\')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-[#db145c] hover:bg-pink-50">Edit</button>' +
-              '<button type="button" onclick="deleteCatatan(\'' + c.id + '\')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">Hapus</button>' +
-            '</div>' +
-          '</div>' +
-          '<ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">' + pts + '</ul>' +
-        '</div>';
-      }).join('');
+      container.innerHTML = rows.map(c => `
+        <div class="card-soft flex flex-col p-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(c.kategori)}">${c.kategori}</span>
+                <span class="text-xs text-slate-400">${formatDateID(c.tanggal)}</span>
+              </div>
+              <h3 class="mt-1.5 text-base font-bold text-slate-900">${escapeHtml(c.topik)}</h3>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="openCatatanModal('${c.id}')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-[#db145c] hover:bg-pink-50">Edit</button>
+              <button onclick="deleteCatatan('${c.id}')" class="rounded-lg border border-pink-200 px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">Hapus</button>
+            </div>
+          </div>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
+            ${(c.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
     }
 
-    function addCatatanBulletInput(value, insertAfterEl) {
+    function addCatatanBulletInput(value = '', insertAfterEl = null) {
       const container = document.getElementById('cmBullets');
       const row = document.createElement('div');
       row.className = 'cm-bullet-row flex items-center gap-1.5';
-      row.innerHTML = '<span class="text-slate-400 text-xs">•</span>' +
-        '<input type="text" value="' + escapeHtml(value || '') + '" placeholder="Tulis poin catatan..." class="flex-1 rounded-xl border border-pink-200 px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />' +
-        '<button type="button" onclick="moveBulletRow(this, -1)" title="Naik" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-500 hover:bg-pink-50">↑</button>' +
-        '<button type="button" onclick="moveBulletRow(this, 1)" title="Turun" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-500 hover:bg-pink-50">↓</button>' +
-        '<button type="button" onclick="removeBulletRow(this)" title="Hapus" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-rose-500 hover:bg-rose-50">✕</button>';
+      row.innerHTML = `
+        <span class="text-slate-400 text-xs">•</span>
+        <input type="text" value="${escapeHtml(value)}" placeholder="Tulis poin catatan..." class="flex-1 rounded-xl border border-pink-200 px-3 py-1.5 text-sm focus:border-[#db145c] focus:outline-none" />
+        <button type="button" onclick="moveBulletRow(this, -1)" title="Naik" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-500 hover:bg-pink-50">↑</button>
+        <button type="button" onclick="moveBulletRow(this, 1)" title="Turun" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-slate-500 hover:bg-pink-50">↓</button>
+        <button type="button" onclick="removeBulletRow(this)" title="Hapus" class="rounded-lg border border-pink-200 px-1.5 py-1 text-xs text-rose-500 hover:bg-rose-50">✕</button>
+      `;
       const input = row.querySelector('input');
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
@@ -1542,9 +1700,11 @@
       btn.closest('.cm-bullet-row').remove();
     }
 
-    function openCatatanModal(id) {
+    function openCatatanModal(id = null) {
+      const modal = document.getElementById('catatanModal');
       const bullets = document.getElementById('cmBullets');
       bullets.innerHTML = '';
+
       if (id) {
         const item = state.catatan.find(c => c.id === id);
         if (!item) return;
@@ -1562,11 +1722,14 @@
         document.getElementById('cmTopik').value = '';
         addCatatanBulletInput('');
       }
-      showModal('catatanModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeCatatanModal() {
-      hideModal('catatanModal');
+      const modal = document.getElementById('catatanModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function saveCatatanModal() {
@@ -1592,7 +1755,7 @@
           item.points = points;
         }
       } else {
-        state.catatan.unshift({ id: 'c-' + Date.now(), tanggal: tanggal, kategori: kategori, topik: topik, points: points });
+        state.catatan.unshift({ id: 'c-' + Date.now(), tanggal, kategori, topik, points });
       }
 
       saveState();
@@ -1611,20 +1774,81 @@
     }
 
     function renderTryout() {
+      // Update kartu ringkasan Tryout Terakhir
+      const filledTO = state.tryout.filter(t => t.twk !== '' || t.tiu !== '' || t.tkp !== '');
+      const lastTO = filledTO.length > 0 ? filledTO[filledTO.length - 1] : null;
+      const tTwk = Number(state.targets.twk) || 130;
+      const tTiu = Number(state.targets.tiu) || 140;
+      const tTkp = Number(state.targets.tkp) || 180;
+      const tTotal = tTwk + tTiu + tTkp;
+
+      const elTargetTotal = document.getElementById('toTargetTotalText');
+      if (elTargetTotal) elTargetTotal.textContent = tTotal;
+      const elTwkL = document.getElementById('toTargetTwkLabel');
+      const elTiuL = document.getElementById('toTargetTiuLabel');
+      const elTkpL = document.getElementById('toTargetTkpLabel');
+      if (elTwkL) elTwkL.textContent = tTwk;
+      if (elTiuL) elTiuL.textContent = tTiu;
+      if (elTkpL) elTkpL.textContent = tTkp;
+
+      const ringCircle = document.getElementById('toRingCircle');
+      const ringScore = document.getElementById('toRingScore');
+      const lastNameEl = document.getElementById('toLastName');
+      const lastTotalText = document.getElementById('toLastTotalText');
+      const lastTwkEl = document.getElementById('toLastTwk');
+      const lastTiuEl = document.getElementById('toLastTiu');
+      const lastTkpEl = document.getElementById('toLastTkp');
+      const barTwk = document.getElementById('toBarTwk');
+      const barTiu = document.getElementById('toBarTiu');
+      const barTkp = document.getElementById('toBarTkp');
+
+      const circumference = 263.89;
+      if (lastTO) {
+        const sTwk = Number(lastTO.twk) || 0;
+        const sTiu = Number(lastTO.tiu) || 0;
+        const sTkp = Number(lastTO.tkp) || 0;
+        const sTotal = sTwk + sTiu + sTkp;
+        const pct = Math.min(100, Math.round((sTotal / (tTotal || 1)) * 100));
+
+        if (ringScore) ringScore.textContent = sTotal;
+        if (ringCircle) ringCircle.style.strokeDashoffset = circumference - (circumference * pct) / 100;
+        if (lastNameEl) lastNameEl.textContent = `${lastTO.name}${lastTO.tanggal ? ' · ' + formatDateID(lastTO.tanggal) : ''}`;
+        if (lastTotalText) lastTotalText.textContent = sTotal;
+        if (lastTwkEl) lastTwkEl.textContent = sTwk;
+        if (lastTiuEl) lastTiuEl.textContent = sTiu;
+        if (lastTkpEl) lastTkpEl.textContent = sTkp;
+        if (barTwk) barTwk.style.width = `${Math.min(100, (sTwk / 150) * 100)}%`;
+        if (barTiu) barTiu.style.width = `${Math.min(100, (sTiu / 175) * 100)}%`;
+        if (barTkp) barTkp.style.width = `${Math.min(100, (sTkp / 225) * 100)}%`;
+      } else {
+        if (ringScore) ringScore.textContent = '-';
+        if (ringCircle) ringCircle.style.strokeDashoffset = circumference;
+        if (lastNameEl) lastNameEl.textContent = 'Belum ada TO diisi';
+        if (lastTotalText) lastTotalText.textContent = '-';
+        if (lastTwkEl) lastTwkEl.textContent = '-';
+        if (lastTiuEl) lastTiuEl.textContent = '-';
+        if (lastTkpEl) lastTkpEl.textContent = '-';
+        if (barTwk) barTwk.style.width = '0%';
+        if (barTiu) barTiu.style.width = '0%';
+        if (barTkp) barTkp.style.width = '0%';
+      }
+
       const tbody = document.getElementById('tryoutTableBody');
       tbody.innerHTML = state.tryout.map(t => {
         const total = (t.twk !== '' || t.tiu !== '' || t.tkp !== '')
           ? (Number(t.twk) || 0) + (Number(t.tiu) || 0) + (Number(t.tkp) || 0)
           : '-';
-        return '<tr class="hover:bg-pink-50/40">' +
-          '<td class="py-2 px-3 text-xs font-bold text-slate-700">' + escapeHtml(t.name) + '</td>' +
-          '<td class="py-2 px-3"><input type="date" value="' + (t.tanggal || '') + '" onchange="updateTryout(' + t.id + ', \'tanggal\', this.value)" class="rounded-lg border border-pink-200 px-2 py-1 text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-          '<td class="py-2 px-3 text-center"><input type="number" value="' + t.twk + '" onchange="updateTryout(' + t.id + ', \'twk\', this.value)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-          '<td class="py-2 px-3 text-center"><input type="number" value="' + t.tiu + '" onchange="updateTryout(' + t.id + ', \'tiu\', this.value)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-          '<td class="py-2 px-3 text-center"><input type="number" value="' + t.tkp + '" onchange="updateTryout(' + t.id + ', \'tkp\', this.value)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-          '<td class="py-2 px-3 text-center text-xs font-bold text-[#db145c]">' + total + '</td>' +
-          '<td class="py-2 px-3"><input type="text" value="' + escapeHtml(t.evaluasi || '') + '" placeholder="Evaluasi..." onchange="updateTryout(' + t.id + ', \'evaluasi\', this.value)" class="w-full rounded-lg border border-pink-200 px-2 py-1 text-xs focus:border-[#db145c] focus:outline-none" /></td>' +
-        '</tr>';
+        return `
+          <tr class="hover:bg-pink-50/40">
+            <td class="py-2 px-3 text-xs font-bold text-slate-700">${escapeHtml(t.name)}</td>
+            <td class="py-2 px-3"><input type="date" value="${t.tanggal || ''}" onchange="updateTryout(${t.id}, 'tanggal', this.value)" class="rounded-lg border border-pink-200 px-2 py-1 text-xs focus:border-[#db145c] focus:outline-none" /></td>
+            <td class="py-2 px-3 text-center"><input type="number" value="${t.twk}" onchange="updateTryout(${t.id}, 'twk', this.value)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>
+            <td class="py-2 px-3 text-center"><input type="number" value="${t.tiu}" onchange="updateTryout(${t.id}, 'tiu', this.value)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>
+            <td class="py-2 px-3 text-center"><input type="number" value="${t.tkp}" onchange="updateTryout(${t.id}, 'tkp', this.value)" class="w-16 rounded-lg border border-pink-200 px-2 py-1 text-center text-xs focus:border-[#db145c] focus:outline-none" /></td>
+            <td class="py-2 px-3 text-center text-xs font-bold text-[#db145c]">${total}</td>
+            <td class="py-2 px-3"><input type="text" value="${escapeHtml(t.evaluasi || '')}" placeholder="Evaluasi..." onchange="updateTryout(${t.id}, 'evaluasi', this.value)" class="w-full rounded-lg border border-pink-200 px-2 py-1 text-xs focus:border-[#db145c] focus:outline-none" /></td>
+          </tr>
+        `;
       }).join('');
     }
 
@@ -1638,203 +1862,249 @@
     }
 
     function renderDrilling() {
-      const list = Array.isArray(state.drilling_twk) ? state.drilling_twk : [];
-      const stats = getDrillingStats();
-
-      document.getElementById('drillDonutNilai').innerHTML = createDonutSVG(
-        stats.count > 0 ? stats.avgNilai : 0, 100, '#db145c', '#fce7f3', 56, 6, stats.count > 0 ? String(stats.avgNilai) : '—'
-      );
-      document.getElementById('drillAvgNilaiText').textContent = stats.count > 0 ? stats.avgNilai : '—';
-
-      document.getElementById('drillDonutSesi').innerHTML = createDonutSVG(
-        Math.min(stats.count * 10, 100), 100, '#0ea5e9', '#e0f2fe', 56, 6, String(stats.count)
-      );
-      document.getElementById('drillTotalSesiText').textContent = stats.count;
-      document.getElementById('drillTotalSoalText').textContent = stats.totalSoal + ' total soal';
-
-      document.getElementById('drillDonutStrong').innerHTML = createDonutSVG(
-        stats.strong ? stats.strong.avg : 0, 100, '#10b981', '#d1fae5', 56, 6
-      );
-      document.getElementById('drillStrongName').textContent = stats.strong ? stats.strong.label : '—';
-      document.getElementById('drillStrongPct').textContent = stats.strong ? 'Rata-rata ' + stats.strong.avg + '%' : 'Rata-rata 0%';
-
-      document.getElementById('drillDonutWeak').innerHTML = createDonutSVG(
-        stats.weak ? stats.weak.avg : 0, 100, '#e11d48', '#ffe4e6', 56, 6
-      );
-      document.getElementById('drillWeakName').textContent = stats.weak ? stats.weak.label : '—';
-      document.getElementById('drillWeakPct').textContent = stats.weak ? 'Rata-rata ' + stats.weak.avg + '%' : 'Rata-rata 0%';
-
+      if (!Array.isArray(state.drilling)) state.drilling = [];
+      const filterEl = document.getElementById('drillingFilterKat');
+      const filter = filterEl ? filterEl.value : 'ALL';
+      const summaryEl = document.getElementById('drillingSummaryCards');
       const tbody = document.getElementById('drillingTableBody');
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-sm text-slate-400">Belum ada sesi Drilling TWK. Klik <strong>+ Tambah Sesi</strong> untuk mulai mencatat.</td></tr>';
+      if (!summaryEl || !tbody) return;
+
+      // 3 Kartu Ringkasan per Subtes (menampilkan hasil akhir/akurasi terbaru)
+      summaryEl.innerHTML = ['TWK', 'TIU', 'TKP'].map(kat => {
+        const items = state.drilling.filter(d => d.kategori === kat);
+        const totSoal = items.reduce((s, d) => s + (Number(d.soal) || 0), 0);
+        const totBenar = items.reduce((s, d) => s + (Number(d.benar) || 0), 0);
+        const acc = totSoal > 0 ? Math.round((totBenar / totSoal) * 100) : 0;
+        const barColor = kat === 'TWK' ? 'bg-[#db145c]' : kat === 'TIU' ? 'bg-sky-500' : 'bg-emerald-500';
+        return `
+          <div class="card-soft p-5">
+            <div class="flex items-center justify-between">
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(kat)}">${kat}</span>
+              <span class="text-xs font-semibold text-slate-400">${items.length} sesi</span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <span class="text-3xl font-extrabold text-slate-900">${acc}%</span>
+              <span class="text-xs font-medium text-slate-500">${totBenar}/${totSoal} benar</span>
+            </div>
+            <div class="mt-3 h-2 w-full rounded-full bg-pink-100 overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all" style="width: ${acc}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rows = state.drilling.filter(d => filter === 'ALL' || d.kategori === filter);
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-sm text-slate-400">Belum ada sesi drilling. Klik <strong>+ Tambah Drilling</strong> untuk mulai mencatat per subtes.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = list.map((d, idx) => {
-        const avgAk = getDrillingAvgAkurasi(d);
-        const barColor = avgAk >= 80 ? 'bg-emerald-500' : avgAk >= 60 ? 'bg-amber-500' : 'bg-[#db145c]';
-        return '<tr class="hover:bg-pink-50/40">' +
-          '<td class="py-3 px-4 text-center text-xs font-bold text-slate-500">' + (idx + 1) + '</td>' +
-          '<td class="py-3 px-4 text-xs font-semibold text-slate-700 whitespace-nowrap">' + formatDateID(d.tanggal) + '</td>' +
-          '<td class="py-3 px-4 text-center text-xs font-bold text-slate-800">' + (Number(d.jumlah_soal) || 0) + ' soal</td>' +
-          '<td class="py-3 px-4"><div class="flex items-center gap-2">' +
-            '<div class="h-2 flex-1 rounded-full bg-pink-100 overflow-hidden"><div class="h-full rounded-full ' + barColor + '" style="width:' + avgAk + '%"></div></div>' +
-            '<span class="w-9 text-right text-xs font-bold text-slate-700">' + avgAk + '%</span>' +
-          '</div></td>' +
-          '<td class="py-3 px-4 text-center"><span class="rounded-full bg-pink-50 px-3 py-1 text-xs font-extrabold text-[#db145c] border border-pink-200">' + (Number(d.nilai_akhir) || 0) + '</span></td>' +
-          '<td class="py-3 px-4 text-center"><div class="inline-flex items-center gap-1.5">' +
-            '<button type="button" onclick="openDrillingDetail(\'' + d.id + '\')" class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700 hover:bg-sky-100">Detail</button>' +
-            '<button type="button" onclick="openDrillingModal(\'' + d.id + '\')" class="rounded-full border border-pink-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#db145c] hover:bg-pink-50">Edit</button>' +
-            '<button type="button" onclick="deleteDrilling(\'' + d.id + '\')" class="rounded-full border border-rose-200 bg-white px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">✕</button>' +
-          '</div></td>' +
-        '</tr>';
+      tbody.innerHTML = rows.map((d, idx) => {
+        const acc = d.soal > 0 ? ((d.benar / d.soal) * 100).toFixed(0) + '%' : '-';
+        let materiHtml = 'Semua materi';
+        if (Array.isArray(d.details) && d.details.length > 0) {
+          materiHtml = `<div class="flex flex-wrap gap-1.5">` + d.details.map(det => {
+            if (det.soal > 0) {
+              const p = Math.round((det.benar / det.soal) * 100) + '%';
+              return `<span class="inline-flex items-center gap-1 rounded-full border border-pink-100 bg-pink-50/70 px-2 py-0.5 text-[11px] font-medium text-slate-700">${escapeHtml(det.submateri)} <strong class="text-[#db145c]">${det.benar}/${det.soal}</strong> (${p})</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 rounded-full border border-pink-100 bg-pink-50/70 px-2 py-0.5 text-[11px] font-medium text-slate-700">${escapeHtml(det.submateri)}: <strong class="text-[#db145c]">${det.benar} benar</strong></span>`;
+          }).join('') + `</div>`;
+        } else if (Array.isArray(d.materis) && d.materis.length > 0) {
+          materiHtml = escapeHtml(d.materis.join(', '));
+        } else if (d.submateri) {
+          materiHtml = escapeHtml(d.submateri);
+        }
+        return `
+          <tr class="hover:bg-pink-50/40">
+            <td class="py-2.5 px-3 text-center text-xs font-bold text-slate-500">${idx + 1}</td>
+            <td class="py-2.5 px-3 text-xs font-medium text-slate-700">${formatDateID(d.tanggal)}</td>
+            <td class="py-2.5 px-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${katBadgeClass(d.kategori)}">${d.kategori}</span></td>
+            <td class="py-2.5 px-3 text-xs text-slate-700">${materiHtml}</td>
+            <td class="py-2.5 px-3 text-center text-xs font-semibold text-slate-800">${d.benar}/${d.soal}</td>
+            <td class="py-2.5 px-3 text-center text-sm font-extrabold text-[#db145c]">${acc}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${escapeHtml(d.catatan || '-')}</td>
+            <td class="py-2.5 px-3 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="openDrillingModal('${d.id}')" title="Edit" class="rounded-lg border border-pink-200 px-2 py-1 text-xs text-[#db145c] hover:bg-pink-50">✎</button>
+                <button onclick="deleteDrilling('${d.id}')" title="Hapus" class="rounded-lg border border-pink-200 px-2 py-1 text-xs text-rose-600 hover:bg-rose-50">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
       }).join('');
     }
 
-    function openDrillingModal(id) {
+    function recalcDrillingTotals() {
+      let totBenar = 0;
+      document.querySelectorAll('#dmSubList .dm-sub-row').forEach(row => {
+        const chk = row.querySelector('.dm-sub-chk');
+        const inputs = row.querySelector('.dm-sub-inputs');
+        if (chk && chk.checked) {
+          if (inputs) inputs.classList.remove('hidden');
+          totBenar += Number(row.querySelector('.dm-sub-benar').value) || 0;
+        } else {
+          if (inputs) inputs.classList.add('hidden');
+        }
+      });
+      const elBenar = document.getElementById('dmBenar');
+      if (elBenar) elBenar.value = totBenar;
+    }
+
+    function populateDrillingSubOptions(selectedDetails = []) {
+      const kat = document.getElementById('dmKat').value;
+      const container = document.getElementById('dmSubList');
+      if (!container) return;
+      const items = state.progress.filter(p => p.kategori === kat);
+      if (items.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400">Belum ada materi di tab Progress.</p>';
+        return;
+      }
+      const detMap = new Map();
+      (selectedDetails || []).forEach(det => {
+        if (typeof det === 'string') detMap.set(det, { soal: 0, benar: 0 });
+        else if (det && det.submateri) detMap.set(det.submateri, { soal: Number(det.soal) || 0, benar: Number(det.benar) || 0 });
+      });
+
+      container.innerHTML = items.map(p => {
+        const has = detMap.has(p.submateri);
+        const info = has ? detMap.get(p.submateri) : { soal: 0, benar: 0 };
+        return `
+          <div class="dm-sub-row flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs text-slate-700 hover:bg-white">
+            <label class="flex cursor-pointer items-center gap-2 min-w-0 flex-1">
+              <input type="checkbox" value="${escapeHtml(p.submateri)}" ${has ? 'checked' : ''} onchange="recalcDrillingTotals()" class="dm-sub-chk h-3.5 w-3.5 shrink-0 rounded accent-[#db145c]" />
+              <span class="truncate">${escapeHtml(p.submateri)}</span>
+            </label>
+            <div class="dm-sub-inputs ${has ? '' : 'hidden'} flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-semibold text-slate-400">Benar</span>
+              <input type="number" min="0" value="${info.benar}" oninput="recalcDrillingTotals()" placeholder="0" class="dm-sub-benar w-14 rounded-md border border-pink-200 bg-white px-2 py-0.5 text-center text-xs font-semibold text-[#db145c] focus:border-[#db145c] focus:outline-none" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDrillingModal(id = null) {
+      const modal = document.getElementById('drillingModal');
       if (id) {
-        const item = (state.drilling_twk || []).find(d => d.id === id);
+        const item = (state.drilling || []).find(d => d.id === id);
         if (!item) return;
-        const ak = item.akurasi || {};
-        document.getElementById('drillingModalTitle').textContent = 'Edit Sesi Drilling TWK';
+        const selected = Array.isArray(item.details)
+          ? item.details
+          : (Array.isArray(item.materis) ? item.materis : (item.submateri ? [item.submateri] : []));
+        document.getElementById('drillingModalTitle').textContent = 'Edit Sesi Drilling';
         document.getElementById('dmId').value = item.id;
         document.getElementById('dmTanggal').value = item.tanggal || getTodayISO();
-        document.getElementById('dmJumlahSoal').value = Number(item.jumlah_soal) || 0;
-        document.getElementById('dmNilaiAkhir').value = Number(item.nilai_akhir) || 0;
-        document.getElementById('dmNasionalisme').value = Number(ak.nasionalisme) || 0;
-        document.getElementById('dmIntegritas').value = Number(ak.integritas) || 0;
-        document.getElementById('dmBelaNegara').value = Number(ak.bela_negara) || 0;
-        document.getElementById('dmPancasila').value = Number(ak.konsensus_pancasila) || 0;
-        document.getElementById('dmUud1945').value = Number(ak.konsensus_uud_1945) || 0;
-        document.getElementById('dmNkri').value = Number(ak.konsensus_nkri) || 0;
-        document.getElementById('dmBhinneka').value = Number(ak.konsensus_bhinneka_tunggal_ika) || 0;
-        document.getElementById('dmBahasa').value = Number(ak.bahasa_indonesia) || 0;
+        document.getElementById('dmKat').value = item.kategori;
+        populateDrillingSubOptions(selected);
+        document.getElementById('dmSoal').value = item.soal || 0;
+        document.getElementById('dmBenar').value = item.benar || 0;
+        document.getElementById('dmCatatan').value = item.catatan || '';
       } else {
-        document.getElementById('drillingModalTitle').textContent = 'Tambah Sesi Drilling TWK';
+        document.getElementById('drillingModalTitle').textContent = 'Tambah Sesi Drilling';
         document.getElementById('dmId').value = '';
         document.getElementById('dmTanggal').value = getTodayISO();
-        document.getElementById('dmJumlahSoal').value = 30;
-        document.getElementById('dmNilaiAkhir').value = 0;
-        document.getElementById('dmNasionalisme').value = 0;
-        document.getElementById('dmIntegritas').value = 0;
-        document.getElementById('dmBelaNegara').value = 0;
-        document.getElementById('dmPancasila').value = 0;
-        document.getElementById('dmUud1945').value = 0;
-        document.getElementById('dmNkri').value = 0;
-        document.getElementById('dmBhinneka').value = 0;
-        document.getElementById('dmBahasa').value = 0;
+        document.getElementById('dmKat').value = 'TWK';
+        populateDrillingSubOptions([]);
+        document.getElementById('dmSoal').value = 0;
+        document.getElementById('dmBenar').value = 0;
+        document.getElementById('dmCatatan').value = '';
       }
-      showModal('drillingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeDrillingModal() {
-      hideModal('drillingModal');
+      const modal = document.getElementById('drillingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function saveDrillingModal() {
-      if (!Array.isArray(state.drilling_twk)) state.drilling_twk = [];
+      if (!Array.isArray(state.drilling)) state.drilling = [];
       const id = document.getElementById('dmId').value;
-      const payload = {
-        tanggal: document.getElementById('dmTanggal').value || getTodayISO(),
-        jumlah_soal: Number(document.getElementById('dmJumlahSoal').value) || 0,
-        nilai_akhir: Number(document.getElementById('dmNilaiAkhir').value) || 0,
-        akurasi: {
-          nasionalisme: Number(document.getElementById('dmNasionalisme').value) || 0,
-          integritas: Number(document.getElementById('dmIntegritas').value) || 0,
-          bela_negara: Number(document.getElementById('dmBelaNegara').value) || 0,
-          konsensus_pancasila: Number(document.getElementById('dmPancasila').value) || 0,
-          konsensus_uud_1945: Number(document.getElementById('dmUud1945').value) || 0,
-          konsensus_nkri: Number(document.getElementById('dmNkri').value) || 0,
-          konsensus_bhinneka_tunggal_ika: Number(document.getElementById('dmBhinneka').value) || 0,
-          bahasa_indonesia: Number(document.getElementById('dmBahasa').value) || 0
+      const tanggal = document.getElementById('dmTanggal').value;
+      const kategori = document.getElementById('dmKat').value;
+      const details = [];
+      document.querySelectorAll('#dmSubList .dm-sub-row').forEach(row => {
+        const chk = row.querySelector('.dm-sub-chk');
+        if (chk && chk.checked) {
+          const benar = Number(row.querySelector('.dm-sub-benar').value) || 0;
+          details.push({ submateri: chk.value, benar, soal: 0 });
         }
-      };
+      });
+      const materis = details.map(x => x.submateri);
+      const soal = Number(document.getElementById('dmSoal').value) || 0;
+      const benar = Number(document.getElementById('dmBenar').value) || 0;
+      const catatan = document.getElementById('dmCatatan').value.trim();
 
       if (id) {
-        const idx = state.drilling_twk.findIndex(d => d.id === id);
-        if (idx !== -1) {
-          state.drilling_twk[idx] = { ...state.drilling_twk[idx], ...payload };
+        const item = state.drilling.find(d => d.id === id);
+        if (item) {
+          item.tanggal = tanggal;
+          item.kategori = kategori;
+          item.details = details;
+          item.materis = materis;
+          item.soal = soal;
+          item.benar = benar;
+          item.catatan = catatan;
         }
-        showToast('Sesi Drilling TWK diperbarui.', 'success');
+        showToast('Sesi drilling diperbarui.', 'success');
       } else {
-        state.drilling_twk.push({
-          id: 'd-twk-' + Date.now(),
-          nomor: state.drilling_twk.length + 1,
-          ...payload
-        });
-        showToast('Sesi Drilling TWK ditambahkan.', 'success');
+        state.drilling.unshift({ id: 'd-' + Date.now(), tanggal, kategori, details, materis, soal, benar, catatan });
+        showToast('Sesi drilling ditambahkan.', 'success');
       }
 
       saveState();
       closeDrillingModal();
       renderDrilling();
-      renderDashboard();
-    }
-
-    function openDrillingDetail(id) {
-      const idx = (state.drilling_twk || []).findIndex(d => d.id === id);
-      if (idx === -1) return;
-      const item = state.drilling_twk[idx];
-      const ak = item.akurasi || {};
-      const avgAk = getDrillingAvgAkurasi(item);
-
-      document.getElementById('ddTitle').textContent = 'Drilling TWK #' + (idx + 1);
-      document.getElementById('ddSubtitle').textContent = formatDateID(item.tanggal) + ' • ' + (Number(item.jumlah_soal) || 0) + ' Soal • Nilai Akhir: ' + (Number(item.nilai_akhir) || 0) + '/100 • Rata-rata Akurasi: ' + avgAk + '%';
-
-      document.getElementById('ddGrid').innerHTML = DRILLING_FIELDS.map(f => {
-        const val = Number(ak[f.key]) || 0;
-        return '<div class="flex flex-col items-center rounded-2xl border border-pink-100 bg-pink-50/30 p-3 text-center">' +
-          createDonutSVG(val, 100, f.color, f.track, 56, 6) +
-          '<p class="mt-2 text-xs font-bold text-slate-800">' + escapeHtml(f.label) + '</p>' +
-        '</div>';
-      }).join('');
-
-      showModal('drillingDetailModal');
-    }
-
-    function closeDrillingDetail() {
-      hideModal('drillingDetailModal');
     }
 
     function deleteDrilling(id) {
-      openConfirmModal('Hapus sesi Drilling TWK ini?', () => {
-        state.drilling_twk = (state.drilling_twk || []).filter(d => d.id !== id);
+      openConfirmModal('Hapus sesi drilling ini?', () => {
+        state.drilling = (state.drilling || []).filter(d => d.id !== id);
         saveState();
         renderDrilling();
-        renderDashboard();
-        showToast('Sesi Drilling TWK dihapus.', 'success');
+        showToast('Sesi drilling dihapus.', 'success');
       });
     }
 
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'study-tracker-cpns.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON berhasil diunduh.', 'success');
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'study-tracker-cpns.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Data berhasil diekspor ke JSON.', 'success');
+      } catch (e) {
+        showToast('Gagal mengekspor data.', 'error');
+      }
     }
 
     function importJSON(event) {
-      const file = event.target.files[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = function (e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed.progress || !Array.isArray(parsed.progress)) {
+          if (!parsed || !Array.isArray(parsed.progress)) {
             showToast('Format JSON tidak valid.', 'error');
             return;
           }
-          state = ensureStateShape(parsed);
+          state = parsed;
+          if (!Array.isArray(state.drilling)) state.drilling = [];
           syncChecklistOrder();
           saveState();
           renderAll();
-          showToast('Data berhasil diimpor!', 'success');
+          showToast('Data JSON berhasil diimpor.', 'success');
         } catch (err) {
-          showToast('Gagal membaca file JSON.', 'error');
+          showToast('File JSON rusak atau tidak terbaca.', 'error');
         }
       };
       reader.readAsText(file);
@@ -1848,13 +2118,16 @@
       renderJadwal();
       renderChecklist();
       renderCatatan();
-      renderTryout();
       renderDrilling();
+      renderTryout();
     }
 
     function initApp() {
-      ['progressModal', 'jadwalModal', 'catatanModal', 'drillingModal', 'drillingDetailModal', 'confirmModal'].forEach(hideModal);
       loadState();
+      syncChecklistOrder();
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
       renderAll();
       switchTab('dashboard');
     }
